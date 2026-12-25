@@ -13,7 +13,7 @@
 :root{
   color-scheme:dark;
   --bg:#000; --raise:#141414; --line:#333; --text:#f2f2f2; --soft:#a6a6a6; --key:#ff6600;
-  --font:Digits,VG5000,"Courier New",monospace; --w:440px; --tab:40px;
+  --font:Digits,VG5000,"Courier New",monospace; --w:440px; --tab:40px; --row:40px; --box:216px;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -51,28 +51,29 @@ label.ck{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}
 .tag{position:absolute;bottom:92px;background:#000;padding:4px 10px;font-size:14px;white-space:nowrap;pointer-events:none}
 .tag:empty{display:none}#tagL{right:26px}#tagR{left:26px}
 
+/* One module for every box on the map: --row high; on phones, six columns shared by tabs, title box and lake buttons. */
 /* On the map: thin white outlines, no fill. A soft shade along the edges keeps the text readable. */
 .map:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.62),transparent 190px),linear-gradient(to bottom,rgba(0,0,0,.5),transparent 190px)}
 .map{isolation:isolate}#m2,#pts,#cut{z-index:1}
-.brand{position:absolute;left:16px;top:16px;border:1px solid #fff;padding:12px 14px;display:grid;gap:8px}
+.brand{position:absolute;left:16px;top:16px;border:1px solid #fff;padding:0 14px;display:grid;align-content:space-evenly;width:var(--box);height:calc(4*var(--row) + 1px)}.app.fr .brand{width:auto}
 .brand .soft,#src{color:#fff}
 .app.lit .brand,.app.lit .dock,.app.fr .brand{background:rgba(0,0,0,.62)}   /* terrain and old photos can be very light */
-.app.lit .map:after{background:linear-gradient(to right,rgba(0,0,0,.8) 60px,transparent 150px)}
+.app.lit .map:after{background:linear-gradient(to right,rgba(0,0,0,.6),transparent 130px)}
 .read{display:flex;gap:18px}
 .read b{display:block;font-size:28px;line-height:1.1;color:var(--key)}
 #src{font-size:14px}#src:empty{display:none}
-.gauge{position:absolute;left:16px;top:200px;bottom:176px;max-height:480px;width:64px;touch-action:none;cursor:ns-resize}
+.gauge{position:absolute;left:16px;top:196px;bottom:156px;max-height:480px;width:64px;touch-action:none;cursor:ns-resize}
 .gauge svg{position:absolute;inset:0;width:100%;height:100%}
 .gauge text{font:13px var(--font);fill:#fff}
-.dock{position:absolute;left:16px;bottom:16px;width:124px;display:grid}
-.dock button{background:transparent;border-color:#fff;border-radius:0;color:#fff;text-align:left}
+.dock{position:absolute;left:16px;bottom:16px;width:var(--box);display:grid}
+.dock button{height:calc(var(--row) + 1px);padding:0 14px;background:transparent;border-color:#fff;border-radius:0;color:#fff;text-align:left}
 .dock button+button{margin-top:-1px}
 .dock button:hover{background:rgba(255,255,255,.16)}
 
 .drawer{position:absolute;top:0;right:0;bottom:0;width:var(--w);background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .drawer.open{transform:none}
 .tabs{position:absolute;right:100%;top:16px;display:grid}
-.tabs button{writing-mode:vertical-rl;transform:rotate(180deg);width:var(--tab);padding:14px 0;text-align:center;border:1px solid #fff;border-radius:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
+.tabs button{writing-mode:vertical-rl;transform:rotate(180deg);width:var(--tab);height:calc(2*var(--row) + 1px);padding:0;text-align:center;border:1px solid #fff;border-radius:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
 .tabs button+button{margin-top:-1px}
 .tabs button:hover{background:rgba(255,255,255,.16)}
 .drawer.open .tabs button[aria-expanded=true]{color:#000;background:var(--key);border-color:var(--key)}
@@ -116,7 +117,7 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 .mon i{display:block;height:54px;background:linear-gradient(to top,var(--key) var(--p),#262626 var(--p))}
 .app.fr .gauge,.app.fr .dock,.app.fr #src,.app.fr [data-lake],.app:not(.fr) [data-fr]{display:none}
 .sl{display:grid;grid-template-columns:128px minmax(0,1fr) 52px;gap:10px;align-items:center;min-height:34px}.sl output{text-align:right;color:var(--key)}
-.sl input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;touch-action:none}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;pointer-events:none}.sl .trk{height:34px;display:flex;align-items:center;cursor:ew-resize;touch-action:pan-y}
 .sl input::-webkit-slider-runnable-track{height:1px;background:#fff}.sl input::-moz-range-track{height:1px;background:#fff}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-11px;background:#000;border:1px solid #fff}.sl input::-moz-range-thumb{width:10px;height:20px;border-radius:0;background:#000;border:1px solid #fff}
 #rlPre button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#000}
@@ -129,22 +130,23 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 /* scale: a thin hooked line, label above */
 .maplibregl-ctrl-scale{position:relative;font:13px/1 var(--font);padding:0 0 11px;background:none;color:#fff;border:0;text-align:center}
 .maplibregl-ctrl-scale:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;border:1px solid #fff;border-top:0}
-.maplibregl-ctrl-bottom-left{left:148px;bottom:6px}.app.fr .maplibregl-ctrl-bottom-left{left:6px}
+.maplibregl-ctrl-bottom-left{left:240px;bottom:6px}.app.fr .maplibregl-ctrl-bottom-left{left:6px}
 .maplibregl-ctrl-group{background:transparent!important;border:1px solid #fff;border-radius:0!important;box-shadow:none!important}.maplibregl-ctrl-group button span{filter:invert(1)}
 .maplibregl-ctrl-group button+button{border-top-color:#fff}
 @media(max-width:760px){
-  .brand{left:10px;top:10px;padding:9px 11px;gap:5px}h1{font-size:21px}.brand p{display:none}.read b{font-size:23px}.read{gap:14px}.brand .small,#src{font-size:13px;line-height:1.3}
-  .gauge{left:10px;top:150px;bottom:auto;height:calc(48% - 200px);min-height:190px;width:60px}
-  .dock{left:auto;right:10px;top:10px;bottom:auto;width:108px}.dock button{padding:9px 10px;font-size:14px}
+  .app{--row:38px;--col:calc((100% - 21px)/6)}
+  .brand{left:10px;top:10px;padding:0 10px;width:calc(3*var(--col) + 1px);height:calc(3*var(--row) + 1px)}h1{font-size:21px}.brand p{display:none}.read b{font-size:23px}.read{gap:14px}.brand .small,#src{font-size:13px;line-height:1.3}
+  .gauge{left:10px;top:146px;bottom:auto;height:calc(48% - 200px);min-height:190px;width:60px}
+  .dock{left:auto;right:10px;top:10px;bottom:auto;width:calc(2*var(--col) + 1px)}.dock button{padding:0 10px;font-size:14px}
   .drawer{top:auto;left:0;width:100%;height:52%;transform:translateY(100%)}
-  .tabs{right:auto;left:0;top:auto;bottom:100%;width:100%;display:flex}
-  .tabs button{writing-mode:horizontal-tb;transform:none;width:auto;flex:1 1 auto;padding:12px 0;font-size:13px}.tabs button+button{margin:0 0 0 -1px}
+  .tabs{right:10px;left:10px;top:auto;bottom:calc(100% + 10px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.drawer.open .tabs{bottom:100%}
+  .tabs button{writing-mode:horizontal-tb;transform:none;width:auto;height:calc(var(--row) + 1px);font-size:clamp(11px,3.3vw,13px)}.tabs button+button{margin:0 0 0 -1px}
   .tag{font-size:12px;padding:4px 7px}.app.shift .tag{bottom:calc(52% + 46px)}#tagL{right:22px}#tagR{left:22px}
   .pane{padding:16px 16px 32px}
   .app.shift .maplibregl-ctrl-bottom-right{right:0}
   .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left .maplibregl-ctrl-group{display:none}
-  .maplibregl-ctrl-bottom-left{left:auto;right:10px;bottom:58px}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
-  .app.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 56px)}.app.fr .maplibregl-ctrl-bottom-left{left:auto;bottom:128px}.app.fr.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 86px)}
+  .maplibregl-ctrl-bottom-left{left:auto;right:10px;bottom:64px}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
+  .app.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 52px)}.app.fr .maplibregl-ctrl-bottom-left{left:auto;bottom:128px}.app.fr.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 86px)}
 }
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}}
 </style>
@@ -351,7 +353,7 @@ function photo(m,o){
   m.addLayer({id:"ph",type:"raster",source:"ph",minzoom:12,paint:{"raster-fade-duration":0}},m.getLayer("relief")?"relief":undefined);if(m===map&&!vil)m.setPaintProperty("ph","raster-opacity",val("oPh"));
 }
 try{
-  const o={style:base(),bounds:LAKE,maxBounds:AREA,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:7.5,dragRotate:false,pitchWithRotate:false,touchPitch:false};
+  const o={style:base(),bounds:LAKE,maxBounds:AREA,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:7.5,pixelRatio:Math.min(devicePixelRatio,2),dragRotate:false,pitchWithRotate:false,touchPitch:false};
   map=new maplibregl.Map({...o,container:"m1",cooperativeGestures:window.self!==window.top,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Ctrl + molette pour zoomer","CooperativeGesturesHandler.MacHelpText":"⌘ + molette pour zoomer","CooperativeGesturesHandler.MobileHelpText":"Deux doigts pour déplacer la carte"}});
   map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");map.addControl(new maplibregl.ScaleControl({maxWidth:phone()?96:90}),"bottom-left");map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
   map.on("load",()=>{
@@ -436,7 +438,7 @@ function compare(){
   split();
 }
 let after=null;
-function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:7});map2.on("load",()=>{map2.ok=true;map2.addLayer(terrainLayer(2));after()})}else if(map2.ok)put()}
+function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",pixelRatio:Math.min(devicePixelRatio,2),style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:7});map2.on("load",()=>{map2.ok=true;map2.addLayer(terrainLayer(2));after()})}else if(map2.ok)put()}
 function split(){$("m2").style.clipPath=`inset(0 0 0 ${cut*100}%)`;$("cut").style.left=cut*100+"%";$("cut").setAttribute("aria-valuenow",Math.round(cut*100))}
 $("cut").onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
 $("cut").onpointermove=e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))return;const r=$("map").getBoundingClientRect();cut=Math.max(.03,Math.min(.97,(e.clientX-r.left)/r.width));split()};
@@ -545,7 +547,7 @@ function goFr(v){
   const f=$("frFacts");f.textContent="";for(const[a,b]of[["Lac",v.place],["Mis en eau",v.flooded],["Passages sans nuage",v.n],["Dont village sorti",v.out||"aucun"],["Part maximale à sec",Math.round(v.max*100)+" %"]])f.append(h("dt",a),h("dd",b));f.querySelectorAll("dd")[3].className="k";
   const bars=(id,A,say)=>{const e=$(id);e.textContent="";e.setAttribute("aria-label",A.map(([l,n,o])=>`${l} ${PC(n,o)} %`).join(", "));for(const[l,n,o]of A){const c=h("span"),i=h("i");i.style.setProperty("--p",PC(n,o)+"%");c.title=`${o} sur ${n}`;c.append(i,l.slice(0,say));e.append(c)}};
   bars("frMon",MON.map((m,i)=>[m,...v.months[i]]),1);bars("frYr",Object.entries(v.years).map(([y,a])=>["’"+y.slice(2),a[0],a[1]]),3);
-  $("rLevel").textContent=PC(v.n,v.out)+" %";$("rWhen").textContent="des passages, village sorti";
+  $("rLevel").textContent=PC(v.n,v.out)+" %";$("rWhen").textContent="des passages à sec";
   const k=v.months.map(a=>PC(...a)),top=k.indexOf(Math.max(...k));$("rOut").textContent=v.out?MON[top]:"aucun";$("rOutL").textContent="mois le plus sorti";
   if(map){map.setMinZoom(7.5);map.setMaxBounds(null);const p=pad(),W=$("app").clientWidth;cut=phone()||!tab?.5:Math.max(.2,(W-440)/2/W*(v.relief?.64:1));const e=.0042,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:120,left:20}:p,duration:0});map.setMaxBounds(v.box);frDraw();points()}
 }
@@ -563,15 +565,20 @@ $("frA").onchange=$("frB").onchange=()=>{frDraw();if(!map)return;const z=map.get
    Heights are read from the file bytes, never from a canvas: some browsers add noise to canvas pixels. */
 const RL=[["oPh","Photo satellite",100],["oSh","Ombrage",0],["oLo","Relief local",0],["oSl","Pente",0],["oEl","Altitude",0],["oCo","Courbes de niveau",0]];
 const PRE={"Photo seule":[100,0,0,0,0,0],"Reliefs fins":[20,55,85,0,0,0],"Ombrage":[35,85,0,0,0,0],"Pentes":[15,30,0,90,0,0],"Altitudes":[0,65,0,0,100,45]};
-const slide=(id,t,v,a,b,u)=>{const l=h("label",null,"sl"),i=h("input"),o=h("output",v+u);i.type="range";i.id=id;i.min=a;i.max=b;i.value=v;l.append(h("span",t),i,o);i.oninput=()=>{o.textContent=i.value+u;tune()};return l};
+const slide=(id,t,v,a,b,u)=>{const l=h("div",null,"sl"),i=h("input"),o=h("output",v+u);i.type="range";i.id=id;i.setAttribute("aria-label",t);i.min=a;i.max=b;i.value=v;const k=h("span",null,"trk");k.append(i);l.append(h("span",t),k,o);
+  i.say=()=>{o.textContent=i.value+u};i.oninput=()=>{i.say();soon()};
+  /* the whole strip follows the finger, not just the narrow handle */
+  const go=e=>{const b=k.getBoundingClientRect(),n=Math.round(a+(b_(b,e.clientX))*(i.max-a));if(n!==+i.value){i.value=n;i.oninput()}},b_=(b,x)=>Math.max(0,Math.min(1,(x-b.left-6)/(b.width-12)));
+  k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);go(e)};k.onpointermove=e=>{if(k.hasPointerCapture(e.pointerId))go(e)};return l};
+let due=0;const soon=()=>{due||(due=requestAnimationFrame(()=>{due=0;tune()}))};
 for(const[id,t,v]of RL)$("rlLayers").append(slide(id,t,v,0,100," %"));
 $("rlTune").append(slide("rLi","Lumière",315,0,360,"°"),slide("rEx","Accentuation",100,25,400," %"));
 const val=i=>+$(i).value/100,active=()=>RL.slice(1).some(([i])=>+$(i).value>0);
-for(const n in PRE){const b=h("button",n);b.setAttribute("aria-pressed",n==="Photo seule");b.dataset.pre=n;b.onclick=()=>{RL.forEach(([i],k)=>{$(i).value=PRE[n][k];$(i).nextSibling.textContent=PRE[n][k]+" %"});if(!vil){$("ckW").checked=n==="Photo seule";$("ckR").checked=false}tune()};$("rlPre").append(b)}
-function photoFade(){for(const m of[map,map2])if(m&&m.style&&(m===map?ready:m.ok))for(const i of["bk","low","ph","fr","fru"])if(m.getLayer(i))m.setPaintProperty(i,"raster-opacity",(m===map)===!vil?val("oPh"):1)}
+for(const n in PRE){const b=h("button",n);b.setAttribute("aria-pressed",n==="Photo seule");b.dataset.pre=n;b.onclick=()=>{RL.forEach(([i],k)=>{$(i).value=PRE[n][k];$(i).say()});if(!vil){$("ckW").checked=n==="Photo seule";$("ckR").checked=false}tune()};$("rlPre").append(b)}
+function photoFade(){for(const m of[map,map2])if(m&&m.style&&(m===map?ready:m.ok))for(const i of["bk","low","ph","fr","fru"]){const o=(m===map)===!vil?val("oPh"):1;if(m.getLayer(i)&&(m.getPaintProperty(i,"raster-opacity")??1)!==o)m.setPaintProperty(i,"raster-opacity",o)}}
 function tune(){
   for(const b of $("rlPre").children)b.setAttribute("aria-pressed",PRE[b.dataset.pre].every((v,k)=>v===+$(RL[k][0]).value));
-  $("app").classList.toggle("lit",active());photoFade();if(active()&&(!TM||!TM.covers()))wantTerrain(0);else said();ask();for(const m of[map,map2])if(m)m.triggerRepaint();
+  $("app").classList.toggle("lit",active());photoFade();if(active()&&(!TM||!TM.covers()))wantTerrain(0);else said();const m=vil?map2:map;if(m)m.triggerRepaint();
 }
 let TM=null,tmN=0,tmAbort=null;const R0=6378137,mx=l=>l*Math.PI/180*R0,my=l=>R0*Math.log(Math.tan(Math.PI/4+l*Math.PI/360));
 const inflate=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
@@ -658,7 +665,7 @@ float zAt(vec2 p){vec2 q=p*sz-.5,f=fract(q);ivec2 b=ivec2(floor(q)),M=ivec2(sz)-
  #define Z(i,j) texelFetch(h,clamp(b+ivec2(i,j),ivec2(0),M),0).r
  return mix(mix(Z(0,0),Z(1,0),f.x),mix(Z(0,1),Z(1,1),f.x),f.y);}
 void main(){vec4 q=texture(t,u);if(q.a<-.02)discard;vec3 c=vec3(0.);float a=0.,s=length(q.xy);
- float z=zAt(u),g=max(fwidth(z),1e-5);
+ float z=0.,g=1.;if(co>0.){z=zAt(u);g=max(fwidth(z),1e-5);}
  over(c,a,ramp(clamp(q.a,0.,1.),vec3(.03,.2,.27),vec3(.13,.48,.46),vec3(.66,.72,.42),vec3(.93,.72,.42),vec3(1.,.96,.88)),el);
  over(c,a,ramp(clamp(s/s95,0.,1.),vec3(.03,.02,.06),vec3(.32,.09,.2),vec3(1.,.4,0.),vec3(1.,.74,.35),vec3(1.,.97,.85)),sl);
  float r=.5+.5*tanh(q.z*ex*.8);over(c,a,mix(vec3(.04,.05,.07),vec3(1.,.96,.89),r),lo);
@@ -689,11 +696,11 @@ function draw(){
   const g=$("gauge");g.setAttribute("aria-valuenow",level.toFixed(1));g.setAttribute("aria-valuetext",`${fr(level)} mètres, ${n} sites visibles`);
   for(const d of [...cyc,...mounds]){d.row.classList.toggle("out",st(d)===2);d.row.classList.toggle("part",st(d)===1);d.row.classList.toggle("sel",d===sel)}
   const f=$("facts").querySelector("dd");if(f&&sel.status!=="deep")f.textContent=WORD[st(sel)];
-  points();gauge();if(tab==="p-lake")hydro();if(map&&ready)map.triggerRepaint();
+  const g2=cyc.map(st).join("");if(full||g2!==seen)points();full=false;seen=g2;gauge();if(tab==="p-lake")hydro();if(map&&ready)map.triggerRepaint();
 }
 $("ckR").addEventListener("change",()=>{$("rampBox").hidden=!$("ckR").checked});
-const ask=()=>{raf||(raf=requestAnimationFrame(draw))};
-function set(v,w=null){level=Math.max(LO,Math.min(HI,v));when=w;ask()}
+let full=true,seen="";const light=()=>{raf||(raf=requestAnimationFrame(draw))},ask=()=>{full=true;light()};
+function set(v,w=null){level=Math.max(LO,Math.min(HI,v));when=w;light()}
 let anim=0;const stop=()=>{cancelAnimationFrame(anim);anim=0;$("play").textContent="Vider le lac"};
 const free=()=>{if(shot){shot=null;dates();if(ready)photo(map,null);compare();card()}$("ckW").checked=true};
 $("play").onclick=()=>{if(anim)return stop();free();if(matchMedia("(prefers-reduced-motion:reduce)").matches)return set(LO);
