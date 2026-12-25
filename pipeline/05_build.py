@@ -13,7 +13,9 @@ def build(src, dst):
     for s in d["sites"] + d["mounds"]: s["photos"] = [o for o in s["photos"] if o["date"] not in BAD]
     d["meta"] = json.load(open("data/derived/wayback_meta.json"))
     d["france"] = json.load(open("data/derived/france.json"))
+    relief = json.load(open("data/derived/relief.json"))
     for v in d["france"]:
+        if v["name"] in relief: v["relief"] = {"box": relief[v["name"]]["box"], "img": "data:image/webp;base64," + b64(relief[v["name"]]["file"])}
         if "low" in v: v["low"]["img"] = "data:image/jpeg;base64," + b64(v["low"].pop("file"))
     h = open("site/template.html", encoding="utf8").read()
     for k, v in {"__FONT__": "data:font/woff2;base64," + b64("site/assets/VG5000-Regular.woff2"),

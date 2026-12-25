@@ -204,7 +204,7 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
         <h3>Années</h3>
         <div class="mon" id="frYr" role="img"></div>
       </div>
-      <div class="sec"><h3>Ce que le LiDAR apporte</h3><p class="small soft">Le LiDAR HD de l’IGN montre le sol nu, même sous les arbres. Il ne traverse pas l’eau d’un lac : il n’est utile ici que là où l’avion est passé lac bas, comme à Nuisement. Ailleurs, un lac apparaît comme une surface plate, avec parfois des triangles sans relief réel.</p></div>
+      <div class="sec"><h3>Ce que le LiDAR apporte</h3><p class="small soft">Le LiDAR ne traverse pas l’eau d’un lac. À Nuisement, l’avion est passé lac bas, entre janvier et mars 2025. Le relief est retraité ici pour faire ressortir ce qui est presque plat : clair, le sol dépasse de ses alentours ; sombre, il est en creux. Les écarts vont de quelques centimètres à quelques décimètres.</p><p class="small soft">Les chemins tombent au même endroit que sur la photo ancienne. Les plateformes carrées ressemblent à des emplacements de bâtiments. C’est une lecture d’image, pas une preuve de vestiges.</p></div><div class="sec"><h3>Quelles images</h3><p class="small soft">Les photos aériennes montrent des détails de 20 à 50 cm. Elles sont presque toutes prises en été, lac plein : la plus parlante est proposée d’abord. Sentinel-2 passe tous les cinq jours, mais un pixel fait 10 m. Il sert à dater les sorties, pas à voir des murs.</p></div>
       <div class="sec"><h3>Avant d’y aller</h3><p class="small soft">Un sol à sec ne prouve pas qu’il reste des ruines. La vase d’un lac vidé est dangereuse. Chercher des vestiges au détecteur de métaux demande une autorisation. Une découverte se déclare à la mairie, sans rien ramasser.</p></div>
     </div>
     <article class="pane" id="p-man" data-tab="Manifeste" hidden>
@@ -437,15 +437,19 @@ $("deep").textContent=`${deep.length} sites jamais vus hors de l’eau sur les i
 /* ---------- France: IGN layers and the lowest Sentinel-2 view ---------- */
 const ign=(l,style,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=${style}&FORMAT=image/${f}&TILEMATRIXSET=__M__&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 const O="ORTHOIMAGERY.ORTHOPHOTOS",PC=(a,b)=>a?Math.round(100*b/a):0,MON=["janv.","févr.","mars","avril","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+/* yearly IGN photos, 20 to 50 cm; the zoom range served depends on the year */
+const photo20=y=>({u:ign(O+y,"normal","jpeg").replace("__M__",y>=2020?"PM_6_19":y>=2013&&y<2019?"PM_0_18":"PM_6_18"),z:y>=2020?19:18});
 const views=v=>[
   {k:"old",t:"Photo 1950-1965",g:"ORTHOIMAGERY.ORTHOPHOTOS.1950-1965.GRAPHE-MOSAIQUAGE:graphe",w:"Photo",u:ign(O+".1950-1965","BDORTHOHISTORIQUE","png").replace("__M__","PM_0_18"),z:18},
-  ...(v.low?[{k:"low",t:"Sentinel-2, "+day(v.low.date),img:v.low}]:[]),
-  ...(v.ortho?[{k:"dry",t:"Photo aérienne "+v.ortho,u:ign(O+v.ortho,"normal","jpeg").replace("__M__",+v.ortho>=2013&&+v.ortho<2019?"PM_0_18":+v.ortho>=2019?"PM_6_19":"PM_6_18"),z:18}]:[]),
-  {k:"lidar",t:"LiDAR, sol nu",g:"IGNF_LIDAR-HD_METADONNEE:metadata",w:"LiDAR",u:ign("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW","normal","png").replace("__M__","PM_0_18"),z:18},
-  {k:"now",t:"Photo récente",g:"ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE:graphe_bdortho",w:"Photo",u:ign(O,"normal","jpeg").replace("__M__","PM_0_19"),z:19}];
+  ...(v.relief?[{k:"relief",t:"Relief LiDAR, janv. à mars 2025",img:v.relief,under:photo20(v.photos[0][0])}]:[]),
+  ...v.photos.map(([y,d])=>({k:"p"+y,t:"Photo aérienne, "+(d?day(d):y),...photo20(y)})),
+  {k:"lidar",t:"LiDAR, ombrage IGN",g:"IGNF_LIDAR-HD_METADONNEE:metadata",w:"LiDAR",u:ign("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW","normal","png").replace("__M__","PM_0_18"),z:18},
+  {k:"now",t:"Photo récente",g:"ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE:graphe_bdortho",w:"Photo",u:ign(O,"normal","jpeg").replace("__M__","PM_0_19"),z:19},
+  ...(v.low?[{k:"low",t:"Vue large, 10 m, "+day(v.low.date),img:v.low}]:[])];
 function frLayer(m,v,o){
-  if(m.getLayer("fr"))m.removeLayer("fr");if(m.getSource("fr"))m.removeSource("fr");
+  for(const i of["fr","fru"]){if(m.getLayer(i))m.removeLayer(i);if(m.getSource(i))m.removeSource(i)}
   if(!v)return;
+  if(o.under){m.addSource("fru",{type:"raster",tiles:[o.under.u],tileSize:256,minzoom:6,maxzoom:o.under.z,attribution:"IGN-F/Géoportail"});m.addLayer({id:"fru",type:"raster",source:"fru",paint:{"raster-fade-duration":0,"raster-saturation":-1,"raster-brightness-max":.3}})}
   if(o.img){const[w,s,e,n]=o.img.box;m.addSource("fr",{type:"image",url:o.img.img,coordinates:[[w,n],[e,n],[e,s],[w,s]]})}
   else m.addSource("fr",{type:"raster",tiles:[o.u],tileSize:256,minzoom:6,maxzoom:o.z,attribution:"IGN-F/Géoportail"});
   m.addLayer({id:"fr",type:"raster",source:"fr",paint:{"raster-fade-duration":0}});
@@ -487,16 +491,16 @@ function frDraw(){
 }
 function goFr(v){
   const same=vil===v;stop();if(shot){shot=null;if(ready)photo(map,null)}
-  vil=lastFr=v;$("app").classList.add("fr");$("sub").textContent="Villages noyés de France";
+  vil=lastFr=v;if(!same)near=null;$("app").classList.add("fr");$("sub").textContent="Villages noyés de France";
   for(const d of DATA.france)d.row.classList.toggle("sel",d===v);
   $("frName").textContent=v.name;$("frNote").textContent=v.note;
-  if(!same){const L=views(v);for(const[id,d]of[["frA","old"],["frB",v.out?"low":v.low?"low":v.ortho?"dry":"now"]]){const q=$(id);q.textContent="";for(const o of L){const x=h("option",o.t);x.value=o.k;q.append(x)}q.value=d}}
+  if(!same){const L=views(v);for(const[id,d]of[["frA","old"],["frB",v.relief?"relief":v.photos.length?"p"+v.photos[0][0]:"now"]]){const q=$(id);q.textContent="";for(const o of L){const x=h("option",o.t);x.value=o.k;q.append(x)}q.value=d}}
   const f=$("frFacts");f.textContent="";for(const[a,b]of[["Lac",v.place],["Mis en eau",v.flooded],["Passages sans nuage",v.n],["Dont village sorti",v.out||"aucun"],["Part maximale à sec",Math.round(v.max*100)+" %"]])f.append(h("dt",a),h("dd",b));f.querySelectorAll("dd")[3].className="k";
   const bars=(id,A,say)=>{const e=$(id);e.textContent="";e.setAttribute("aria-label",A.map(([l,n,o])=>`${l} ${PC(n,o)} %`).join(", "));for(const[l,n,o]of A){const c=h("span"),i=h("i");i.style.setProperty("--p",PC(n,o)+"%");c.title=`${o} sur ${n}`;c.append(i,l.slice(0,say));e.append(c)}};
   bars("frMon",MON.map((m,i)=>[m,...v.months[i]]),1);bars("frYr",Object.entries(v.years).map(([y,a])=>["’"+y.slice(2),a[0],a[1]]),3);
   $("rLevel").textContent=PC(v.n,v.out)+" %";$("rWhen").textContent="des passages, village sorti";
   const k=v.months.map(a=>PC(...a)),top=k.indexOf(Math.max(...k));$("rOut").textContent=v.out?MON[top]:"aucun";$("rOutL").textContent="mois le plus sorti";
-  if(map){map.setMinZoom(7.5);map.setMaxBounds(null);const p=pad(),W=$("app").clientWidth;cut=phone()||!tab?.5:Math.max(.2,(W-440)/2/W);const e=.0075,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:120,left:20}:p,duration:0});map.setMaxBounds(v.box);frDraw();points()}
+  if(map){map.setMinZoom(7.5);map.setMaxBounds(null);const p=pad(),W=$("app").clientWidth;cut=phone()||!tab?.5:Math.max(.2,(W-440)/2/W*(v.relief?.64:1));const e=.0042,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:120,left:20}:p,duration:0});map.setMaxBounds(v.box);frDraw();points()}
 }
 function leaveFr(){
   vil=null;cut=.5;$("app").classList.remove("fr");$("sub").textContent="Sites noyés du lac de Mossoul";$("rOutL").textContent="sites visibles";
@@ -504,7 +508,9 @@ function leaveFr(){
   if(map){map.setMaxBounds(null);map.fitBounds(LAKE,{padding:pad(),duration:0});map.setMaxBounds(AREA);floor()}compare();card();ask();
 }
 for(const v of DATA.france){const x=h("button",null,"row"),u=h("span",null,"sub");u.append(h("span",v.place));x.append(h("span",null,"dot"),h("span",v.name),h("span",PC(v.n,v.out)+" %","k"),u);x.classList.toggle("out",v.out>0);x.classList.toggle("part",!v.out&&v.max>.2);x.onclick=()=>goFr(v);v.row=x;$("frRows").append(x)}
-$("frA").onchange=$("frB").onchange=frDraw;
+/* 10 m pixels are only readable from further out: step back for the wide view, and return after it */
+let near=null;const wide=()=>[$("frA").value,$("frB").value].includes("low");
+$("frA").onchange=$("frB").onchange=()=>{frDraw();if(!map)return;const z=map.getZoom();if(wide()){if(z>14){near={zoom:z,center:map.getCenter()};map.easeTo({zoom:13.6,around:[vil.lon,vil.lat],duration:400})}}else if(near){map.easeTo({...near,duration:400});near=null}};
 
 /* ---------- state ---------- */
 function draw(){

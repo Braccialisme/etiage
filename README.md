@@ -40,11 +40,14 @@ The France tab covers six places drowned by reservoirs. IGN layers load live: ae
 1. The outline of the houses is traced by eye on the 1950-1965 photo (`data/france.json`).
 2. `20_france` reads every Sentinel-2 date since 2017 without cloud over the outline, and measures the dry share (about 10 minutes).
 3. `21_france_views` removes isolated dry readings, which are mostly undetected cloud, then counts by year and month and cuts out the lowest-water image.
+4. `22_lidar_relief` reprocesses the raw LiDAR HD heights over Nuisement, flown at low water between January and March 2025. Each point is shown against the average within about 8 m, so features a few centimetres to a few decimetres high stand out. Lanes and platforms appear. The lanes match the 1950-1965 photo. This is a reading of the image, not proof of remains. The shoreline is traced by hand, because the model fills water with flat triangles. Only the northern half of the lake was flown at low water.
+
+The page opens on the most telling fine image of each place (LiDAR relief, or an IGN photo at 20 to 50 cm). Sentinel-2, at 10 m per pixel, dates the emergences and stays available as a wide view.
 
 The lowest-water images were checked by eye. Nuisement, Ubaye and Savines come out most years. Champaubert only partly. Les Salles and the Chartreuse de Vaucluse never did between 2017 and 2026. Dry ground does not mean ruins remain. LiDAR does not see through the lakes: of the six, only Nuisement shows drowned ground.
 
 ```sh
-.venv/bin/python pipeline/20_france.py && .venv/bin/python pipeline/21_france_views.py && .venv/bin/python pipeline/05_build.py
+.venv/bin/python pipeline/20_france.py && .venv/bin/python pipeline/21_france_views.py && .venv/bin/python pipeline/22_lidar_relief.py && .venv/bin/python pipeline/05_build.py
 ```
 
 ## Projections

@@ -41,8 +41,21 @@
    ],
    "place": "Lac du Der, Marne",
    "flooded": 1974,
-   "ortho": "2016",
-   "note": "Le mieux placé : la langue de terre du village sort presque chaque automne. Le LiDAR a été volé lac bas, on y voit le relief du terrain noyé."
+   "note": "Le mieux placé : la langue de terre du village sort presque chaque automne. Le LiDAR a été volé lac bas : son relief retraité montre des plateformes et d’anciens chemins de quelques décimètres.",
+   "photos": [
+    [
+     "2019",
+     "2019-08-26"
+    ],
+    [
+     "2016",
+     null
+    ],
+    [
+     "2011",
+     null
+    ]
+   ]
   },
   {
    "name": "Ubaye",
@@ -85,8 +98,13 @@
    ],
    "place": "Serre-Ponçon, Alpes-de-Haute-Provence",
    "flooded": 1961,
-   "ortho": "2012",
-   "note": "Sort au printemps, quand le lac est vidé avant la fonte des neiges."
+   "note": "Sort au printemps, quand le lac est vidé avant la fonte des neiges.",
+   "photos": [
+    [
+     "2012",
+     null
+    ]
+   ]
   },
   {
    "name": "Savines",
@@ -133,8 +151,13 @@
    ],
    "place": "Serre-Ponçon, Hautes-Alpes",
    "flooded": 1961,
-   "ortho": "2022",
-   "note": "L’ancien bourg est au pied de la ville actuelle. La berge a pu être remaniée depuis : sol nu ne veut pas dire vestiges."
+   "note": "L’ancien bourg est au pied de la ville actuelle. La berge a pu être remaniée depuis : sol nu ne veut pas dire vestiges.",
+   "photos": [
+    [
+     "2022",
+     "2022-07-12"
+    ]
+   ]
   },
   {
    "name": "Champaubert",
@@ -185,8 +208,13 @@
    ],
    "place": "Lac du Der, Marne",
    "flooded": 1974,
-   "ortho": "2011",
-   "note": "Seules les bordures du village sortent, dans les années basses. Son église est restée au sec sur la presqu’île."
+   "note": "Seules les bordures du village sortent, dans les années basses. Son église est restée au sec sur la presqu’île.",
+   "photos": [
+    [
+     "2011",
+     null
+    ]
+   ]
   },
   {
    "name": "Les Salles",
@@ -229,8 +257,8 @@
    ],
    "place": "Sainte-Croix, Var",
    "flooded": 1973,
-   "ortho": "2012",
-   "note": "Aucune sortie vue par Sentinel-2. Il ne reste que la photo d’avant."
+   "note": "Aucune sortie vue par Sentinel-2. Il ne reste que la photo d’avant.",
+   "photos": []
   },
   {
    "name": "Chartreuse de Vaucluse",
@@ -261,9 +289,9 @@
    ],
    "place": "Vouglans, Jura",
    "flooded": 1968,
-   "ortho": null,
    "note": "Monastère fondé en 1139. Aucune sortie vue par Sentinel-2. Le portail a été démonté et remonté plus haut avant la mise en eau.",
-   "submerged": true
+   "submerged": true,
+   "photos": []
   }
  ]
 }
