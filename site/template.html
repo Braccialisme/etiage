@@ -8,10 +8,12 @@
 <style>
 /* Layout: the map fills the screen; a drawer slides in from the right behind its divider tabs. */
 @font-face{font-family:VG5000;src:url(__FONT__) format("woff2");font-display:block}
+/* VG5000 draws its digits as pixels: Outfit takes over for figures only */
+@font-face{font-family:Digits;src:url(__DIGITS__) format("woff2");unicode-range:U+30-39,U+2C,U+2E,U+2F,U+25;font-display:block}
 :root{
   color-scheme:dark;
   --bg:#000; --raise:#141414; --line:#333; --text:#f2f2f2; --soft:#a6a6a6; --key:#ff6600;
-  --font:VG5000,"Courier New",monospace; --w:440px; --tab:40px;
+  --font:Digits,VG5000,"Courier New",monospace; --w:440px; --tab:40px;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -28,10 +30,10 @@ a{color:var(--text)}
 :focus-visible{outline:2px solid var(--key);outline-offset:2px}
 button,select{font:15px/1.3 var(--font);color:var(--text)}
 @media (pointer:coarse){select{font-size:16px}} /* iOS zooms the page on focus below 16px */
-button{background:var(--bg);border:1px solid var(--line);padding:9px 14px;border-radius:6px;cursor:pointer}
+button{background:var(--bg);border:1px solid var(--line);padding:9px 14px;border-radius:0;cursor:pointer}
 button:hover{border-color:var(--soft)}
 button.main{background:var(--text);border-color:var(--text);color:#000}
-select{background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:6px}
+select{background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:0}
 input{accent-color:var(--key);width:16px;height:16px}
 label.ck{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}
 
@@ -42,28 +44,38 @@ label.ck{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}
 /* touch: pinching must always zoom the map, never the page. Points let fingers through; taps are matched to them in script. */
 :where(html,body,.app,.app *){touch-action:pan-y}
 @media (pointer:coarse){.pt{pointer-events:none}}
-.pt text{font:14px var(--font);fill:#fff;paint-order:stroke;stroke:#000;stroke-width:4px;stroke-linejoin:round}
+.pt text{font:15px var(--font);fill:#fff}
 #cut{position:absolute;top:0;bottom:0;width:36px;margin-left:-18px;cursor:ew-resize;touch-action:none;display:none}
 #cut:before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:#fff}
 #cut:after{content:"";position:absolute;left:7px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff;border:6px solid #000}
 .tag{position:absolute;bottom:92px;background:#000;padding:4px 10px;font-size:14px;white-space:nowrap;pointer-events:none}
 .tag:empty{display:none}#tagL{right:26px}#tagR{left:26px}
 
-.brand{position:absolute;left:16px;top:16px;background:var(--bg);border-radius:8px;padding:14px 16px;display:grid;gap:12px}
-.read{display:flex;gap:22px}
-.read b{display:block;font-size:30px;line-height:1.1;color:var(--key)}
-.gauge{position:absolute;left:16px;top:172px;bottom:136px;max-height:520px;width:60px;border-radius:8px;overflow:hidden;touch-action:none;cursor:ns-resize;background:#f2f2f2}
+/* On the map: thin white outlines, no fill. A soft shade along the edges keeps the text readable. */
+.map:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.62),transparent 190px),linear-gradient(to bottom,rgba(0,0,0,.5),transparent 190px)}
+.map{isolation:isolate}#m2,#pts,#cut{z-index:1}
+.brand{position:absolute;left:16px;top:16px;border:1px solid #fff;padding:12px 14px;display:grid;gap:8px}
+.brand .soft,#src{color:#fff}
+.app.lit .brand,.app.lit .dock,.app.fr .brand{background:rgba(0,0,0,.62)}   /* terrain and old photos can be very light */
+.app.lit .map:after{background:linear-gradient(to right,rgba(0,0,0,.8) 60px,transparent 150px)}
+.read{display:flex;gap:18px}
+.read b{display:block;font-size:28px;line-height:1.1;color:var(--key)}
+#src{font-size:14px}#src:empty{display:none}
+.gauge{position:absolute;left:16px;top:200px;bottom:176px;max-height:480px;width:64px;touch-action:none;cursor:ns-resize}
 .gauge svg{position:absolute;inset:0;width:100%;height:100%}
-.gauge text{font:14px var(--font);fill:#000}
-#src{position:absolute;left:110px;bottom:88px;background:#000;border-radius:6px;padding:4px 10px;font-size:14px;color:var(--soft)}#src b{color:var(--key)}
-.dock{position:absolute;left:60px;bottom:20px;display:flex;gap:8px}
+.gauge text{font:13px var(--font);fill:#fff}
+.dock{position:absolute;left:16px;bottom:16px;width:124px;display:grid}
+.dock button{background:transparent;border-color:#fff;border-radius:0;color:#fff;text-align:left}
+.dock button+button{margin-top:-1px}
+.dock button:hover{background:rgba(255,255,255,.16)}
 
 .drawer{position:absolute;top:0;right:0;bottom:0;width:var(--w);background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .drawer.open{transform:none}
-.tabs{position:absolute;right:100%;top:16px;display:grid;gap:4px}
-.tabs button{writing-mode:vertical-rl;transform:rotate(180deg);width:var(--tab);padding:14px 0;text-align:center;border:0;border-radius:0 8px 8px 0;background:#000;color:var(--soft);display:grid;place-items:center}
-.tabs button:hover{color:var(--text)}
-.drawer.open .tabs button[aria-expanded=true]{color:#000;background:var(--key)}
+.tabs{position:absolute;right:100%;top:16px;display:grid}
+.tabs button{writing-mode:vertical-rl;transform:rotate(180deg);width:var(--tab);padding:14px 0;text-align:center;border:1px solid #fff;border-radius:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
+.tabs button+button{margin-top:-1px}
+.tabs button:hover{background:rgba(255,255,255,.16)}
+.drawer.open .tabs button[aria-expanded=true]{color:#000;background:var(--key);border-color:var(--key)}
 .pane{height:100%;overflow:auto;padding:24px 24px 40px;display:grid;gap:20px;align-content:start;grid-template-columns:minmax(0,1fr)}
 .pane[hidden],[data-mounds][hidden]{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
@@ -102,31 +114,37 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 .mon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
 .mon span{display:grid;gap:4px;text-align:center;font-size:12px;color:var(--soft)}
 .mon i{display:block;height:54px;background:linear-gradient(to top,var(--key) var(--p),#262626 var(--p))}
-.app.fr .gauge,.app.fr .dock,.app.fr #src{display:none}
+.app.fr .gauge,.app.fr .dock,.app.fr #src,.app.fr [data-lake],.app:not(.fr) [data-fr]{display:none}
+.sl{display:grid;grid-template-columns:128px minmax(0,1fr) 52px;gap:10px;align-items:center;min-height:34px}.sl output{text-align:right;color:var(--key)}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;touch-action:none}
+.sl input::-webkit-slider-runnable-track{height:1px;background:#fff}.sl input::-moz-range-track{height:1px;background:#fff}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-11px;background:#000;border:1px solid #fff}.sl input::-moz-range-thumb{width:10px;height:20px;border-radius:0;background:#000;border:1px solid #fff}
+#rlPre button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#000}
+.bar{height:8px;margin-top:4px}
 .maplibregl-ctrl-bottom-right{right:0;bottom:0;transition:right .32s}
 .app.shift .maplibregl-ctrl-bottom-right{right:calc(var(--w) + var(--tab))}
 .maplibregl-ctrl-attrib{font:11px var(--font);background:#000!important;color:#ddd}
 .maplibregl-ctrl-attrib-inner{color:#ddd}
 .maplibregl-ctrl-attrib-button{filter:invert(1)}
-.maplibregl-ctrl-scale{font:13px/1.2 var(--font);padding:2px 6px;background:#000;color:#fff;border-color:#fff}
-.maplibregl-ctrl-bottom-left{left:6px;bottom:10px}
-.maplibregl-ctrl-group{background:#000}.maplibregl-ctrl-group button span{filter:invert(1)}
-.maplibregl-ctrl-group button+button{border-top-color:#333}
+/* scale: a thin hooked line, label above */
+.maplibregl-ctrl-scale{position:relative;font:13px/1 var(--font);padding:0 0 11px;background:none;color:#fff;border:0;text-align:center}
+.maplibregl-ctrl-scale:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;border:1px solid #fff;border-top:0}
+.maplibregl-ctrl-bottom-left{left:148px;bottom:6px}.app.fr .maplibregl-ctrl-bottom-left{left:6px}
+.maplibregl-ctrl-group{background:transparent!important;border:1px solid #fff;border-radius:0!important;box-shadow:none!important}.maplibregl-ctrl-group button span{filter:invert(1)}
+.maplibregl-ctrl-group button+button{border-top-color:#fff}
 @media(max-width:760px){
-  .brand{left:10px;top:10px;padding:10px 12px;gap:8px}h1{font-size:22px}.brand p{display:none}.read b{font-size:24px}
-  .gauge{left:10px;top:124px;bottom:auto;height:calc(48% - 172px);min-height:170px;width:48px}
-  .dock{left:10px;bottom:58px;gap:6px}.dock button{padding:8px 10px;font-size:14px}
+  .brand{left:10px;top:10px;padding:9px 11px;gap:5px}h1{font-size:21px}.brand p{display:none}.read b{font-size:23px}.read{gap:14px}.brand .small,#src{font-size:13px;line-height:1.3}
+  .gauge{left:10px;top:150px;bottom:auto;height:calc(48% - 200px);min-height:190px;width:60px}
+  .dock{left:auto;right:10px;top:10px;bottom:auto;width:108px}.dock button{padding:9px 10px;font-size:14px}
   .drawer{top:auto;left:0;width:100%;height:52%;transform:translateY(100%)}
-  .tabs{right:auto;left:0;top:auto;bottom:100%;width:100%;display:flex;gap:2px}
-  .tabs button{writing-mode:horizontal-tb;transform:none;width:auto;flex:1;padding:11px 0;border-radius:8px 8px 0 0;font-size:12px}
-  .drawer.open~.dock{display:none}
-  #src{left:66px;bottom:106px;font-size:13px}.app.shift #src{bottom:calc(52% + 46px)}
+  .tabs{right:auto;left:0;top:auto;bottom:100%;width:100%;display:flex}
+  .tabs button{writing-mode:horizontal-tb;transform:none;width:auto;flex:1 1 auto;padding:12px 0;font-size:13px}.tabs button+button{margin:0 0 0 -1px}
   .tag{font-size:12px;padding:4px 7px}.app.shift .tag{bottom:calc(52% + 46px)}#tagL{right:22px}#tagR{left:22px}
   .pane{padding:16px 16px 32px}
   .app.shift .maplibregl-ctrl-bottom-right{right:0}
   .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left .maplibregl-ctrl-group{display:none}
-  .maplibregl-ctrl-bottom-left{left:auto;right:10px;bottom:142px}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
-  .app.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 80px)}
+  .maplibregl-ctrl-bottom-left{left:auto;right:10px;bottom:58px}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
+  .app.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 56px)}.app.fr .maplibregl-ctrl-bottom-left{left:auto;bottom:128px}.app.fr.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 86px)}
 }
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}}
 </style>
@@ -143,8 +161,9 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
     <div><h1>Étiage</h1><p class="small soft" id="sub">Sites noyés du lac de Mossoul</p></div>
     <div class="read">
       <div><b id="rLevel"></b><span class="soft small" id="rWhen"></span></div>
-      <div><b id="rOut"></b><span class="soft small" id="rOutL">sites visibles</span></div>
+      <div><b id="rOut"></b><span class="soft small" id="rOutL">sites sortis</span></div>
     </div>
+    <div id="src" aria-live="polite"></div>
   </header>
   <div class="gauge" id="gauge" tabindex="0" role="slider" aria-label="Niveau du lac en mètres" aria-orientation="vertical" aria-valuemin="290" aria-valuemax="326"><svg id="gsvg"></svg></div>
 
@@ -166,6 +185,15 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
       <div class="opts" data-mounds><h2>Trois buttes à vérifier</h2>
       <p class="small soft">Formes rondes et isolées repérées par calcul au fond du lac : 75 trouvées, dont quatre sites connus. Après tri sur images fines, ces trois restent intrigantes. Elles peuvent être naturelles, ou connues hors de notre liste.</p>
       <div class="list" id="mounds"></div></div>
+      <h3>Aller à</h3><div class="wrap" id="zones"></div>
+      <h3>Légende</h3>
+      <div class="key">
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#ff6600" stroke="#000" stroke-width="2"/></svg>Hors de l’eau</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#000" stroke="#ff6600" stroke-width="2"/><path d="M2 8a6 6 0 0 1 12 0z" fill="#ff6600"/></svg>En partie sorti</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#fff" stroke-width="2"/></svg>Noyé, peut ressortir</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="#a6a6a6"/></svg>Jamais vu sorti</span>
+        <span data-mounds><svg viewBox="0 0 16 16"><path d="M8 2l6 11H2z" fill="#fff" stroke="#000"/></svg>Butte à vérifier</span>
+      </div>
       <h2>Toujours sous l’eau</h2>
       <p class="small soft" id="deep"></p>
     </div>
@@ -175,23 +203,27 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
       <p class="small soft">Cliquer sur la courbe remet le lac à cette date. En orange, le niveau relu sur les images Sentinel-2 depuis la dernière mesure d’altimétrie, à un demi-mètre près. En pointillé, le niveau où sort le site choisi.</p>
       <dl id="lakeFacts"></dl>
     </div>
-    <div class="pane" id="p-view" data-tab="Vue" hidden>
-      <div class="top"><h2>Affichage</h2><button class="x" data-close>Ranger</button></div>
-      <div class="opts">
+    <div class="pane" id="p-rel" data-tab="Relief" hidden>
+      <div class="top"><h2>Lire le relief</h2><button class="x" data-close>Ranger</button></div>
+      <div class="wrap" id="rlPre" role="group" aria-label="Réglages prêts"></div>
+      <div id="rlLayers"></div>
+      <div id="rlTune"></div>
+      <div class="opts small">
+        <div hidden><span id="kLo"></span><div class="bar" style="background:linear-gradient(to right,#0a0d12,#fff5e3)"></div></div>
+        <div hidden><span id="kSl"></span><div class="bar" style="background:linear-gradient(to right,#08050f,#521733,#ff6600,#ffbd59,#fff7d9)"></div></div>
+        <div hidden><span id="kEl"></span><div class="bar" style="background:linear-gradient(to right,#083345,#217a75,#a8b86b,#edb86b,#fff5e0)"></div></div>
+        <div hidden><span id="kCo"></span></div>
+        <p class="soft" id="rlSay" aria-live="polite">Monter un curseur, ou choisir un réglage.</p>
+        <p class="soft">Couleurs et ombres se calent sur la vue : zoomer fait ressortir des formes plus petites. Tourner la lumière révèle les lignes qu’elle prenait en long.</p>
+        <p class="soft" data-fr>Sur un lac, le LiDAR ne voit que la surface : grands triangles et plages lisses y sont du calcul, pas du terrain. Le relief s’affiche à droite de la limite.</p>
+      </div>
+      <div class="opts" data-lake>
+        <h3>Eau</h3>
         <label class="ck"><input type="checkbox" id="ckW" checked> Eau simulée</label>
         <label class="ck"><input type="checkbox" id="ckL" checked> Rive calculée</label>
-        <label class="ck"><input type="checkbox" id="ckC"> Courbes de relief, 1 m</label>
         <label class="ck"><input type="checkbox" id="ckR"> Hauteur par rapport à l’eau</label>
-      </div>
-      <div><div class="ramp"></div><div class="ends"><span>22 m sous l’eau</span><span>rive</span><span>18 m au-dessus</span></div><p class="small soft">Relief connu entre 290 et 326 m seulement. Plus bas, le fond n’a jamais été vu à sec : bleu uni.</p></div>
-      <h3>Aller à</h3><div class="wrap" id="zones"></div>
-      <h3>Légende</h3>
-      <div class="key">
-        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#ff6600" stroke="#000" stroke-width="2"/></svg>Hors de l’eau</span>
-        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#000" stroke="#ff6600" stroke-width="2"/><path d="M2 8a6 6 0 0 1 12 0z" fill="#ff6600"/></svg>En partie sorti</span>
-        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#fff" stroke-width="2"/></svg>Noyé, peut ressortir</span>
-        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="#a6a6a6"/></svg>Jamais vu sorti</span>
-        <span data-mounds><svg viewBox="0 0 16 16"><path d="M8 2l6 11H2z" fill="#fff" stroke="#000"/></svg>Butte à vérifier</span>
+        <div id="rampBox" hidden><div class="ramp"></div><div class="ends"><span>22 m sous l’eau</span><span>rive</span><span>18 m au-dessus</span></div></div>
+        <p class="small soft">Le fond du lac est connu entre 290 et 326 m seulement. Plus bas, il n’a jamais été vu à sec : il apparaît plat.</p>
       </div>
     </div>
     <div class="pane" id="p-fr" data-tab="France" hidden>
@@ -230,11 +262,10 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
       <div class="sec"><h3>Ce qu’Étiage ne dit pas</h3><ul><li>Il ne prouve pas qu’un site est intact.</li><li>Il ne prédit pas le lac. Il compte ce qu’ont fait les hivers passés.</li><li>Un simple point donne une valeur approximative. « À confirmer » veut dire que rien n’est reconnaissable à l’endroit publié.</li><li>Les dates des images fines viennent d’Esri et ne sont pas toujours justes. Deux ont été retirées, car le lac y est bien plus haut que ce jour-là.</li><li>Les années de sortie sont déduites du niveau, pas constatées sur place.</li></ul></div>
       <div class="sec"><h3>Est-ce fiable ?</h3><p>Comparée à des images à 50 cm d’octobre 2010, antérieures à toutes celles du calcul, la rive tombe à 10 m près en médiane, sur 7 zones. Kemune est bien au sec dans le modèle lors de ses quatre épisodes connus : 2010, 2013, 2018 et 2022.</p></div>
       <div class="sec"><h3>Notre règle</h3><p>Dire où et quand un site sort de l’eau peut aussi servir aux pilleurs. Les sites affichés ici ont tous des positions déjà publiées par des chercheurs. Ce que nous repérons nous-mêmes n’est pas mis en ligne : c’est montré d’abord à des archéologues. Étiage est un projet amateur, sans usage commercial.</p></div>
-      <div class="sec"><h3>Sources</h3><p class="small soft">Sites : <a href="https://doi.org/10.3390/rs13040786">Titolo 2021</a>, CC BY 4.0. Niveaux : <a href="https://dahiti.dgfi.tum.de/en/118/">DAHITI</a>, TU Munich. France : IGN, photos aériennes et LiDAR HD, licence Etalab 2.0. Date du fond lue au centre de la vue, dans les données Esri et IGN. Projection d’affichage : Web Mercator (EPSG:3857). Images : Copernicus Sentinel-2 ; images fines affichées en direct depuis <a href="https://livingatlas.arcgis.com/wayback/">Esri Wayback</a>. Khanke : <a href="https://www.dailysabah.com/life/history/drought-reveals-lost-tombs-from-hellenistic-period-in-iraq">AFP, Daily Sabah</a>. Police : VG5000, Velvetyne, licence OFL.</p></div>
+      <div class="sec"><h3>Sources</h3><p class="small soft">Sites : <a href="https://doi.org/10.3390/rs13040786">Titolo 2021</a>, CC BY 4.0. Niveaux : <a href="https://dahiti.dgfi.tum.de/en/118/">DAHITI</a>, TU Munich. France : IGN, photos aériennes et LiDAR HD, licence Etalab 2.0. Date du fond lue au centre de la vue, dans les données Esri et IGN. Projection d’affichage : Web Mercator (EPSG:3857). Images : Copernicus Sentinel-2 ; images fines affichées en direct depuis <a href="https://livingatlas.arcgis.com/wayback/">Esri Wayback</a>. Khanke : <a href="https://www.dailysabah.com/life/history/drought-reveals-lost-tombs-from-hellenistic-period-in-iraq">AFP, Daily Sabah</a>. Relief autour du lac : Copernicus DEM GLO-30, © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, fourni par COPERNICUS, Union européenne et ESA. Polices : VG5000, Velvetyne, et Outfit pour les chiffres, licence OFL.</p></div>
     </article>
   </aside>
-  <div id="src" aria-live="polite"></div>
-  <div class="dock"><button class="main" id="play">Vider le lac</button><button id="now">Aujourd’hui</button><button id="low">Plus bas</button></div>
+  <div class="dock"><button id="play">Vider le lac</button><button id="now">Aujourd’hui</button><button id="low">Plus bas</button></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -246,6 +277,7 @@ const now=est.find(e=>e.d===DATA.now[0]), all=lv.concat(est);
 const cyc=DATA.sites.filter(s=>s.status==="cyclic").sort((a,b)=>b.z-a.z), deep=DATA.sites.filter(s=>s.status==="deep"), mounds=DATA.mounds;
 const every=[...cyc,...mounds,...deep];
 const day=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const dayS=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 const BASIS={excavation:"Zones de fouille",mound:"Butte tracée",published:"Contour publié",point:"Point seul",unresolved:"À confirmer","mound?":"Repérée par calcul"};
 const el=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p&&p.append(e);return e};
 const h=(n,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e};
@@ -267,13 +299,13 @@ let map,map2,ready=false,vil=null,lastFr=DATA.france[0];
 const phone=()=>$("app").clientWidth<=760, drawer=$("drawer"), panes=[...document.querySelectorAll(".pane")];let tab=null;
 /* Never zoom out much further than the whole lake. */
 const floor=()=>{const c=map.cameraForBounds(LAKE,{padding:pad()});map.setMinZoom(c?Math.max(7.5,c.zoom-.35):8)};
-const pad=()=>{const o=drawer.classList.contains("open"),a=$("app");return phone()?{left:66,top:20,right:20,bottom:o?a.clientHeight*.52+40:110}:{left:92,top:20,bottom:70,right:(o?440:0)+56}};
+const pad=()=>{const o=drawer.classList.contains("open"),a=$("app");return phone()?{left:70,top:130,right:24,bottom:o?a.clientHeight*.52+50:90}:{left:110,top:20,bottom:70,right:(o?440:0)+56}};
 function open(id){
   const was=!!tab;tab=id;for(const p of panes)p.hidden=p.id!==(id||p.id);drawer.classList.toggle("open",!!id);$("app").classList.toggle("shift",!!id);
   for(const p of panes)p.inert=!id;for(const b of $("tabs").children)b.setAttribute("aria-expanded",b.dataset.for===id);
   if(id==="p-lake")ask();
   if(id==="p-fr"){if(!vil)goFr(lastFr);return}
-  if(id&&id!=="p-man"&&vil)leaveFr();if(vil){if(was!==!!id)goFr(vil);return}
+  if(id&&id!=="p-man"&&id!=="p-rel"&&vil)leaveFr();if(vil){if(was!==!!id)goFr(vil);return}
   if(map&&was!==!!id){const wide=map.getZoom()<11;map.setMinZoom(7.5);if(ready&&wide)map.fitBounds(LAKE,{padding:pad(),duration:500}).once("moveend",()=>{if(!vil)floor()});else floor()}
 }
 for(const p of panes){const b=h("button",p.dataset.tab);b.dataset.for=p.id;b.setAttribute("aria-controls",p.id);b.onclick=()=>{open(tab===p.id?null:p.id)};$("tabs").append(b)}
@@ -286,7 +318,7 @@ const water={id:"water",type:"custom",renderingMode:"2d",
     gl.attachShader(this.p,sh(gl.VERTEX_SHADER,`#version 300 es
 in vec2 a;uniform mat4 m;uniform vec4 b;out vec2 u;void main(){u=a;gl_Position=m*vec4(mix(b.xy,b.zw,a),0.,1.);}`));
     gl.attachShader(this.p,sh(gl.FRAGMENT_SHADER,`#version 300 es
-precision highp float;in vec2 u;uniform sampler2D t;uniform float lv,wOn,lOn,cOn,rOn;uniform vec2 sz;out vec4 o;
+precision highp float;in vec2 u;uniform sampler2D t;uniform float lv,wOn,lOn,rOn;uniform vec2 sz;out vec4 o;
 float bed(vec2 p){vec2 q=p*sz-.5,f=fract(q),b=floor(q)+.5;
  vec2 w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,h0=b-1.+w1/g0,h1=b+1.+w3/g1;
  return 255.*(g0.y*(g0.x*texture(t,vec2(h0.x,h0.y)/sz).r+g1.x*texture(t,vec2(h1.x,h0.y)/sz).r)+g1.y*(g0.x*texture(t,vec2(h0.x,h1.y)/sz).r+g1.x*texture(t,vec2(h1.x,h1.y)/sz).r));}
@@ -296,10 +328,9 @@ void main(){float e=bed(u),z=288.+(e-2.)/6.,g=max(fwidth(z),.004),d=lv-z;
   if(d>0.)c=vec4(mix(vec3(.85,.94,.98),vec3(.35,.61,.75),min(d/22.,1.)),1.);
   else{float k=min(-d/18.,1.);c=vec4(k<.5?mix(vec3(1.,.4,0.),vec3(.48,.12,.24),k*2.):mix(vec3(.48,.12,.24),vec3(.09,.04,.11),k*2.-1.),1.);}
  }else if(wOn>.5&&d>0.){float s=sqrt(min(d/22.,1.));c=vec4(mix(vec3(.45,.63,.62),vec3(.07,.27,.33),s),min(1.,.6+d*.24));}
- if(cOn>.5&&e<250.){float k=abs(fract(z-.5)-.5)/g,five=step(abs(mod(z+.5,5.)-.5),.5);float a=(1.-smoothstep(.5,1.4,k))*mix(.35,.8,five)*step(g,.6)*smoothstep(.005,.012,g);c=mix(c,vec4(1.,.93,.75,1.),a);}
  if(lOn>.02&&e<253.){float a=1.-smoothstep(.8,1.9,abs(d)/g);c=mix(c,vec4(1.),a*lOn);}
  o=vec4(c.rgb*c.a,c.a);}`));
-    gl.linkProgram(this.p);const p=this.p;this.u={};for(const n of["m","b","t","lv","wOn","lOn","cOn","rOn","sz"])this.u[n]=gl.getUniformLocation(p,n);
+    gl.linkProgram(this.p);const p=this.p;this.u={};for(const n of["m","b","t","lv","wOn","lOn","rOn","sz"])this.u[n]=gl.getUniformLocation(p,n);
     this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
     const a=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
     const im=new Image();im.onload=()=>{this.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.t);
@@ -311,23 +342,23 @@ void main(){float e=bed(u),z=288.+(e-2.)/6.,g=max(fwidth(z),.004),d=lv-z;
   render(gl,mx){if(!this.t)return;const u=this.u,A=maplibregl.MercatorCoordinate.fromLngLat([FR.west,FR.north]),B=maplibregl.MercatorCoordinate.fromLngLat([FR.east,FR.south]);
     gl.useProgram(this.p);gl.bindVertexArray(this.vao);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.t);
     gl.uniformMatrix4fv(u.m,false,mx);gl.uniform4f(u.b,A.x,A.y,B.x,B.y);gl.uniform1i(u.t,0);gl.uniform1f(u.lv,level);gl.uniform2f(u.sz,FR.w,FR.h);
-    gl.uniform1f(u.wOn,$("ckW").checked?1:0);gl.uniform1f(u.lOn,$("ckL").checked?Math.max(0,Math.min(1,(map.getZoom()-11.5)/1.5)):0);gl.uniform1f(u.cOn,$("ckC").checked?1:0);gl.uniform1f(u.rOn,$("ckR").checked?1:0);
+    gl.uniform1f(u.wOn,$("ckW").checked?1:0);gl.uniform1f(u.lOn,$("ckL").checked?Math.max(0,Math.min(1,(map.getZoom()-11.5)/1.5)):0);gl.uniform1f(u.rOn,$("ckR").checked?1:0);
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null)}
 };
 function photo(m,o){
   if(m.getLayer("ph"))m.removeLayer("ph");if(m.getSource("ph"))m.removeSource("ph");
   if(!o)return;m.addSource("ph",{type:"raster",tiles:tiles(o),tileSize:256,minzoom:11,maxzoom:o.maxz,attribution:"Esri, Vantor, Earthstar Geographics"});
-  m.addLayer({id:"ph",type:"raster",source:"ph",minzoom:12,paint:{"raster-fade-duration":0}},m.getLayer("water")?"water":undefined);
+  m.addLayer({id:"ph",type:"raster",source:"ph",minzoom:12,paint:{"raster-fade-duration":0}},m.getLayer("relief")?"relief":undefined);if(m===map&&!vil)m.setPaintProperty("ph","raster-opacity",val("oPh"));
 }
 try{
   const o={style:base(),bounds:LAKE,maxBounds:AREA,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:7.5,dragRotate:false,pitchWithRotate:false,touchPitch:false};
   map=new maplibregl.Map({...o,container:"m1",cooperativeGestures:window.self!==window.top,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Ctrl + molette pour zoomer","CooperativeGesturesHandler.MacHelpText":"⌘ + molette pour zoomer","CooperativeGesturesHandler.MobileHelpText":"Deux doigts pour déplacer la carte"}});
   map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");map.addControl(new maplibregl.ScaleControl({maxWidth:phone()?96:90}),"bottom-left");map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
   map.on("load",()=>{
-    map.addLayer(water);
+    map.addLayer(terrainLayer(1));map.addLayer(water);photoFade();
     ready=true;if(vil)goFr(vil);else if(shot)photo(map,shot);ask();dates();
   });
-  map.on("moveend",dates);map.on("move",()=>{points();if(map2)map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()})});
+  map.on("moveend",()=>{dates();if(active()&&(!TM||!TM.covers()))wantTerrain()});map.on("move",()=>{points();if(map2)map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()})});
 }catch(e){$("m1").textContent="La carte a besoin de WebGL 2, absent de ce navigateur.";}
 
 /* iOS ignores the viewport limit and part of touch-action, so page zoom is also refused here */
@@ -355,7 +386,7 @@ function points(){
     else if(d.status==="mound"){el("path",{d:`M${p.x} ${p.y-8}l8 13h-16z`,fill:k?"#ffffff":"none",stroke:k?"#000000":"#ffffff","stroke-width":2},g);tip(g,d,"butte à vérifier")}
     else{
       const close=zoom>15&&d.rings;
-      if(!close){el("circle",k===2?{...A,r:6,fill:"#ff6600",stroke:"#000000","stroke-width":2}:{...A,r:k?6:4.5,fill:k?"#000000":"none",stroke:k?"#ff6600":"#ffffff","stroke-width":2},g);
+      if(!close){el("circle",k===2?{...A,r:6,fill:"#ff6600"}:{...A,r:k?6:4.5,fill:k?"#000000":"none",stroke:k?"#ff6600":"#ffffff","stroke-width":2},g);
         if(k===1)el("path",{d:`M${p.x-6} ${p.y}a6 6 0 0 1 12 0z`,fill:"#ff6600"},g)}
       tip(g,d,`commence à sortir sous ${fr(d.z)} m`)}
     if(d===sel&&!(zoom>15&&d.rings))el("circle",{...A,r:12,fill:"none",stroke:"#fff","stroke-width":2},g);
@@ -364,7 +395,7 @@ function points(){
   }
   lab.sort((a,b)=>(b[0]===sel)-(a[0]===sel));
   for(const[d,p]of lab){const w=d.name.length*7.6,H=16;
-    for(const[x,y]of[[p.x+11,p.y-H/2],[p.x-11-w,p.y-H/2],[p.x-w/2,p.y-H-9],[p.x-w/2,p.y+9]]){
+    const e=d===sel?17:11;for(const[x,y]of[[p.x+e,p.y-H/2],[p.x-e-w,p.y-H/2],[p.x-w/2,p.y-H-9],[p.x-w/2,p.y+9]]){
       const b=[x,y,x+w,y+H];if(b[0]<4||b[2]>R.width-4||b[1]<4||b[3]>R.height-4||boxes.some(o=>o[4]!==d&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
       boxes.push([...b,null]);const g=el("g",{class:"pt"},s);g.onclick=()=>pick(d);el("text",{x,y:y+H*.78},g,d.name);break}}
 }
@@ -405,7 +436,7 @@ function compare(){
   split();
 }
 let after=null;
-function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:7});map2.on("load",()=>{map2.ok=true;after()})}else if(map2.ok)put()}
+function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:7});map2.on("load",()=>{map2.ok=true;map2.addLayer(terrainLayer(2));after()})}else if(map2.ok)put()}
 function split(){$("m2").style.clipPath=`inset(0 0 0 ${cut*100}%)`;$("cut").style.left=cut*100+"%";$("cut").setAttribute("aria-valuenow",Math.round(cut*100))}
 $("cut").onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
 $("cut").onpointermove=e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))return;const r=$("map").getBoundingClientRect();cut=Math.max(.03,Math.min(.97,(e.clientX-r.left)/r.width));split()};
@@ -416,12 +447,12 @@ $("other").onchange=compare;who.onchange=()=>pick(every[who.value]);$("go").oncl
 /* ---------- gauge, curve ---------- */
 const gy=v=>(HI-v)/(HI-LO);
 function gauge(){
-  const s=$("gsvg"),r=$("gauge").getBoundingClientRect(),w=r.width,H=r.height,P=12,y=v=>P+gy(v)*(H-2*P);s.textContent="";s.setAttribute("viewBox",`0 0 ${w} ${H}`);
-  for(let v=LO;v<HI;v++)if(v%2===0)el("rect",{x:0,y:y(v+1),width:w*.3,height:y(v)-y(v+1),fill:v%10===0?"#ff6600":"#000000"},s);
-  for(let v=LO;v<=HI;v+=5)el("text",{x:w-6,y:y(v)+5,"text-anchor":"end"},s,v);
-  el("rect",{x:0,y:y(level),width:w,height:H-y(level),fill:"#2b7480",opacity:.42},s);
-  for(const d of cyc)el("rect",{x:w*.3+3,y:y(d.z)-1,width:d===sel?12:7,height:d===sel?4:2.5,fill:level<d.z?"#ff6600":"#5d7a7a"},s);
-  el("rect",{x:0,y:y(level)-1.5,width:w,height:3,fill:"#000000"},s);
+  const s=$("gsvg"),r=$("gauge").getBoundingClientRect(),w=r.width,H=r.height,P=9,X=14,y=v=>P+gy(v)*(H-2*P),ln=(x1,y1,x2,y2,c,k=1)=>el("line",{x1,y1,x2,y2,stroke:c,"stroke-width":k},s);s.textContent="";s.setAttribute("viewBox",`0 0 ${w} ${H}`);if(H<1)return;
+  ln(X+.5,y(HI),X+.5,y(level),"#ffffff");ln(X+.5,y(level),X+.5,y(LO),"#7fd0de",3);
+  for(let v=LO;v<=HI;v++)ln(X,y(v),X+(v%5?5:10),y(v),"#ffffff",v%5?.6:1);
+  for(let v=LO;v<=HI;v+=5)if(Math.abs(y(v)-y(level))>12)el("text",{x:X+15,y:y(v)+4.5},s,v);
+  for(const d of cyc)ln(d===sel?1:6,y(d.z),X-2,y(d.z),level<d.z?"#ff6600":"#b8c4c6",d===sel?2.5:1);
+  ln(0,y(level),X+13,y(level),"#ffffff",2);el("text",{x:X+16,y:y(level)+5,style:"font-size:15px;fill:#ff6600"},s,Math.round(level));
 }
 const T0=Date.parse("2002-01-01"),T1=Date.parse("2027-01-15");let hx,hy;
 function hydro(){
@@ -494,16 +525,16 @@ function dates(){clearTimeout(dates.t);dates.t=setTimeout(async()=>{
     const v=vil,x0=phone()?0:80,x1=W-(phone()||!tab?0:440),X=cut*W,L=await Promise.all(side.map((o,i)=>flight(o,map.unproject([i?(X+x1)/2:(x0+X)/2,y]))));
     if(n===ticket&&vil===v){$("tagL").textContent=L[0];$("tagR").textContent=L[1]}return}
   const e=$("src"),c=map.unproject([(q.left+W-q.right)/2,y]),z=map.getZoom(),inn=c.lng>FR.west&&c.lng<FR.east&&c.lat>FR.south&&c.lat<FR.north,put=(a,b)=>{e.textContent=a;if(b)e.append(h("b",b))};
-  if(!(shot&&z>=12)&&z<14&&inn)return put("Fond : Sentinel-2, ",day(FR.date));
+  if(!(shot&&z>=12)&&z<14&&inn)return put("Fond ",dayS(FR.date));
   const r=await esri(shot&&z>=12?shot:NEW,c);if(n!==ticket||vil)return;
-  if(!r)return put("Fond : Esri, date inconnue ici");
-  put("Fond : Esri, ",day(r.d)+(SUSPECT.includes(r.d)?" (date douteuse)":""));
+  if(!r)return put("Fond, date inconnue");
+  put("Fond ",dayS(r.d)+(SUSPECT.includes(r.d)?" ?":""));
 },300)}
 function frDraw(){
   const L=views(vil),a=L.find(o=>o.k===$("frA").value)||L[0],b=L.find(o=>o.k===$("frB").value)||L[1];
   side=[a,b];$("tagL").textContent=a.t;$("tagR").textContent=b.t;dates();$("m2").style.visibility="visible";$("cut").style.display="block";split();
   if(!ready)return;for(const i of["bk","low"])map.setLayoutProperty(i,"visibility","none");
-  frLayer(map,vil,a);const v=vil;second(()=>{if(vil!==v)return;map2.resize();map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()});for(const i of["bk","low"])map2.setLayoutProperty(i,"visibility","none");frLayer(map2,v,b)});
+  frLayer(map,vil,a);const v=vil;second(()=>{if(vil!==v)return;map2.resize();map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()});for(const i of["bk","low"])map2.setLayoutProperty(i,"visibility","none");frLayer(map2,v,b);map2.moveLayer("relief");photoFade();if(active())wantTerrain(0)});
 }
 function goFr(v){
   const same=vil===v;stop();if(shot){shot=null;if(ready)photo(map,null)}
@@ -519,24 +550,148 @@ function goFr(v){
   if(map){map.setMinZoom(7.5);map.setMaxBounds(null);const p=pad(),W=$("app").clientWidth;cut=phone()||!tab?.5:Math.max(.2,(W-440)/2/W*(v.relief?.64:1));const e=.0042,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:120,left:20}:p,duration:0});map.setMaxBounds(v.box);frDraw();points()}
 }
 function leaveFr(){
-  vil=null;cut=.5;$("app").classList.remove("fr");$("sub").textContent="Sites noyés du lac de Mossoul";$("rOutL").textContent="sites visibles";
+  vil=null;cut=.5;$("app").classList.remove("fr");$("sub").textContent="Sites noyés du lac de Mossoul";$("rOutL").textContent="sites sortis";
   if(ready){frLayer(map,null);if(map2&&map2.ok)frLayer(map2,null);for(const m of[map,map2])if(m&&(m===map||m.ok))for(const i of["bk","low"])m.setLayoutProperty(i,"visibility","visible")}
-  if(map){map.setMaxBounds(null);map.fitBounds(LAKE,{padding:pad(),duration:0});map.setMaxBounds(AREA);floor()}compare();card();ask();
+  if(map){map.setMaxBounds(null);map.fitBounds(LAKE,{padding:pad(),duration:0});map.setMaxBounds(AREA);floor()}compare();card();ask();photoFade();if(active())wantTerrain(0);
 }
 for(const v of DATA.france){const x=h("button",null,"row"),u=h("span",null,"sub");u.append(h("span",v.place));x.append(h("span",null,"dot"),h("span",v.name),h("span",PC(v.n,v.out)+" %","k"),u);x.classList.toggle("out",v.out>0);x.classList.toggle("part",!v.out&&v.max>.2);x.onclick=()=>goFr(v);v.row=x;$("frRows").append(x)}
 /* 10 m pixels are only readable from further out: step back for the wide view, and return after it */
 let near=null;const wide=()=>[$("frA").value,$("frB").value].includes("low");
 $("frA").onchange=$("frB").onchange=()=>{frDraw();if(!map)return;const z=map.getZoom();if(wide()){if(z>14){near={zoom:z,center:map.getCenter()};map.easeTo({zoom:13.6,around:[vil.lon,vil.lat],duration:400})}}else if(near){map.easeTo({...near,duration:400});near=null}};
 
+/* ---------- terrain tools: shade, slope, local relief, height and contours, computed here from raw heights ----------
+   Heights are read from the file bytes, never from a canvas: some browsers add noise to canvas pixels. */
+const RL=[["oPh","Photo satellite",100],["oSh","Ombrage",0],["oLo","Relief local",0],["oSl","Pente",0],["oEl","Altitude",0],["oCo","Courbes de niveau",0]];
+const PRE={"Photo seule":[100,0,0,0,0,0],"Reliefs fins":[20,55,85,0,0,0],"Ombrage":[35,85,0,0,0,0],"Pentes":[15,30,0,90,0,0],"Altitudes":[0,65,0,0,100,45]};
+const slide=(id,t,v,a,b,u)=>{const l=h("label",null,"sl"),i=h("input"),o=h("output",v+u);i.type="range";i.id=id;i.min=a;i.max=b;i.value=v;l.append(h("span",t),i,o);i.oninput=()=>{o.textContent=i.value+u;tune()};return l};
+for(const[id,t,v]of RL)$("rlLayers").append(slide(id,t,v,0,100," %"));
+$("rlTune").append(slide("rLi","Lumière",315,0,360,"°"),slide("rEx","Accentuation",100,25,400," %"));
+const val=i=>+$(i).value/100,active=()=>RL.slice(1).some(([i])=>+$(i).value>0);
+for(const n in PRE){const b=h("button",n);b.setAttribute("aria-pressed",n==="Photo seule");b.dataset.pre=n;b.onclick=()=>{RL.forEach(([i],k)=>{$(i).value=PRE[n][k];$(i).nextSibling.textContent=PRE[n][k]+" %"});if(!vil){$("ckW").checked=n==="Photo seule";$("ckR").checked=false}tune()};$("rlPre").append(b)}
+function photoFade(){for(const m of[map,map2])if(m&&m.style&&(m===map?ready:m.ok))for(const i of["bk","low","ph","fr","fru"])if(m.getLayer(i))m.setPaintProperty(i,"raster-opacity",(m===map)===!vil?val("oPh"):1)}
+function tune(){
+  for(const b of $("rlPre").children)b.setAttribute("aria-pressed",PRE[b.dataset.pre].every((v,k)=>v===+$(RL[k][0]).value));
+  $("app").classList.toggle("lit",active());photoFade();if(active()&&(!TM||!TM.covers()))wantTerrain(0);else said();ask();for(const m of[map,map2])if(m)m.triggerRepaint();
+}
+let TM=null,tmN=0,tmAbort=null;const R0=6378137,mx=l=>l*Math.PI/180*R0,my=l=>R0*Math.log(Math.tan(Math.PI/4+l*Math.PI/360));
+const inflate=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+let mosul=null;const loadMosul=()=>mosul||(mosul=(async()=>{
+  const T=DATA.terrain;let raw;
+  for(const u of location.protocol.startsWith("http")?["assets/terrain.bin","https://etiage.pages.dev/assets/terrain.bin"]:["https://etiage.pages.dev/assets/terrain.bin"])try{const r=await fetch(u);if(!r.ok)continue;raw=await inflate(await r.arrayBuffer());break}catch(e){}
+  if(!raw)throw Error("terrain");
+  const n=T.w*T.h,z=new Float32Array(n);for(let y=0,k=0;y<T.h;y++){let a=0;for(let x=0;x<T.w;x++,k++){a=(a+(raw[k]<<8)+raw[n+k])&65535;z[k]=T.base+a*T.step}}
+  /* the lakebed image, an 8-bit grey PNG */
+  const s=Uint8Array.from(atob(BED.split(",")[1]),c=>c.charCodeAt(0)),V=new DataView(s.buffer),parts=[];let p=8,w,hh;
+  while(p<s.length){const l=V.getUint32(p),t=String.fromCharCode(...s.subarray(p+4,p+8));if(t==="IHDR"){w=V.getUint32(p+8);hh=V.getUint32(p+12)}if(t==="IDAT")parts.push(s.subarray(p+8,p+8+l));p+=12+l}
+  const d=await inflate(new Blob(parts)),b=new Uint8Array(w*hh);
+  for(let y=0;y<hh;y++){const f=d[y*(w+1)],i=y*(w+1)+1,o=y*w;for(let x=0;x<w;x++){const L=x?b[o+x-1]:0,U=y?b[o+x-w]:0,C=x&&y?b[o+x-w-1]:0;let q=0;
+    if(f===1)q=L;else if(f===2)q=U;else if(f===3)q=(L+U)>>1;else if(f===4){const e=L+U-C,A=Math.abs(e-L),B=Math.abs(e-U),D=Math.abs(e-C);q=A<=B&&A<=D?L:B<=D?U:C}b[o+x]=d[i+x]+q}}
+  return{dem:{a:z,w:T.w,h:T.h,m:T.merc},bed:{a:b,w,h:hh,m:FR.merc}};
+})().catch(e=>{mosul=null;throw e}));
+/* smooth sampling (cubic B-spline) of grid g on the target grid; NaN outside */
+function resample(g,M,w,h){
+  const ax=(n,o0,o1,g0,g1,gn)=>{const I=new Int32Array(n),W=new Float32Array(n*4);for(let i=0;i<n;i++){const q=(o0+(o1-o0)*(i+.5)/n-g0)/(g1-g0)*gn-.5,b=Math.floor(q),f=q-b;I[i]=b>=1&&b<gn-2?b:-9;W.set([(1-f)**3/6,(4-6*f*f+3*f*f*f)/6,(1+3*f+3*f*f-3*f*f*f)/6,f*f*f/6],i*4)}return[I,W]};
+  const[X,A]=ax(w,M[0],M[2],g.m[0],g.m[2],g.w),[Y,B]=ax(h,M[3],M[1],g.m[3],g.m[1],g.h),o=new Float32Array(w*h).fill(NaN),a=g.a;
+  for(let y=0;y<h;y++){if(Y[y]<0)continue;for(let x=0;x<w;x++){if(X[x]<0)continue;let s=0;for(let j=0;j<4;j++){const r=(Y[y]-1+j)*g.w+X[x]-1;s+=B[y*4+j]*(A[x*4]*a[r]+A[x*4+1]*a[r+1]+A[x*4+2]*a[r+2]+A[x*4+3]*a[r+3])}o[y*w+x]=s}}
+  return o;
+}
+async function ignHeights(M,w,h,signal){
+  const ask1=async l=>{const r=await fetch(`https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${l}&STYLES=&CRS=EPSG:3857&BBOX=${M.join()}&WIDTH=${w}&HEIGHT=${h}&FORMAT=${encodeURIComponent("image/x-bil;bits=32")}`,{signal});const b=await r.arrayBuffer();if(!r.ok||b.byteLength!==w*h*4)throw Error("ign");return new Float32Array(b)};
+  let z,miss=1;try{z=await ask1("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93");miss=0;for(const v of z)if(!(v>-100))miss++;miss/=z.length}catch(e){if(signal.aborted)throw e}
+  let src="LiDAR HD de l’IGN, 50 cm";
+  if(miss>.02){const q=await ask1("ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES");src=miss>.9?"RGE ALTI de l’IGN, 1 m":src+", complété par RGE ALTI, 1 m";if(z){for(let i=0;i<z.length;i++)if(!(z[i]>-100))z[i]=q[i]}else z=q}
+  for(let i=0;i<z.length;i++)if(!(z[i]>-100))z[i]=NaN;return[z,src];
+}
+const wantTerrain=(t=350)=>{clearTimeout(wantTerrain.t);wantTerrain.t=setTimeout(makeTerrain,t)};
+async function makeTerrain(){
+  if(!map||!ready||!active())return;const id=++tmN,v=vil;tmAbort&&tmAbort.abort();tmAbort=new AbortController();
+  const c=map.getBounds(),k=Math.cos(map.getCenter().lat*Math.PI/180);let M=[mx(c.getWest()),my(c.getSouth()),mx(c.getEast()),my(c.getNorth())];
+  const px=(M[2]-M[0])/map.getCanvas().clientWidth,g=[(M[2]-M[0])*.2,(M[3]-M[1])*.2];M=[M[0]-g[0],M[1]-g[1],M[2]+g[0],M[3]+g[1]];
+  if(!v){const T=DATA.terrain.merc;M=[Math.max(M[0],T[0]),Math.max(M[1],T[1]),Math.min(M[2],T[2]),Math.min(M[3],T[3])];if(M[2]-M[0]<500||M[3]-M[1]<500){$("rlSay").textContent="Pas de relief ici : revenir vers le lac.";return}}
+  const res=Math.max(px,v?.5/k:6.25,(M[2]-M[0])/1500,(M[3]-M[1])/1500),w=Math.max(16,Math.round((M[2]-M[0])/res)),hh=Math.max(16,Math.round((M[3]-M[1])/res));
+  $("rlSay").textContent="Calcul du relief…";let z,src;
+  try{
+    if(v)[z,src]=await ignHeights(M,w,hh,tmAbort.signal);
+    else{const D=await loadMosul();if(id!==tmN)return;z=resample(D.dem,M,w,hh);const b=resample(D.bed,M,w,hh);src="fond du lac à 10 m, tiré de Sentinel-2 ; autour, Copernicus GLO-30, 30 m";
+      for(let i=0;i<z.length;i++){const e=b[i];if(e===e){const q=288+(e-2)/6,t=Math.max(0,Math.min(1,(324.5-q)/3));if(t>0)z[i]=z[i]===z[i]?q*t+z[i]*(1-t):q}}}
+  }catch(e){if(id===tmN&&e.name!=="AbortError")$("rlSay").textContent="Relief indisponible pour le moment.";return}
+  if(id!==tmN||v!==vil)return;
+  const cell=(M[2]-M[0])/w*k,n=w*hh,A=new Float32Array(n*4);
+  let mean=0,cnt=0;for(const q of z)if(q===q){mean+=q;cnt++}if(!cnt){$("rlSay").textContent="Pas de relief ici.";return}mean/=cnt;
+  /* local relief: height minus the average around, three box blurs, holes left out */
+  const r=Math.max(4,Math.min(14,Math.round((v?9:260)/cell)));let sv=new Float32Array(n),sw=new Float32Array(n);for(let i=0;i<n;i++)if(z[i]===z[i]){sv[i]=z[i]-mean;sw[i]=1}
+  const box=(a,o,r,len,step,lines,ls)=>{for(let l=0;l<lines;l++){const s=l*ls;let q=0;for(let i=-r;i<len+r;i++){if(i+r<len&&i+r>=0)q+=a[s+(i+r)*step];if(i-r-1>=0)q-=a[s+(i-r-1)*step];if(i>=0&&i<len)o[s+i*step]=q/(2*r+1)}}};
+  const blur=(a,r,k)=>{const t1=new Float32Array(n);let q=Float32Array.from(a);for(let j=0;j<k;j++){box(q,t1,r,w,1,hh,w);box(t1,q,r,hh,w,w,1)}return q};
+  const sw0=sw;sv=blur(sv,r,3);sw=blur(sw,r,3);
+  /* then divided by how rough the surroundings are, so faint shapes on flat ground show next to steep hills */
+  const L=new Float32Array(n),L2=new Float32Array(n);for(let i=0;i<n;i++)if(sw0[i]){L[i]=z[i]-mean-sv[i]/Math.max(sw[i],1e-4);L2[i]=L[i]*L[i]}
+  const sd=blur(L2,3*r,2),sm=blur(sw0,3*r,2),floor=v?.02:.12;for(let i=0;i<n;i++)L[i]/=Math.sqrt(Math.max(0,sd[i])/Math.max(sm[i],1e-4))+floor;
+  const at=(i,j,q)=>{const e=z[Math.max(0,Math.min(hh-1,j))*w+Math.max(0,Math.min(w-1,i))];return e===e?e:q},S=[],Z=[],pick=Math.max(1,Math.floor(n/9000));
+  for(let y=0,i=0;y<hh;y++)for(let x=0;x<w;x++,i++){const q=z[i];if(q!==q){A[i*4+3]=-1;continue}
+    const gx=(at(x+1,y,q)-at(x-1,y,q))/(2*cell),gy=(at(x,y-1,q)-at(x,y+1,q))/(2*cell);A[i*4]=gx;A[i*4+1]=gy;A[i*4+2]=L[i];
+    if(i%pick===0){S.push(Math.hypot(gx,gy));Z.push(q)}}
+  const pc=(a,p)=>a.sort((s,t)=>s-t)[Math.min(a.length-1,Math.floor(a.length*p))],z0=pc(Z,.02),z1=Math.max(pc(Z,.98),z0+.5);
+  for(let i=0;i<n;i++)if(A[i*4+3]!==-1)A[i*4+3]=Math.max(0,Math.min(1,(z[i]-z0)/(z1-z0)));
+  const step=[.25,.5,1,2,5,10,20,50,100].find(s=>s>=(z1-z0)/14&&(v||s>=1))||200;
+  TM={id,M,w,h:hh,A,z:z.map(q=>q===q?q:-9999),v,z0,z1,step,src,s95:Math.max(pc(S,.95),.004),s80:Math.max(pc(S,.8),.0015),
+    covers(){const b=map.getBounds(),T=v?null:DATA.terrain.merc,lo=(a,i)=>T?Math.max(a,T[i]):a,hi=(a,i)=>T?Math.min(a,T[i]):a,wid=b.getEast()-b.getWest();
+      return this.v===vil&&Math.abs(Math.log2(wid/this.wid))<.6&&lo(mx(b.getWest()),0)>=M[0]-1&&lo(my(b.getSouth()),1)>=M[1]-1&&hi(mx(b.getEast()),2)<=M[2]+1&&hi(my(b.getNorth()),3)<=M[3]+1},wid:c.getEast()-c.getWest()};
+  said();for(const m of[map,map2])if(m)m.triggerRepaint();
+}
+const num=(v,d)=>v.toLocaleString("fr-FR",{maximumFractionDigits:d});
+function said(){
+  const on=active()&&TM&&TM.v===vil,show=(i,t)=>{$(i).textContent=t;$(i).parentNode.hidden=!t};
+  $("rlSay").textContent=on?"Source : "+TM.src+".":active()?$("rlSay").textContent:"Monter un curseur, ou choisir un réglage.";
+  show("kEl",on&&val("oEl")?`Altitude, de ${num(TM.z0,TM.v?1:0)} à ${num(TM.z1,TM.v?1:0)} m`:"");show("kSl",on&&val("oSl")?`Pente, de 0 à ${num(TM.s95*100,TM.s95<.1?1:0)} %`:"");
+  show("kLo",on&&val("oLo")?"Relief local, des creux aux bosses":"");show("kCo",on&&val("oCo")?`Une courbe tous les ${TM.step<1?num(TM.step*100,0)+" cm":TM.step+" m"}`:"");
+}
+const terrainLayer=owner=>({id:"relief",type:"custom",renderingMode:"2d",up:0,
+  onAdd(m,gl){
+    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},p=this.p=gl.createProgram();this.m=m;this.up=0;
+    gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec2 a;uniform mat4 m;out vec2 u;void main(){u=a;gl_Position=m*vec4(a,0.,1.);}`));
+    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;precision highp sampler2D;in vec2 u;uniform sampler2D t,h;uniform float sh,lo,sl,el,co,li,ex,s95,s80,st;uniform vec2 sz;out vec4 o;
+vec3 ramp(float x,vec3 a,vec3 b,vec3 c,vec3 d,vec3 e){x*=4.;return x<1.?mix(a,b,x):x<2.?mix(b,c,x-1.):x<3.?mix(c,d,x-2.):mix(d,e,min(x-3.,1.));}
+void over(inout vec3 c,inout float a,vec3 n,float k){float r=k+a*(1.-k);if(r>0.)c=(n*k+c*a*(1.-k))/r;a=r;}
+float zAt(vec2 p){vec2 q=p*sz-.5,f=fract(q);ivec2 b=ivec2(floor(q)),M=ivec2(sz)-1;
+ #define Z(i,j) texelFetch(h,clamp(b+ivec2(i,j),ivec2(0),M),0).r
+ return mix(mix(Z(0,0),Z(1,0),f.x),mix(Z(0,1),Z(1,1),f.x),f.y);}
+void main(){vec4 q=texture(t,u);if(q.a<-.02)discard;vec3 c=vec3(0.);float a=0.,s=length(q.xy);
+ float z=zAt(u),g=max(fwidth(z),1e-5);
+ over(c,a,ramp(clamp(q.a,0.,1.),vec3(.03,.2,.27),vec3(.13,.48,.46),vec3(.66,.72,.42),vec3(.93,.72,.42),vec3(1.,.96,.88)),el);
+ over(c,a,ramp(clamp(s/s95,0.,1.),vec3(.03,.02,.06),vec3(.32,.09,.2),vec3(1.,.4,0.),vec3(1.,.74,.35),vec3(1.,.97,.85)),sl);
+ float r=.5+.5*tanh(q.z*ex*.8);over(c,a,mix(vec3(.04,.05,.07),vec3(1.,.96,.89),r),lo);
+ float k=ex*clamp(.42/s80,1.,60.);vec3 n=normalize(vec3(-q.xy*k,1.)),L=vec3(sin(li)*.7071,cos(li)*.7071,.7071);float d=clamp(dot(n,L),0.,1.);
+ float A=max(a,sh);if(A>0.){vec3 w=mix(vec3(d*1.15),c*(.25+d*1.15),a);c=mix(c,w,sh/A);a=A;}
+ if(co>0.&&z>-900.){float v=abs(fract(z/st-.5)-.5)*st/g,f=step(abs(mod(z/st+.5,5.)-.5),.5);over(c,a,vec3(1.),(1.-smoothstep(.3,1.3,v))*mix(.45,1.,f)*co*step(g,st*.7)*step(1e-4,g));}
+ o=vec4(clamp(c,0.,1.)*a,a);}`));
+    gl.linkProgram(p);this.u={};for(const n of["m","t","h","sh","lo","sl","el","co","li","ex","s95","s80","st","sz"])this.u[n]=gl.getUniformLocation(p,n);
+    this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+    this.t=[gl.RGBA16F,gl.R32F].map((f,i)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,i?gl.NEAREST:gl.LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return t});
+  },
+  render(gl,X){
+    const T=TM;if(!T||T.v!==vil||(owner===2)!==!!vil||!active())return;const u=this.u;
+    if(this.up!==T.id){this.up=T.id;gl.activeTexture(gl.TEXTURE0);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+      gl.bindTexture(gl.TEXTURE_2D,this.t[0]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,T.w,T.h,0,gl.RGBA,gl.FLOAT,T.A);gl.bindTexture(gl.TEXTURE_2D,this.t[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,T.w,T.h,0,gl.RED,gl.FLOAT,T.z)}
+    /* place the quad in double precision, or it would shake at street scale */
+    const W=2*Math.PI*R0,x=.5+T.M[0]/W,y=.5-T.M[3]/W,sx=(T.M[2]-T.M[0])/W,sy=(T.M[3]-T.M[1])/W,m=new Float32Array(16);for(let i=0;i<4;i++){m[i]=X[i]*sx;m[4+i]=X[4+i]*sy;m[8+i]=X[8+i];m[12+i]=X[i]*x+X[4+i]*y+X[12+i]}
+    gl.useProgram(this.p);gl.bindVertexArray(this.vao);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.t[1]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.t[0]);
+    gl.uniformMatrix4fv(u.m,false,m);gl.uniform1i(u.t,0);gl.uniform1i(u.h,1);for(const[k,i]of[["sh","oSh"],["lo","oLo"],["sl","oSl"],["el","oEl"],["co","oCo"],["ex","rEx"]])gl.uniform1f(u[k],val(i));gl.uniform1f(u.li,+$("rLi").value*Math.PI/180);
+    gl.uniform1f(u.s95,T.s95);gl.uniform1f(u.s80,T.s80);gl.uniform1f(u.st,T.step);gl.uniform2f(u.sz,T.w,T.h);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null);
+  }});
+
 /* ---------- state ---------- */
 function draw(){
   raf=0;if(vil)return points();const n=cyc.filter(d=>st(d)).length;
-  $("rLevel").textContent=fr(level)+" m";$("rWhen").textContent=when?day(when.d)+(when.est?", relu sur image":""):"niveau simulé";$("rOut").textContent=`${n} / ${cyc.length+deep.length}`;
+  $("rLevel").textContent=fr(level)+" m";$("rWhen").textContent=when?dayS(when.d):"simulé";$("rOut").textContent=`${n}/${cyc.length+deep.length}`;
   const g=$("gauge");g.setAttribute("aria-valuenow",level.toFixed(1));g.setAttribute("aria-valuetext",`${fr(level)} mètres, ${n} sites visibles`);
   for(const d of [...cyc,...mounds]){d.row.classList.toggle("out",st(d)===2);d.row.classList.toggle("part",st(d)===1);d.row.classList.toggle("sel",d===sel)}
   const f=$("facts").querySelector("dd");if(f&&sel.status!=="deep")f.textContent=WORD[st(sel)];
   points();gauge();if(tab==="p-lake")hydro();if(map&&ready)map.triggerRepaint();
 }
+$("ckR").addEventListener("change",()=>{$("rampBox").hidden=!$("ckR").checked});
 const ask=()=>{raf||(raf=requestAnimationFrame(draw))};
 function set(v,w=null){level=Math.max(LO,Math.min(HI,v));when=w;ask()}
 let anim=0;const stop=()=>{cancelAnimationFrame(anim);anim=0;$("play").textContent="Vider le lac"};
@@ -545,7 +700,7 @@ $("play").onclick=()=>{if(anim)return stop();free();if(matchMedia("(prefers-redu
   $("play").textContent="Arrêter";const s=performance.now(),f=t=>{const k=Math.min((t-s)/11000,1);level=HI-(HI-LO)*k;when=null;draw();k<1?anim=requestAnimationFrame(f):stop()};anim=requestAnimationFrame(f)};
 $("now").onclick=()=>{stop();free();set(now.v,now)};
 $("low").onclick=()=>{stop();free();const m=lv.reduce((a,b)=>b.v<a.v?b:a);set(m.v,m)};
-for(const i of["ckW","ckL","ckC","ckR"])$(i).onchange=ask;
+for(const i of["ckW","ckL","ckR"])$(i).onchange=ask;
 const G=$("gauge"),drag=e=>{const r=G.getBoundingClientRect();stop();$("ckW").checked=true;set(HI-(e.clientY-r.top-12)/(r.height-24)*(HI-LO))};
 G.onpointerdown=e=>{G.setPointerCapture(e.pointerId);drag(e)};G.onpointermove=e=>{if(G.hasPointerCapture(e.pointerId))drag(e)};
 G.onkeydown=e=>{const s={ArrowUp:.5,ArrowRight:.5,ArrowDown:-.5,ArrowLeft:-.5,PageUp:5,PageDown:-5}[e.key];if(s){e.preventDefault();stop();set(level+s)}else if(e.key==="Home"||e.key==="End"){e.preventDefault();stop();set(e.key==="Home"?LO:HI)}};

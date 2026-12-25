@@ -18,7 +18,8 @@ def build(src, dst):
         if v["name"] in relief: v["relief"] = {"box": relief[v["name"]]["box"], "img": "data:image/webp;base64," + b64(relief[v["name"]]["file"])}
         if "low" in v: v["low"]["img"] = "data:image/jpeg;base64," + b64(v["low"].pop("file"))
     h = open("site/template.html", encoding="utf8").read()
-    for k, v in {"__FONT__": "data:font/woff2;base64," + b64("site/assets/VG5000-Regular.woff2"),
+    d["terrain"] = json.load(open("data/derived/terrain.json"))   # heights in site/assets/terrain.bin, loaded on demand
+    for k, v in {"__DIGITS__": "data:font/woff2;base64," + b64("site/assets/Outfit-digits.woff2"), "__FONT__": "data:font/woff2;base64," + b64("site/assets/VG5000-Regular.woff2"),
                  "__LOW__": "data:image/webp;base64," + b64("site/assets/low.webp"), "__BED__": "data:image/png;base64," + b64("site/assets/bed.png"),
                  "__NSCENES__": str(len(json.load(open("data/derived/scenes.json")))), "__DATA__": json.dumps(d, ensure_ascii=False, separators=(",", ":"))}.items():
         assert k in h; h = h.replace(k, v)

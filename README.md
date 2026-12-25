@@ -33,6 +33,14 @@ done
 
 The "Hauteur par rapport à l'eau" view is this model minus the lake level. A relative elevation model (REM) does the same along a river, where the water surface slopes and must be interpolated first. The lake is flat, so no such step is needed here.
 
+## Relief tools
+
+The Relief tab layers shading, local relief, slope, height and contours over the photo, each with its own opacity. Everything is computed in the browser from raw heights (`terrainLayer` and `makeTerrain` in `site/template.html`).
+
+- Mosul: our 10 m lakebed below 326 m, blended into Copernicus DEM GLO-30 around it. `23_terrain` writes `site/assets/terrain.bin`, loaded only when a tool is used. It lowers nothing by hand: the 1.2 m offset between the two is measured on ground seen by both.
+- France: IGN LiDAR HD heights at 50 cm, requested live for the current view, with RGE ALTI where LiDAR is missing.
+- Local relief is the height minus the surrounding average, divided by how rough the surroundings are. It shows shapes, not measured heights.
+
 ## France
 
 The France tab covers six places drowned by reservoirs. IGN layers load live: aerial photos of 1950-1965, yearly photos, LiDAR HD ground model.
@@ -76,4 +84,4 @@ Capture dates shown on the map are read live at the centre of the view, from Esr
 
 ## Sources
 
-Sites: Titolo 2021, doi:10.3390/rs13040786, CC BY 4.0. Font: VG5000 by Justin Bihan, Velvetyne, SIL OFL 1.1 (`site/assets/VG5000-LICENSE.txt`). Lake levels: DAHITI, DGFI-TUM, for non-commercial use; cite Schwatke et al. 2015, doi:10.5194/hess-19-4345-2015. France: IGN-F/Géoportail, Licence Ouverte Etalab 2.0. Imagery: Copernicus Sentinel-2 via Earth Search; Esri World Imagery Wayback, displayed live and not stored (check terms before publishing).
+Sites: Titolo 2021, doi:10.3390/rs13040786, CC BY 4.0. Font: VG5000 by Justin Bihan, Velvetyne, SIL OFL 1.1 (`site/assets/VG5000-LICENSE.txt`). Figures: Outfit, SIL OFL 1.1 (`site/assets/Outfit-LICENSE.txt`). Terrain: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Lake levels: DAHITI, DGFI-TUM, for non-commercial use; cite Schwatke et al. 2015, doi:10.5194/hess-19-4345-2015. France: IGN-F/Géoportail, Licence Ouverte Etalab 2.0. Imagery: Copernicus Sentinel-2 via Earth Search; Esri World Imagery Wayback, displayed live and not stored (check terms before publishing).
