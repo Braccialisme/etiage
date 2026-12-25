@@ -51,6 +51,7 @@ label.ck{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}
 .gauge{position:absolute;left:16px;top:172px;bottom:136px;max-height:520px;width:60px;border-radius:8px;overflow:hidden;touch-action:none;cursor:ns-resize;background:#f2f2f2}
 .gauge svg{position:absolute;inset:0;width:100%;height:100%}
 .gauge text{font:14px var(--font);fill:#000}
+#src{position:absolute;left:110px;bottom:88px;background:#000;border-radius:6px;padding:4px 10px;font-size:14px;color:var(--soft)}#src b{color:var(--key)}
 .dock{position:absolute;left:60px;bottom:20px;display:flex;gap:8px}
 
 .drawer{position:absolute;top:0;right:0;bottom:0;width:var(--w);background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
@@ -97,7 +98,7 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 .mon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
 .mon span{display:grid;gap:4px;text-align:center;font-size:12px;color:var(--soft)}
 .mon i{display:block;height:54px;background:linear-gradient(to top,var(--key) var(--p),#262626 var(--p))}
-.app.fr .gauge,.app.fr .dock,.app.fr #pts{display:none}
+.app.fr .gauge,.app.fr .dock,.app.fr #src{display:none}
 .maplibregl-ctrl-bottom-right{right:0;bottom:0;transition:right .32s}
 .app.shift .maplibregl-ctrl-bottom-right{right:calc(var(--w) + var(--tab))}
 .maplibregl-ctrl-attrib{font:11px var(--font);background:#000!important;color:#ddd}
@@ -115,6 +116,8 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
   .tabs{right:auto;left:0;top:auto;bottom:100%;width:100%;display:flex;gap:2px}
   .tabs button{writing-mode:horizontal-tb;transform:none;width:auto;flex:1;padding:11px 0;border-radius:8px 8px 0 0;font-size:12px}
   .drawer.open~.dock{display:none}
+  #src{left:66px;bottom:106px;font-size:13px}.app.shift #src{bottom:calc(52% + 46px)}
+  .tag{font-size:12px;padding:4px 7px}.app.shift .tag{bottom:calc(52% + 46px)}#tagL{right:22px}#tagR{left:22px}
   .pane{padding:16px 16px 32px}
   .app.shift .maplibregl-ctrl-bottom-right{right:0}
   .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{display:none}
@@ -187,7 +190,7 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
     </div>
     <div class="pane" id="p-fr" data-tab="France" hidden>
       <div class="top"><h2>Villages noyés de France</h2><button class="x" data-close>Ranger</button></div>
-      <p class="small soft">L’IGN a photographié ces vallées avant les barrages. Choisir un lieu, puis glisser la limite entre deux images.</p>
+      <p class="small soft">L’IGN a photographié ces vallées avant les barrages. Choisir un lieu, puis glisser la limite entre deux images. Le trait orange entoure les maisons de l’ancien village, au même endroit sur les deux. Photo ancienne et photo récente sont calées à moins de 10 m près en général.</p>
       <div class="list" id="frRows"></div>
       <div class="opts" id="frBox">
         <h3 id="frName"></h3>
@@ -221,9 +224,10 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
       <div class="sec"><h3>Ce qu’Étiage ne dit pas</h3><ul><li>Il ne prouve pas qu’un site est intact.</li><li>Il ne prédit pas le lac. Il compte ce qu’ont fait les hivers passés.</li><li>Un simple point donne une valeur approximative. « À confirmer » veut dire que rien n’est reconnaissable à l’endroit publié.</li><li>Les dates des images fines viennent d’Esri et ne sont pas toujours justes. Deux ont été retirées, car le lac y est bien plus haut que ce jour-là.</li><li>Les années de sortie sont déduites du niveau, pas constatées sur place.</li></ul></div>
       <div class="sec"><h3>Est-ce fiable ?</h3><p>Comparée à des images à 50 cm d’octobre 2010, antérieures à toutes celles du calcul, la rive tombe à 10 m près en médiane, sur 7 zones. Kemune est bien au sec dans le modèle lors de ses quatre épisodes connus : 2010, 2013, 2018 et 2022.</p></div>
       <div class="sec"><h3>Notre règle</h3><p>Dire où et quand un site sort de l’eau peut aussi servir aux pilleurs. Les sites affichés ici ont tous des positions déjà publiées par des chercheurs. Ce que nous repérons nous-mêmes n’est pas mis en ligne : c’est montré d’abord à des archéologues. Étiage est un projet amateur, sans usage commercial.</p></div>
-      <div class="sec"><h3>Sources</h3><p class="small soft">Sites : <a href="https://doi.org/10.3390/rs13040786">Titolo 2021</a>, CC BY 4.0. Niveaux : <a href="https://dahiti.dgfi.tum.de/en/118/">DAHITI</a>, TU Munich. France : IGN, photos aériennes et LiDAR HD, licence Etalab 2.0. Images : Copernicus Sentinel-2 ; images fines affichées en direct depuis <a href="https://livingatlas.arcgis.com/wayback/">Esri Wayback</a>. Khanke : <a href="https://www.dailysabah.com/life/history/drought-reveals-lost-tombs-from-hellenistic-period-in-iraq">AFP, Daily Sabah</a>. Police : VG5000, Velvetyne, licence OFL.</p></div>
+      <div class="sec"><h3>Sources</h3><p class="small soft">Sites : <a href="https://doi.org/10.3390/rs13040786">Titolo 2021</a>, CC BY 4.0. Niveaux : <a href="https://dahiti.dgfi.tum.de/en/118/">DAHITI</a>, TU Munich. France : IGN, photos aériennes et LiDAR HD, licence Etalab 2.0. Date du fond lue au centre de la vue, dans les données Esri et IGN. Projection d’affichage : Web Mercator (EPSG:3857). Images : Copernicus Sentinel-2 ; images fines affichées en direct depuis <a href="https://livingatlas.arcgis.com/wayback/">Esri Wayback</a>. Khanke : <a href="https://www.dailysabah.com/life/history/drought-reveals-lost-tombs-from-hellenistic-period-in-iraq">AFP, Daily Sabah</a>. Police : VG5000, Velvetyne, licence OFL.</p></div>
     </article>
   </aside>
+  <div id="src" aria-live="polite"></div>
   <div class="dock"><button class="main" id="play">Vider le lac</button><button id="now">Aujourd’hui</button><button id="low">Plus bas</button></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -248,20 +252,23 @@ const st=d=>stAt(d,level);
 /* ---------- map ---------- */
 const tiles=o=>[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${o.release}/{z}/{y}/{x}`];
 const corners=[[FR.west,FR.north],[FR.east,FR.north],[FR.east,FR.south],[FR.west,FR.south]];
-const NEW=[...cyc,...mounds].flatMap(d=>d.photos).reduce((a,b)=>b.release*1>a.release*1?b:a);
-const base=()=>({version:8,sources:{bk:{type:"raster",tiles:tiles(NEW),tileSize:256,maxzoom:17,attribution:"Esri, Vantor, Earthstar Geographics"},low:{type:"image",url:LOWIMG,coordinates:corners}},layers:[{id:"bg",type:"background",paint:{"background-color":"#000000"}},{id:"bk",type:"raster",source:"bk",paint:{"raster-fade-duration":0,"raster-brightness-max":["interpolate",["linear"],["zoom"],11,0,13,1]}},{id:"low",type:"raster",source:"low",maxzoom:14,paint:{"raster-saturation":-.15,"raster-brightness-max":.92,"raster-fade-duration":0}}]});
+const NEW={release:DATA.meta.latest};
+const base=()=>({version:8,sources:{bk:{type:"raster",tiles:tiles(NEW),tileSize:256,maxzoom:17,attribution:"Esri, Vantor, Earthstar Geographics"},low:{type:"image",url:LOWIMG,coordinates:corners}},layers:[{id:"bg",type:"background",paint:{"background-color":"#000000"}},{id:"bk",type:"raster",source:"bk",paint:{"raster-fade-duration":0,"raster-saturation":["interpolate",["linear"],["zoom"],12,-.25,14,0],"raster-brightness-max":["interpolate",["linear"],["zoom"],12,.72,14,1]}},{id:"low",type:"raster",source:"low",maxzoom:14,paint:{"raster-saturation":-.35,"raster-brightness-max":.74,"raster-contrast":-.12,"raster-fade-duration":0}}]});
+const AREA=[[41.6,35.6],[44,37.7]];   /* satellite tiles exist all over it, so no empty edge */
 const LAKE=[[FR.west+.045,FR.south+.012],[FR.east-.01,FR.north-.02]];
 let map,map2,ready=false,vil=null,lastFr=DATA.france[0];
 /* ---------- drawer ---------- */
 const phone=()=>$("app").clientWidth<=760, drawer=$("drawer"), panes=[...document.querySelectorAll(".pane")];let tab=null;
+/* Never zoom out much further than the whole lake. */
+const floor=()=>{const c=map.cameraForBounds(LAKE,{padding:pad()});map.setMinZoom(c?Math.max(7.5,c.zoom-.35):8)};
 const pad=()=>{const o=drawer.classList.contains("open"),a=$("app");return phone()?{left:66,top:20,right:20,bottom:o?a.clientHeight*.52+40:110}:{left:92,top:20,bottom:70,right:(o?440:0)+56}};
 function open(id){
   const was=!!tab;tab=id;for(const p of panes)p.hidden=p.id!==(id||p.id);drawer.classList.toggle("open",!!id);$("app").classList.toggle("shift",!!id);
   for(const p of panes)p.inert=!id;for(const b of $("tabs").children)b.setAttribute("aria-expanded",b.dataset.for===id);
   if(id==="p-lake")ask();
   if(id==="p-fr"){if(!vil)goFr(lastFr);return}
-  if(id&&id!=="p-man"&&vil)leaveFr();if(vil)return;
-  if(map&&ready&&map.getZoom()<11&&was!==!!id)map.fitBounds(LAKE,{padding:pad(),duration:500});
+  if(id&&id!=="p-man"&&vil)leaveFr();if(vil){if(was!==!!id)goFr(vil);return}
+  if(map&&was!==!!id){const wide=map.getZoom()<11;map.setMinZoom(7.5);if(ready&&wide)map.fitBounds(LAKE,{padding:pad(),duration:500}).once("moveend",()=>{if(!vil)floor()});else floor()}
 }
 for(const p of panes){const b=h("button",p.dataset.tab);b.dataset.for=p.id;b.setAttribute("aria-controls",p.id);b.onclick=()=>{open(tab===p.id?null:p.id)};$("tabs").append(b)}
 for(const b of document.querySelectorAll("[data-close]"))b.onclick=()=>open(null);
@@ -307,21 +314,23 @@ function photo(m,o){
   m.addLayer({id:"ph",type:"raster",source:"ph",minzoom:12,paint:{"raster-fade-duration":0}},m.getLayer("water")?"water":undefined);
 }
 try{
-  const o={style:base(),bounds:LAKE,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:8.5,dragRotate:false,pitchWithRotate:false,touchPitch:false};
+  const o={style:base(),bounds:LAKE,maxBounds:AREA,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:7.5,dragRotate:false,pitchWithRotate:false,touchPitch:false};
   map=new maplibregl.Map({...o,container:"m1",cooperativeGestures:window.self!==window.top,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Ctrl + molette pour zoomer","CooperativeGesturesHandler.MacHelpText":"⌘ + molette pour zoomer","CooperativeGesturesHandler.MobileHelpText":"Deux doigts pour déplacer la carte"}});
   map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");map.addControl(new maplibregl.ScaleControl(),"bottom-left");map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
   map.on("load",()=>{
     map.addLayer(water);
-    map.addSource("out",{type:"geojson",data:{type:"FeatureCollection",features:cyc.filter(d=>d.rings).flatMap(d=>d.rings.map(r=>({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:r}})))}});
-    map.addLayer({id:"out",type:"line",source:"out",minzoom:12.5,paint:{"line-color":"#ff6600","line-width":2}});
-    ready=true;if(vil)goFr(vil);else if(shot)photo(map,shot);ask();
+    ready=true;if(vil)goFr(vil);else if(shot)photo(map,shot);ask();dates();
   });
-  map.on("move",()=>{points();if(map2)map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()})});
+  map.on("moveend",dates);map.on("move",()=>{points();if(map2)map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()})});
 }catch(e){$("m1").textContent="La carte a besoin de WebGL 2, absent de ce navigateur.";}
 
 /* sites on the map */
 function points(){
-  if(!map)return;const s=$("pts");s.textContent="";const boxes=[],R=s.getBoundingClientRect(),zoom=map.getZoom(),P=d=>map.project([d.lon,d.lat]),inn=p=>p.x>-20&&p.y>-20&&p.x<R.width+20&&p.y<R.height+20;
+  if(!map)return;const s=$("pts");s.textContent="";
+  const ring=r=>el("path",{d:"M"+r.map(c=>{const q=map.project(c);return q.x.toFixed(1)+" "+q.y.toFixed(1)}).join("L")+"z",fill:"none",stroke:"#ff6600","stroke-width":2.5,"stroke-linejoin":"round"},s);
+  if(vil){ring(vil.ring);const q=vil.ring.map(c=>map.project(c)),t=q.reduce((a,b)=>b.y<a.y?b:a);el("text",{x:(Math.min(...q.map(a=>a.x))+Math.max(...q.map(a=>a.x)))/2,y:t.y-10,"text-anchor":"middle"},el("g",{class:"pt"},s),vil.name);return}
+  if(map.getZoom()>12.5)for(const d of cyc)if(d.rings)d.rings.forEach(ring);
+  const boxes=[],R=s.getBoundingClientRect(),zoom=map.getZoom(),P=d=>map.project([d.lon,d.lat]),inn=p=>p.x>-20&&p.y>-20&&p.x<R.width+20&&p.y<R.height+20;
   const tip=(g,d,t)=>el("title",{},g,`${d.name}, ${t}`),lab=[];
   for(const d of [...deep,...mounds,...cyc].sort((a,b)=>(a===sel)-(b===sel))){
     const p=P(d);if(!inn(p))continue;const g=el("g",{class:"pt"},s),k=st(d),A={cx:p.x,cy:p.y};
@@ -361,7 +370,7 @@ function card(){
 function show(o){
   stop();if(shot===o){shot=null;if(ready)photo(map,null);$("ckW").checked=true}
   else{shot=o;if(ready)photo(map,o);$("ckW").checked=false;$("ckL").checked=true;if(o.level)set(o.level,{t:Date.parse(o.date),d:o.date,v:o.level});if(map&&map.getZoom()<14)fly()}
-  compare();card();ask();
+  compare();card();ask();dates();
 }
 function fly(){if(map)map.flyTo({center:[sel.lon,sel.lat],zoom:(sel.ha>5?15.2:16.3)-(phone()?.7:0),offset:phone()?[0,tab?-$("app").clientHeight*.22:0]:[tab?-200:20,0],duration:matchMedia("(prefers-reduced-motion:reduce)").matches?0:1800})}
 function pick(d,go=true){
@@ -380,7 +389,7 @@ function compare(){
   split();
 }
 let after=null;
-function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:8.5});map2.on("load",()=>{map2.ok=true;after()})}else if(map2.ok)put()}
+function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:7});map2.on("load",()=>{map2.ok=true;after()})}else if(map2.ok)put()}
 function split(){$("m2").style.clipPath=`inset(0 0 0 ${cut*100}%)`;$("cut").style.left=cut*100+"%";$("cut").setAttribute("aria-valuenow",Math.round(cut*100))}
 $("cut").onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
 $("cut").onpointermove=e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))return;const r=$("map").getBoundingClientRect();cut=Math.max(.03,Math.min(.97,(e.clientX-r.left)/r.width));split()};
@@ -429,23 +438,50 @@ $("deep").textContent=`${deep.length} sites jamais vus hors de l’eau sur les i
 const ign=(l,style,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=${style}&FORMAT=image/${f}&TILEMATRIXSET=__M__&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 const O="ORTHOIMAGERY.ORTHOPHOTOS",PC=(a,b)=>a?Math.round(100*b/a):0,MON=["janv.","févr.","mars","avril","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const views=v=>[
-  {k:"old",t:"Photo 1950-1965",u:ign(O+".1950-1965","BDORTHOHISTORIQUE","png").replace("__M__","PM_0_18"),z:18},
+  {k:"old",t:"Photo 1950-1965",g:"ORTHOIMAGERY.ORTHOPHOTOS.1950-1965.GRAPHE-MOSAIQUAGE:graphe",w:"Photo",u:ign(O+".1950-1965","BDORTHOHISTORIQUE","png").replace("__M__","PM_0_18"),z:18},
   ...(v.low?[{k:"low",t:"Sentinel-2, "+day(v.low.date),img:v.low}]:[]),
   ...(v.ortho?[{k:"dry",t:"Photo aérienne "+v.ortho,u:ign(O+v.ortho,"normal","jpeg").replace("__M__",+v.ortho>=2013&&+v.ortho<2019?"PM_0_18":+v.ortho>=2019?"PM_6_19":"PM_6_18"),z:18}]:[]),
-  {k:"lidar",t:"LiDAR, sol nu",u:ign("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW","normal","png").replace("__M__","PM_0_18"),z:18},
-  {k:"now",t:"Photo récente",u:ign(O,"normal","jpeg").replace("__M__","PM_0_19"),z:19}];
+  {k:"lidar",t:"LiDAR, sol nu",g:"IGNF_LIDAR-HD_METADONNEE:metadata",w:"LiDAR",u:ign("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW","normal","png").replace("__M__","PM_0_18"),z:18},
+  {k:"now",t:"Photo récente",g:"ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE:graphe_bdortho",w:"Photo",u:ign(O,"normal","jpeg").replace("__M__","PM_0_19"),z:19}];
 function frLayer(m,v,o){
-  for(const i of["frl","fr"]){if(m.getLayer(i))m.removeLayer(i);if(m.getSource(i))m.removeSource(i)}
+  if(m.getLayer("fr"))m.removeLayer("fr");if(m.getSource("fr"))m.removeSource("fr");
   if(!v)return;
   if(o.img){const[w,s,e,n]=o.img.box;m.addSource("fr",{type:"image",url:o.img.img,coordinates:[[w,n],[e,n],[e,s],[w,s]]})}
   else m.addSource("fr",{type:"raster",tiles:[o.u],tileSize:256,minzoom:6,maxzoom:o.z,attribution:"IGN-F/Géoportail"});
   m.addLayer({id:"fr",type:"raster",source:"fr",paint:{"raster-fade-duration":0}});
-  m.addSource("frl",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:v.ring}}});
-  m.addLayer({id:"frl",type:"line",source:"frl",paint:{"line-color":"#ff6600","line-width":2}});
 }
+let side=[];
+/* ---------- capture date of what is on screen, asked live from Esri and IGN ---------- */
+const memo=new Map(),SUSPECT=["2014-09-07","2019-10-21"];
+const get=u=>{if(!memo.has(u))memo.set(u,fetch(u).then(r=>r.ok?r.json():Promise.reject()).catch(()=>{memo.delete(u);return null}));return memo.get(u)};
+const snap=c=>[c.lng.toFixed(3),c.lat.toFixed(3)];
+async function esri(o,c){
+  const z=Math.max(10,Math.min(o.maxz||17,Math.round(map.getZoom()+1))),[x,y]=snap(c),base=DATA.meta.urls[o.release];if(!base)return null;
+  const j=await get(`${base}/${23-z}/query?f=json&where=1%3D1&returnGeometry=false&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SRC_DATE2,SRC_RES,NICE_DESC&geometry=${x}%2C${y}`);
+  const a=j&&j.features&&j.features[0]&&j.features[0].attributes;return a&&a.SRC_DATE2?{d:new Date(a.SRC_DATE2).toISOString().slice(0,10),r:a.SRC_RES}:null;
+}
+const span=(a,b)=>{a=a.slice(0,10);b=(b||a).slice(0,10);if(a===b)return "du "+day(a);const de=t=>(/^[aoé]/.test(t)?"d’":"de ")+t;const m=s=>new Date(s).toLocaleDateString("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"});return de(a.slice(0,7)===b.slice(0,7)?m(a):a.slice(0,4)===b.slice(0,4)?m(a).replace(/ \d+$/,"")+" à "+m(b):m(a)+" à "+m(b))};
+async function flight(v,c){
+  if(!v.g)return v.t;const[x,y]=snap(c);
+  const j=await get("https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&COUNT=1&TYPENAMES="+v.g+"&CQL_FILTER="+encodeURIComponent(`INTERSECTS(geom,SRID=4326;POINT(${x} ${y}))`));
+  const p=j&&j.features&&j.features[0]&&j.features[0].properties;if(!p)return v.t+", date inconnue ici";
+  const a=p.date_vol||p.begin_date||p.date_debut_acquisition;return a?v.w+" "+span(a,p.end_date||p.date_fin_acquisition):v.t;
+}
+let ticket=0;
+function dates(){clearTimeout(dates.t);dates.t=setTimeout(async()=>{
+  if(!map)return;const n=++ticket,W=$("app").clientWidth,q=pad(),y=(q.top+$("app").clientHeight-q.bottom)/2;
+  if(vil){
+    const v=vil,x0=phone()?0:80,x1=W-(phone()||!tab?0:440),X=cut*W,L=await Promise.all(side.map((o,i)=>flight(o,map.unproject([i?(X+x1)/2:(x0+X)/2,y]))));
+    if(n===ticket&&vil===v){$("tagL").textContent=L[0];$("tagR").textContent=L[1]}return}
+  const e=$("src"),c=map.unproject([(q.left+W-q.right)/2,y]),z=map.getZoom(),inn=c.lng>FR.west&&c.lng<FR.east&&c.lat>FR.south&&c.lat<FR.north,put=(a,b)=>{e.textContent=a;if(b)e.append(h("b",b))};
+  if(!(shot&&z>=12)&&z<14&&inn)return put("Fond : Sentinel-2, ",day(FR.date));
+  const r=await esri(shot&&z>=12?shot:NEW,c);if(n!==ticket||vil)return;
+  if(!r)return put("Fond : Esri, date inconnue ici");
+  put("Fond : Esri, ",day(r.d)+(SUSPECT.includes(r.d)?" (date douteuse)":""));
+},300)}
 function frDraw(){
   const L=views(vil),a=L.find(o=>o.k===$("frA").value)||L[0],b=L.find(o=>o.k===$("frB").value)||L[1];
-  $("tagL").textContent=a.t;$("tagR").textContent=b.t;$("m2").style.visibility="visible";$("cut").style.display="block";split();
+  side=[a,b];$("tagL").textContent=a.t;$("tagR").textContent=b.t;dates();$("m2").style.visibility="visible";$("cut").style.display="block";split();
   if(!ready)return;for(const i of["bk","low"])map.setLayoutProperty(i,"visibility","none");
   frLayer(map,vil,a);const v=vil;second(()=>{if(vil!==v)return;map2.resize();map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()});for(const i of["bk","low"])map2.setLayoutProperty(i,"visibility","none");frLayer(map2,v,b)});
 }
@@ -460,19 +496,19 @@ function goFr(v){
   bars("frMon",MON.map((m,i)=>[m,...v.months[i]]),1);bars("frYr",Object.entries(v.years).map(([y,a])=>["’"+y.slice(2),a[0],a[1]]),3);
   $("rLevel").textContent=PC(v.n,v.out)+" %";$("rWhen").textContent="des passages, village sorti";
   const k=v.months.map(a=>PC(...a)),top=k.indexOf(Math.max(...k));$("rOut").textContent=v.out?MON[top]:"aucun";$("rOutL").textContent="mois le plus sorti";
-  if(map){const p=pad(),W=$("app").clientWidth;cut=phone()?.5:Math.max(.2,(W-440)/2/W);const e=.0046,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:110,left:20}:p,duration:0});frDraw()}
+  if(map){map.setMinZoom(7.5);map.setMaxBounds(null);const p=pad(),W=$("app").clientWidth;cut=phone()||!tab?.5:Math.max(.2,(W-440)/2/W);const e=.0075,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:120,left:20}:p,duration:0});map.setMaxBounds(v.box);frDraw();points()}
 }
 function leaveFr(){
   vil=null;cut=.5;$("app").classList.remove("fr");$("sub").textContent="Sites noyés du lac de Mossoul";$("rOutL").textContent="sites visibles";
   if(ready){frLayer(map,null);if(map2&&map2.ok)frLayer(map2,null);for(const m of[map,map2])if(m&&(m===map||m.ok))for(const i of["bk","low"])m.setLayoutProperty(i,"visibility","visible")}
-  if(map)map.fitBounds(LAKE,{padding:pad(),duration:0});compare();card();ask();
+  if(map){map.setMaxBounds(null);map.fitBounds(LAKE,{padding:pad(),duration:0});map.setMaxBounds(AREA);floor()}compare();card();ask();
 }
 for(const v of DATA.france){const x=h("button",null,"row"),u=h("span",null,"sub");u.append(h("span",v.place));x.append(h("span",null,"dot"),h("span",v.name),h("span",PC(v.n,v.out)+" %","k"),u);x.classList.toggle("out",v.out>0);x.classList.toggle("part",!v.out&&v.max>.2);x.onclick=()=>goFr(v);v.row=x;$("frRows").append(x)}
 $("frA").onchange=$("frB").onchange=frDraw;
 
 /* ---------- state ---------- */
 function draw(){
-  raf=0;if(vil)return;const n=cyc.filter(d=>st(d)).length;
+  raf=0;if(vil)return points();const n=cyc.filter(d=>st(d)).length;
   $("rLevel").textContent=fr(level)+" m";$("rWhen").textContent=when?day(when.d)+(when.est?", relu sur image":""):"niveau simulé";$("rOut").textContent=`${n} / ${cyc.length+deep.length}`;
   const g=$("gauge");g.setAttribute("aria-valuenow",level.toFixed(1));g.setAttribute("aria-valuetext",`${fr(level)} mètres, ${n} sites visibles`);
   for(const d of [...cyc,...mounds]){d.row.classList.toggle("out",st(d)===2);d.row.classList.toggle("part",st(d)===1);d.row.classList.toggle("sel",d===sel)}
@@ -482,7 +518,7 @@ function draw(){
 const ask=()=>{raf||(raf=requestAnimationFrame(draw))};
 function set(v,w=null){level=Math.max(LO,Math.min(HI,v));when=w;ask()}
 let anim=0;const stop=()=>{cancelAnimationFrame(anim);anim=0;$("play").textContent="Vider le lac"};
-const free=()=>{if(shot){shot=null;if(ready)photo(map,null);compare();card()}$("ckW").checked=true};
+const free=()=>{if(shot){shot=null;dates();if(ready)photo(map,null);compare();card()}$("ckW").checked=true};
 $("play").onclick=()=>{if(anim)return stop();free();if(matchMedia("(prefers-reduced-motion:reduce)").matches)return set(LO);
   $("play").textContent="Arrêter";const s=performance.now(),f=t=>{const k=Math.min((t-s)/11000,1);level=HI-(HI-LO)*k;when=null;draw();k<1?anim=requestAnimationFrame(f):stop()};anim=requestAnimationFrame(f)};
 $("now").onclick=()=>{stop();free();set(now.v,now)};
@@ -493,8 +529,8 @@ G.onpointerdown=e=>{G.setPointerCapture(e.pointerId);drag(e)};G.onpointermove=e=
 G.onkeydown=e=>{const s={ArrowUp:.5,ArrowRight:.5,ArrowDown:-.5,ArrowLeft:-.5,PageUp:5,PageDown:-5}[e.key];if(s){e.preventDefault();stop();set(level+s)}else if(e.key==="Home"||e.key==="End"){e.preventDefault();stop();set(e.key==="Home"?LO:HI)}};
 $("hydro").onclick=e=>{stop();free();const x=e.clientX-$("hydro").getBoundingClientRect().left;const o=all.reduce((a,b)=>Math.abs(hx(b.t)-x)<Math.abs(hx(a.t)-x)?b:a);set(o.v,o)};
 for(const[n,b]of[["Tout le lac",LAKE],["Plaine amont",[[42.47,36.79],[42.60,36.90]]],["Kemune et le coude",[[42.60,36.74],[42.76,36.81]]],["Baie de l’est",[[42.84,36.60],[43.0,36.72]]]]){const k=h("button",n);k.onclick=()=>{free();if(map)map.fitBounds(b,{padding:pad(),duration:1400});ask()};$("zones").append(k)}
-addEventListener("resize",ask);document.fonts&&document.fonts.ready.then(ask);let first=true;try{first=!localStorage.getItem("etiage");localStorage.setItem("etiage","1")}catch(e){}
-card();open(phone()?null:first?"p-man":"p-site");if(map)map.fitBounds(LAKE,{padding:pad(),duration:0});draw();
+addEventListener("resize",()=>{ask();if(map&&!vil)floor()});document.fonts&&document.fonts.ready.then(ask);let first=true;try{first=!localStorage.getItem("etiage");localStorage.setItem("etiage","1")}catch(e){}
+card();open(phone()?null:first?"p-man":"p-site");if(map){map.fitBounds(LAKE,{padding:pad(),duration:0});floor()}draw();
 </script>
 </body>
 </html>

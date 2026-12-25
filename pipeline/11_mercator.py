@@ -20,6 +20,8 @@ q = 1.4; w, h = int(W / q), int(H / q); T2 = from_origin(b[0], b[3], W * P / w, 
 for s in sorted([s for s in json.load(open("data/derived/scenes.json")) if s["date"] == "2023-12-02"], key=lambda s: s["tile"], reverse=True):
     with rasterio.open(s["visual"]) as src, WarpedVRT(src, crs="EPSG:3857", transform=T2, width=w, height=h, resampling=Resampling.average, nodata=0) as v: a = v.read()
     m = (a > 0).all(0); rgb[:, m] = a[:, m]
-Image.fromarray(rgb.transpose(1, 2, 0)).save("site/assets/low.jpg", quality=70, optimize=True, progressive=True)
+# Fade the edge out so the photo melts into the live satellite background.
+yy, xx = np.mgrid[:h, :w]; edge = np.minimum.reduce([xx, w - 1 - xx, yy, h - 1 - yy]) / (h * .1); a = np.clip(edge, 0, 1); a = (a * a * (3 - 2 * a) * 255).astype("u1")
+Image.fromarray(np.dstack([rgb.transpose(1, 2, 0), a])).save("site/assets/low.webp", quality=72, method=6)
 m = [b[0], b[3] - H * P, b[0] + W * P, b[3]]; lo = transform("EPSG:3857", "EPSG:4326", [m[0], m[2]], [m[1], m[3]])
-json.dump(dict(merc=m, west=lo[0][0], east=lo[0][1], south=lo[1][0], north=lo[1][1], w=W, h=H), open("data/derived/frame.json", "w")); print(W, H, w, h)
+json.dump(dict(date="2023-12-02", merc=m, west=lo[0][0], east=lo[0][1], south=lo[1][0], north=lo[1][1], w=W, h=H), open("data/derived/frame.json", "w")); print(W, H, w, h)

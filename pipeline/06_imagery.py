@@ -1,7 +1,12 @@
 """List fine imagery at each site: Wayback release, true capture date, resolution, lake level that day."""
-import concurrent.futures as cf, datetime as dt, json, math, urllib.parse, urllib.request
+import concurrent.futures as cf, datetime as dt, json, math, os, urllib.parse, urllib.request
 cfg = json.load(urllib.request.urlopen("https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json"))
 rel = sorted((v["itemTitle"][-11:-1], k, v["metadataLayerUrl"]) for k, v in cfg.items())
+# Where the page asks for the capture date of whatever is on screen.
+if os.path.exists("data/derived/imagery.json"):
+    used = {o["release"] for v in json.load(open("data/derived/imagery.json")).values() for o in v}
+    used.add(rel[-1][1])   # release numbers are not in date order; rel is
+    json.dump({"latest": rel[-1][1], "urls": {k: cfg[k]["metadataLayerUrl"] for k in sorted(used, key=int)}}, open("data/derived/wayback_meta.json", "w"), indent=1)
 lv = [(dt.date.fromisoformat(a), b) for a, b in json.load(open("data/derived/levels.json"))]
 Z = 17
 

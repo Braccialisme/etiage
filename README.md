@@ -47,7 +47,15 @@ The lowest-water images were checked by eye. Nuisement, Ubaye and Savines come o
 .venv/bin/python pipeline/20_france.py && .venv/bin/python pipeline/21_france_views.py && .venv/bin/python pipeline/05_build.py
 ```
 
+## Projections
+
+The map displays in Web Mercator (EPSG:3857), as do the Esri and IGN tiles. Measurements are not made in it: Mosul uses UTM 38N (EPSG:32638), French villages use the Sentinel-2 UTM 31N grid (EPSG:32631). IGN source data is Lambert-93 (EPSG:2154).
+
+Capture dates shown on the map are read live at the centre of the view, from Esri metadata and IGN flight records. Another date can apply elsewhere on screen.
+
 ## Checks
+
+- Old and recent IGN photos: image matching over 49 windows per village gives a median offset of 3 to 7 m, and under 15 m for nine windows in ten. Few windows matched at Nuisement (7) and Champaubert (10), where the land changed most.
 
 - Shoreline: against 50 cm images of 9 October 2010, which predate all the scenes used. Median offset 10 m over 7 windows; level read from the photos 309.8 m, altimetry 309.9 m. The other dates in `shore_check.json` are not usable as is: the simple colour rule confuses turbid water and vegetation.
 - Level read from images agreed with altimetry within about 0.3 m in mid-November 2026. December values are less certain (wet ground).

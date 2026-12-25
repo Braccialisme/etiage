@@ -11,12 +11,13 @@ def build(src, dst):
     d = json.load(open(src))
     d["levels"] = json.load(open("data/derived/levels.json")); d["frame"] = json.load(open("data/derived/frame.json"))
     for s in d["sites"] + d["mounds"]: s["photos"] = [o for o in s["photos"] if o["date"] not in BAD]
+    d["meta"] = json.load(open("data/derived/wayback_meta.json"))
     d["france"] = json.load(open("data/derived/france.json"))
     for v in d["france"]:
         if "low" in v: v["low"]["img"] = "data:image/jpeg;base64," + b64(v["low"].pop("file"))
     h = open("site/template.html", encoding="utf8").read()
     for k, v in {"__FONT__": "data:font/woff2;base64," + b64("site/assets/VG5000-Regular.woff2"),
-                 "__LOW__": "data:image/jpeg;base64," + b64("site/assets/low.jpg"), "__BED__": "data:image/png;base64," + b64("site/assets/bed.png"),
+                 "__LOW__": "data:image/webp;base64," + b64("site/assets/low.webp"), "__BED__": "data:image/png;base64," + b64("site/assets/bed.png"),
                  "__NSCENES__": str(len(json.load(open("data/derived/scenes.json")))), "__DATA__": json.dumps(d, ensure_ascii=False, separators=(",", ":"))}.items():
         assert k in h; h = h.replace(k, v)
     open(dst, "w", encoding="utf8").write(h); print(dst, len(h) // 1024, "KB")
