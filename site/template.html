@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étiage, lac de Mossoul</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+/* Layout: the map fills the screen; a drawer slides in from the right behind its divider tabs. */
+@font-face{font-family:VG5000;src:url(__FONT__) format("woff2");font-display:block}
+:root{
+  color-scheme:dark;
+  --bg:#000; --raise:#141414; --line:#333; --text:#f2f2f2; --soft:#a6a6a6; --key:#ff6600;
+  --font:VG5000,"Courier New",monospace; --w:440px; --tab:40px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);font-synthesis:none}
+.app{position:relative;height:100%;min-height:560px;overflow:hidden;background:var(--bg)}
+h1,h2,h3,b,strong{font-weight:400}
+h1{font-size:28px;line-height:1;margin:0}
+h2{font-size:26px;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0}
+p{margin:0;max-width:62ch}
+a{color:var(--text)}
+.soft{color:var(--soft)}.small{font-size:14px}
+.k{color:var(--key)}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+button,select{font:15px/1.3 var(--font);color:var(--text)}
+button{background:var(--bg);border:1px solid var(--line);padding:9px 14px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button.main{background:var(--text);border-color:var(--text);color:#000}
+select{background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:6px}
+input{accent-color:var(--key);width:16px;height:16px}
+label.ck{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer}
+
+.map,#m1,#m2,#pts{position:absolute;inset:0}
+#m2{pointer-events:none;visibility:hidden}
+#pts{width:100%;height:100%;pointer-events:none}
+.pt{cursor:pointer;pointer-events:auto}
+.pt text{font:14px var(--font);fill:#fff;paint-order:stroke;stroke:#000;stroke-width:4px;stroke-linejoin:round}
+#cut{position:absolute;top:0;bottom:0;width:36px;margin-left:-18px;cursor:ew-resize;touch-action:none;display:none}
+#cut:before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:#fff}
+#cut:after{content:"";position:absolute;left:7px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff;border:6px solid #000}
+.tag{position:absolute;bottom:92px;background:#000;padding:4px 10px;font-size:14px;white-space:nowrap;pointer-events:none}
+.tag:empty{display:none}#tagL{right:26px}#tagR{left:26px}
+
+.brand{position:absolute;left:16px;top:16px;background:var(--bg);border-radius:8px;padding:14px 16px;display:grid;gap:12px}
+.read{display:flex;gap:22px}
+.read b{display:block;font-size:30px;line-height:1.1;color:var(--key)}
+.gauge{position:absolute;left:16px;top:172px;bottom:136px;max-height:520px;width:60px;border-radius:8px;overflow:hidden;touch-action:none;cursor:ns-resize;background:#f2f2f2}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%}
+.gauge text{font:14px var(--font);fill:#000}
+.dock{position:absolute;left:60px;bottom:20px;display:flex;gap:8px}
+
+.drawer{position:absolute;top:0;right:0;bottom:0;width:var(--w);background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.tabs{position:absolute;right:100%;top:16px;display:grid;gap:4px}
+.tabs button{writing-mode:vertical-rl;transform:rotate(180deg);width:var(--tab);padding:14px 0;text-align:center;border:0;border-radius:0 8px 8px 0;background:#000;color:var(--soft);display:grid;place-items:center}
+.tabs button:hover{color:var(--text)}
+.drawer.open .tabs button[aria-expanded=true]{color:#000;background:var(--key)}
+.pane{height:100%;overflow:auto;padding:24px 24px 40px;display:grid;gap:20px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.pane[hidden],[data-mounds][hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.x{padding:6px 12px;flex:none}
+
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:0}
+dt{color:var(--soft)}dd{margin:0;text-align:right}
+.nav{display:flex;gap:8px}.nav select{flex:1;min-width:0}
+.shots{display:grid;gap:6px}
+.shots button{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;padding:9px 12px}
+.shots button span:nth-child(n+3){color:var(--soft);font-size:14px}
+.shots button[aria-pressed=true]{border-color:var(--key)}
+.list{display:grid}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 10px;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px;align-items:center}
+.row:hover{background:var(--raise)}
+.row .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--soft)}
+.row.part .dot{border-color:var(--key);background:linear-gradient(to top,#000 50%,var(--key) 50%)}
+.row.out .dot{border-color:var(--key);background:var(--key)}
+.row.sel{background:var(--raise)}
+.row .sub{grid-column:2/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px}
+.yrs{display:flex;gap:2px}.yrs i{width:6px;height:12px;background:#3a3a3a}
+.yrs i.on{background:var(--text)}.yrs i.half{background:linear-gradient(to top,#3a3a3a 50%,var(--text) 50%)}
+#hydro{width:100%;height:240px;display:block;cursor:crosshair;touch-action:pan-y}
+#hydro text{font:13px var(--font);fill:var(--soft)}
+.opts,.key{display:grid;gap:10px}
+.key span{display:flex;align-items:center;gap:10px}.key svg{width:16px;height:16px;flex:none}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.ramp{height:12px;background:linear-gradient(to right,#5a9cc0,#d9f0fb 50%,#ff6600 50%,#7a1f3d 75%,#160a1c)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.lead{font-size:21px;line-height:1.4}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.figs b{display:block;font-size:38px;line-height:1.1;color:var(--key)}
+.sec{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.sec ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pick{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center}.pick select{min-width:0}
+.mon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.mon span{display:grid;gap:4px;text-align:center;font-size:12px;color:var(--soft)}
+.mon i{display:block;height:54px;background:linear-gradient(to top,var(--key) var(--p),#262626 var(--p))}
+.app.fr .gauge,.app.fr .dock,.app.fr #pts{display:none}
+.maplibregl-ctrl-bottom-right{right:0;bottom:0;transition:right .32s}
+.app.shift .maplibregl-ctrl-bottom-right{right:calc(var(--w) + var(--tab))}
+.maplibregl-ctrl-attrib{font:11px var(--font);background:#000!important;color:#ddd}
+.maplibregl-ctrl-attrib-inner{color:#ddd}
+.maplibregl-ctrl-attrib-button{filter:invert(1)}
+.maplibregl-ctrl-scale{font-family:var(--font);background:#000;color:#fff;border-color:#fff}
+.maplibregl-ctrl-bottom-left{left:6px;bottom:10px}
+.maplibregl-ctrl-group{background:#000}.maplibregl-ctrl-group button span{filter:invert(1)}
+.maplibregl-ctrl-group button+button{border-top-color:#333}
+@media(max-width:760px){
+  .brand{left:10px;top:10px;padding:10px 12px;gap:8px}h1{font-size:22px}.brand p{display:none}.read b{font-size:24px}
+  .gauge{left:10px;top:124px;bottom:auto;height:calc(48% - 172px);min-height:170px;width:48px}
+  .dock{left:10px;bottom:58px;gap:6px}.dock button{padding:8px 10px;font-size:14px}
+  .drawer{top:auto;left:0;width:100%;height:52%;transform:translateY(100%)}
+  .tabs{right:auto;left:0;top:auto;bottom:100%;width:100%;display:flex;gap:2px}
+  .tabs button{writing-mode:horizontal-tb;transform:none;width:auto;flex:1;padding:11px 0;border-radius:8px 8px 0 0;font-size:12px}
+  .drawer.open~.dock{display:none}
+  .pane{padding:16px 16px 32px}
+  .app.shift .maplibregl-ctrl-bottom-right{right:0}
+  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{display:none}
+}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="map" id="map">
+    <div id="m1"></div><div id="m2"></div>
+    <svg id="pts" role="group" aria-label="Sites"></svg>
+    <div id="cut" role="slider" tabindex="0" aria-label="Limite entre les deux images" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="tag" id="tagL"></span><span class="tag" id="tagR"></span></div>
+  </div>
+
+  <header class="brand">
+    <div><h1>Étiage</h1><p class="small soft" id="sub">Sites noyés du lac de Mossoul</p></div>
+    <div class="read">
+      <div><b id="rLevel"></b><span class="soft small" id="rWhen"></span></div>
+      <div><b id="rOut"></b><span class="soft small" id="rOutL">sites visibles</span></div>
+    </div>
+  </header>
+  <div class="gauge" id="gauge" tabindex="0" role="slider" aria-label="Niveau du lac en mètres" aria-orientation="vertical" aria-valuemin="290" aria-valuemax="326"><svg id="gsvg"></svg></div>
+
+  <aside class="drawer" id="drawer" aria-label="Volet">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="pane" id="p-site" data-tab="Fiche">
+      <div class="top"><h2 id="name"></h2><button class="x" data-close>Ranger</button></div>
+      <div class="nav"><select id="who" aria-label="Choisir un site"></select><button class="main" id="go">Zoomer</button></div>
+      <p class="small soft" id="why"></p>
+      <dl id="facts"></dl>
+      <h3>Images fines</h3>
+      <div class="shots" id="shots"></div>
+      <label class="ck" id="cmpL"><input type="checkbox" id="cmp"> Comparer avec <select id="other" aria-label="Seconde image"></select></label>
+    </div>
+    <div class="pane" id="p-list" data-tab="Sites" hidden>
+      <div class="top"><h2 id="tt"></h2><button class="x" data-close>Ranger</button></div>
+      <p class="small soft">Niveau sous lequel le site commence à sortir. Barres : années où il a pu sortir, de 2009 à 2026. À droite : nombre d’hivers passés dont la baisse suffirait à le sortir d’ici la mi-mars.</p>
+      <div class="list" id="rows"></div>
+      <div class="opts" data-mounds><h2>Trois buttes à vérifier</h2>
+      <p class="small soft">Formes rondes et isolées repérées par calcul au fond du lac : 75 trouvées, dont quatre sites connus. Après tri sur images fines, ces trois restent intrigantes. Elles peuvent être naturelles, ou connues hors de notre liste.</p>
+      <div class="list" id="mounds"></div></div>
+      <h2>Toujours sous l’eau</h2>
+      <p class="small soft" id="deep"></p>
+    </div>
+    <div class="pane" id="p-lake" data-tab="Lac" hidden>
+      <div class="top"><h2>Niveau du lac depuis 2002</h2><button class="x" data-close>Ranger</button></div>
+      <svg id="hydro" role="img" aria-label="Courbe du niveau du lac de 2002 à 2026"></svg>
+      <p class="small soft">Cliquer sur la courbe remet le lac à cette date. En orange, le niveau relu sur les images Sentinel-2 depuis la dernière mesure d’altimétrie, à un demi-mètre près. En pointillé, le niveau où sort le site choisi.</p>
+      <dl id="lakeFacts"></dl>
+    </div>
+    <div class="pane" id="p-view" data-tab="Vue" hidden>
+      <div class="top"><h2>Affichage</h2><button class="x" data-close>Ranger</button></div>
+      <div class="opts">
+        <label class="ck"><input type="checkbox" id="ckW" checked> Eau simulée</label>
+        <label class="ck"><input type="checkbox" id="ckL" checked> Rive calculée</label>
+        <label class="ck"><input type="checkbox" id="ckC"> Courbes de relief, 1 m</label>
+        <label class="ck"><input type="checkbox" id="ckR"> Hauteur par rapport à l’eau</label>
+      </div>
+      <div><div class="ramp"></div><div class="ends"><span>22 m sous l’eau</span><span>rive</span><span>18 m au-dessus</span></div><p class="small soft">Relief connu entre 290 et 326 m seulement. Plus bas, le fond n’a jamais été vu à sec : bleu uni.</p></div>
+      <h3>Aller à</h3><div class="wrap" id="zones"></div>
+      <h3>Légende</h3>
+      <div class="key">
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#ff6600" stroke="#000" stroke-width="2"/></svg>Hors de l’eau</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#000" stroke="#ff6600" stroke-width="2"/><path d="M2 8a6 6 0 0 1 12 0z" fill="#ff6600"/></svg>En partie sorti</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#fff" stroke-width="2"/></svg>Noyé, peut ressortir</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="#a6a6a6"/></svg>Jamais vu sorti</span>
+        <span data-mounds><svg viewBox="0 0 16 16"><path d="M8 2l6 11H2z" fill="#fff" stroke="#000"/></svg>Butte à vérifier</span>
+      </div>
+    </div>
+    <div class="pane" id="p-fr" data-tab="France" hidden>
+      <div class="top"><h2>Villages noyés de France</h2><button class="x" data-close>Ranger</button></div>
+      <p class="small soft">L’IGN a photographié ces vallées avant les barrages. Choisir un lieu, puis glisser la limite entre deux images.</p>
+      <div class="list" id="frRows"></div>
+      <div class="opts" id="frBox">
+        <h3 id="frName"></h3>
+        <p class="small soft" id="frNote"></p>
+        <label class="pick">À gauche <select id="frA"></select></label>
+        <label class="pick">À droite <select id="frB"></select></label>
+        <dl id="frFacts"></dl>
+        <h3>Quand il sort</h3>
+        <div class="mon" id="frMon" role="img"></div>
+        <p class="small soft">Part des passages Sentinel-2 sans nuage, de 2017 à 2026, où plus de la moitié du village est à sec.</p>
+        <h3>Années</h3>
+        <div class="mon" id="frYr" role="img"></div>
+      </div>
+      <div class="sec"><h3>Ce que le LiDAR apporte</h3><p class="small soft">Le LiDAR HD de l’IGN montre le sol nu, même sous les arbres. Il ne traverse pas l’eau d’un lac : il n’est utile ici que là où l’avion est passé lac bas, comme à Nuisement. Ailleurs, un lac apparaît comme une surface plate, avec parfois des triangles sans relief réel.</p></div>
+      <div class="sec"><h3>Avant d’y aller</h3><p class="small soft">Un sol à sec ne prouve pas qu’il reste des ruines. La vase d’un lac vidé est dangereuse. Chercher des vestiges au détecteur de métaux demande une autorisation. Une découverte se déclare à la mairie, sans rien ramasser.</p></div>
+    </div>
+    <article class="pane" id="p-man" data-tab="Manifeste" hidden>
+      <div class="top"><h2>Manifeste</h2><button class="x" data-close>Ranger</button></div>
+      <p class="lead">Quand un barrage remplit une vallée, il noie aussi son histoire. Quand la sécheresse vide le lac, cette histoire refait surface pour quelques semaines.</p>
+      <p>Étiage montre quels sites sortent de l’eau, à quel niveau du lac, et ce que chaque lieu a l’air d’être vu du ciel. L’étiage, c’est le niveau le plus bas d’un cours d’eau.</p>
+      <div class="figs">
+        <div><b>40 m</b><span class="small soft">entre le lac le plus haut et le plus bas depuis 1995</span></div>
+        <div><b id="f1"></b><span class="small soft">sites qui sortent et replongent, sur 48 étudiés</span></div>
+        <div><b>__NSCENES__</b><span class="small soft">images satellite pour retrouver le relief du fond</span></div>
+        <div><b>10 m</b><span class="small soft">d’écart médian entre rive calculée et rive réelle</span></div>
+      </div>
+      <div class="sec"><h3>Pourquoi ça compte</h3><p>En août 2025, une quarantaine de tombes anciennes étaient fouillées à Khanke, au bord de ce lac, parce que l’eau avait baissé. En janvier et février 2022, une équipe a fouillé la ville de Kemune avant que le lac ne la reprenne. Ces fenêtres sont courtes. Les voir venir aide à préparer une équipe, un budget, une autorisation.</p></div>
+      <div class="sec"><h3>Et en France ?</h3><p>Même histoire, plus récente : des villages noyés entre 1961 et 1974. L’intercalaire France compare la vallée d’avant, photographiée par l’IGN, et le lac au plus bas vu par satellite.</p></div>
+      <div class="sec"><h3>À qui ça sert</h3><ul><li>Aux archéologues, pour choisir où aller et à partir de quel niveau du lac.</li><li>Aux services du patrimoine, pour savoir quels sites sont exposés à l’érosion et au pillage.</li><li>Aux géomaticiens, pour reprendre la méthode sur un autre barrage.</li></ul></div>
+      <div class="sec"><h3>Comment ça marche</h3><p>Chaque image Sentinel-2 donne le contour du lac à un niveau connu. En empilant ces contours, on retrouve l’altitude du fond, point par point. Il suffit ensuite de lire à quel niveau chaque site passe hors de l’eau.</p></div>
+      <div class="sec"><h3>Ce qu’Étiage ne dit pas</h3><ul><li>Il ne prouve pas qu’un site est intact.</li><li>Il ne prédit pas le lac. Il compte ce qu’ont fait les hivers passés.</li><li>Un simple point donne une valeur approximative. « À confirmer » veut dire que rien n’est reconnaissable à l’endroit publié.</li><li>Les dates des images fines viennent d’Esri et ne sont pas toujours justes. Deux ont été retirées, car le lac y est bien plus haut que ce jour-là.</li><li>Les années de sortie sont déduites du niveau, pas constatées sur place.</li></ul></div>
+      <div class="sec"><h3>Est-ce fiable ?</h3><p>Comparée à des images à 50 cm d’octobre 2010, antérieures à toutes celles du calcul, la rive tombe à 10 m près en médiane, sur 7 zones. Kemune est bien au sec dans le modèle lors de ses quatre épisodes connus : 2010, 2013, 2018 et 2022.</p></div>
+      <div class="sec"><h3>Notre règle</h3><p>Dire où et quand un site sort de l’eau peut aussi servir aux pilleurs. Les sites affichés ici ont tous des positions déjà publiées par des chercheurs. Ce que nous repérons nous-mêmes n’est pas mis en ligne : c’est montré d’abord à des archéologues. Étiage est un projet amateur, sans usage commercial.</p></div>
+      <div class="sec"><h3>Sources</h3><p class="small soft">Sites : <a href="https://doi.org/10.3390/rs13040786">Titolo 2021</a>, CC BY 4.0. Niveaux : <a href="https://dahiti.dgfi.tum.de/en/118/">DAHITI</a>, TU Munich. France : IGN, photos aériennes et LiDAR HD, licence Etalab 2.0. Images : Copernicus Sentinel-2 ; images fines affichées en direct depuis <a href="https://livingatlas.arcgis.com/wayback/">Esri Wayback</a>. Khanke : <a href="https://www.dailysabah.com/life/history/drought-reveals-lost-tombs-from-hellenistic-period-in-iraq">AFP, Daily Sabah</a>. Police : VG5000, Velvetyne, licence OFL.</p></div>
+    </article>
+  </aside>
+  <div class="dock"><button class="main" id="play">Vider le lac</button><button id="now">Aujourd’hui</button><button id="low">Plus bas</button></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const DATA=__DATA__, FR=DATA.frame, BED="__BED__", LOWIMG="__LOW__";
+const $=i=>document.getElementById(i), NS="http://www.w3.org/2000/svg";
+const LO=290,HI=326,fr=(v,d=1)=>v.toFixed(d).replace(".",",");
+const lv=DATA.levels.map(([d,v])=>({t:Date.parse(d),d,v})), est=DATA.est.map(([d,v])=>({t:Date.parse(d),d,v,est:true}));
+const now=est.find(e=>e.d===DATA.now[0]), all=lv.concat(est);
+const cyc=DATA.sites.filter(s=>s.status==="cyclic").sort((a,b)=>b.z-a.z), deep=DATA.sites.filter(s=>s.status==="deep"), mounds=DATA.mounds;
+const every=[...cyc,...mounds,...deep];
+const day=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const BASIS={excavation:"Zones de fouille",mound:"Butte tracée",published:"Contour publié",point:"Point seul",unresolved:"À confirmer","mound?":"Repérée par calcul"};
+const el=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p&&p.append(e);return e};
+const h=(n,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e};
+/* 0 under water, 1 partly out, 2 out */
+const stAt=(d,v)=>d.status==="deep"||v>=d.z?0:d.ha&&v>=d.lo?1:2;
+const WORD=["Sous l’eau","En partie sorti","Hors de l’eau"];
+let level=now.v,when=now,sel=cyc.find(d=>d.name==="Kemune"),shot=null,cut=.5,raf=0;
+const st=d=>stAt(d,level);
+
+/* ---------- map ---------- */
+const tiles=o=>[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${o.release}/{z}/{y}/{x}`];
+const corners=[[FR.west,FR.north],[FR.east,FR.north],[FR.east,FR.south],[FR.west,FR.south]];
+const NEW=[...cyc,...mounds].flatMap(d=>d.photos).reduce((a,b)=>b.release*1>a.release*1?b:a);
+const base=()=>({version:8,sources:{bk:{type:"raster",tiles:tiles(NEW),tileSize:256,maxzoom:17,attribution:"Esri, Vantor, Earthstar Geographics"},low:{type:"image",url:LOWIMG,coordinates:corners}},layers:[{id:"bg",type:"background",paint:{"background-color":"#000000"}},{id:"bk",type:"raster",source:"bk",paint:{"raster-fade-duration":0,"raster-brightness-max":["interpolate",["linear"],["zoom"],11,0,13,1]}},{id:"low",type:"raster",source:"low",maxzoom:14,paint:{"raster-saturation":-.15,"raster-brightness-max":.92,"raster-fade-duration":0}}]});
+const LAKE=[[FR.west+.045,FR.south+.012],[FR.east-.01,FR.north-.02]];
+let map,map2,ready=false,vil=null,lastFr=DATA.france[0];
+/* ---------- drawer ---------- */
+const phone=()=>$("app").clientWidth<=760, drawer=$("drawer"), panes=[...document.querySelectorAll(".pane")];let tab=null;
+const pad=()=>{const o=drawer.classList.contains("open"),a=$("app");return phone()?{left:66,top:20,right:20,bottom:o?a.clientHeight*.52+40:110}:{left:92,top:20,bottom:70,right:(o?440:0)+56}};
+function open(id){
+  const was=!!tab;tab=id;for(const p of panes)p.hidden=p.id!==(id||p.id);drawer.classList.toggle("open",!!id);$("app").classList.toggle("shift",!!id);
+  for(const p of panes)p.inert=!id;for(const b of $("tabs").children)b.setAttribute("aria-expanded",b.dataset.for===id);
+  if(id==="p-lake")ask();
+  if(id==="p-fr"){if(!vil)goFr(lastFr);return}
+  if(id&&id!=="p-man"&&vil)leaveFr();if(vil)return;
+  if(map&&ready&&map.getZoom()<11&&was!==!!id)map.fitBounds(LAKE,{padding:pad(),duration:500});
+}
+for(const p of panes){const b=h("button",p.dataset.tab);b.dataset.for=p.id;b.setAttribute("aria-controls",p.id);b.onclick=()=>{open(tab===p.id?null:p.id)};$("tabs").append(b)}
+for(const b of document.querySelectorAll("[data-close]"))b.onclick=()=>open(null);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&tab)open(null)});
+const water={id:"water",type:"custom",renderingMode:"2d",
+  onAdd(m,gl){
+    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+    this.p=gl.createProgram();
+    gl.attachShader(this.p,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec2 a;uniform mat4 m;uniform vec4 b;out vec2 u;void main(){u=a;gl_Position=m*vec4(mix(b.xy,b.zw,a),0.,1.);}`));
+    gl.attachShader(this.p,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec2 u;uniform sampler2D t;uniform float lv,wOn,lOn,cOn,rOn;uniform vec2 sz;out vec4 o;
+float bed(vec2 p){vec2 q=p*sz-.5,f=fract(q),b=floor(q)+.5;
+ vec2 w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,h0=b-1.+w1/g0,h1=b+1.+w3/g1;
+ return 255.*(g0.y*(g0.x*texture(t,vec2(h0.x,h0.y)/sz).r+g1.x*texture(t,vec2(h1.x,h0.y)/sz).r)+g1.y*(g0.x*texture(t,vec2(h0.x,h1.y)/sz).r+g1.x*texture(t,vec2(h1.x,h1.y)/sz).r));}
+void main(){float e=bed(u),z=288.+(e-2.)/6.,g=max(fwidth(z),.004),d=lv-z;
+ vec4 c=vec4(0.);
+ if(rOn>.5&&e<253.){
+  if(d>0.)c=vec4(mix(vec3(.85,.94,.98),vec3(.35,.61,.75),min(d/22.,1.)),1.);
+  else{float k=min(-d/18.,1.);c=vec4(k<.5?mix(vec3(1.,.4,0.),vec3(.48,.12,.24),k*2.):mix(vec3(.48,.12,.24),vec3(.09,.04,.11),k*2.-1.),1.);}
+ }else if(wOn>.5&&d>0.){float s=sqrt(min(d/22.,1.));c=vec4(mix(vec3(.45,.63,.62),vec3(.07,.27,.33),s),min(1.,.6+d*.24));}
+ if(cOn>.5&&e<250.){float k=abs(fract(z-.5)-.5)/g,five=step(abs(mod(z+.5,5.)-.5),.5);float a=(1.-smoothstep(.5,1.4,k))*mix(.35,.8,five)*step(g,.6)*smoothstep(.005,.012,g);c=mix(c,vec4(1.,.93,.75,1.),a);}
+ if(lOn>.02&&e<253.){float a=1.-smoothstep(.8,1.9,abs(d)/g);c=mix(c,vec4(1.),a*lOn);}
+ o=vec4(c.rgb*c.a,c.a);}`));
+    gl.linkProgram(this.p);const p=this.p;this.u={};for(const n of["m","b","t","lv","wOn","lOn","cOn","rOn","sz"])this.u[n]=gl.getUniformLocation(p,n);
+    this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+    const im=new Image();im.onload=()=>{this.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,im);
+      for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+      m.triggerRepaint()};im.src=BED;
+  },
+  render(gl,mx){if(!this.t)return;const u=this.u,A=maplibregl.MercatorCoordinate.fromLngLat([FR.west,FR.north]),B=maplibregl.MercatorCoordinate.fromLngLat([FR.east,FR.south]);
+    gl.useProgram(this.p);gl.bindVertexArray(this.vao);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.t);
+    gl.uniformMatrix4fv(u.m,false,mx);gl.uniform4f(u.b,A.x,A.y,B.x,B.y);gl.uniform1i(u.t,0);gl.uniform1f(u.lv,level);gl.uniform2f(u.sz,FR.w,FR.h);
+    gl.uniform1f(u.wOn,$("ckW").checked?1:0);gl.uniform1f(u.lOn,$("ckL").checked?Math.max(0,Math.min(1,(map.getZoom()-11.5)/1.5)):0);gl.uniform1f(u.cOn,$("ckC").checked?1:0);gl.uniform1f(u.rOn,$("ckR").checked?1:0);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null)}
+};
+function photo(m,o){
+  if(m.getLayer("ph"))m.removeLayer("ph");if(m.getSource("ph"))m.removeSource("ph");
+  if(!o)return;m.addSource("ph",{type:"raster",tiles:tiles(o),tileSize:256,minzoom:11,maxzoom:o.maxz,attribution:"Esri, Vantor, Earthstar Geographics"});
+  m.addLayer({id:"ph",type:"raster",source:"ph",minzoom:12,paint:{"raster-fade-duration":0}},m.getLayer("water")?"water":undefined);
+}
+try{
+  const o={style:base(),bounds:LAKE,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:8.5,dragRotate:false,pitchWithRotate:false,touchPitch:false};
+  map=new maplibregl.Map({...o,container:"m1",cooperativeGestures:window.self!==window.top,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Ctrl + molette pour zoomer","CooperativeGesturesHandler.MacHelpText":"⌘ + molette pour zoomer","CooperativeGesturesHandler.MobileHelpText":"Deux doigts pour déplacer la carte"}});
+  map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");map.addControl(new maplibregl.ScaleControl(),"bottom-left");map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+  map.on("load",()=>{
+    map.addLayer(water);
+    map.addSource("out",{type:"geojson",data:{type:"FeatureCollection",features:cyc.filter(d=>d.rings).flatMap(d=>d.rings.map(r=>({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:r}})))}});
+    map.addLayer({id:"out",type:"line",source:"out",minzoom:12.5,paint:{"line-color":"#ff6600","line-width":2}});
+    ready=true;if(vil)goFr(vil);else if(shot)photo(map,shot);ask();
+  });
+  map.on("move",()=>{points();if(map2)map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()})});
+}catch(e){$("m1").textContent="La carte a besoin de WebGL 2, absent de ce navigateur.";}
+
+/* sites on the map */
+function points(){
+  if(!map)return;const s=$("pts");s.textContent="";const boxes=[],R=s.getBoundingClientRect(),zoom=map.getZoom(),P=d=>map.project([d.lon,d.lat]),inn=p=>p.x>-20&&p.y>-20&&p.x<R.width+20&&p.y<R.height+20;
+  const tip=(g,d,t)=>el("title",{},g,`${d.name}, ${t}`),lab=[];
+  for(const d of [...deep,...mounds,...cyc].sort((a,b)=>(a===sel)-(b===sel))){
+    const p=P(d);if(!inn(p))continue;const g=el("g",{class:"pt"},s),k=st(d),A={cx:p.x,cy:p.y};
+    el("circle",{...A,r:d.status==="deep"?8:14,fill:"transparent"},g);
+    if(d.status==="deep"){el("circle",{...A,r:2.6,fill:"#a6a6a6"},g);tip(g,d,"jamais vu hors de l’eau")}
+    else if(d.status==="mound"){el("path",{d:`M${p.x} ${p.y-8}l8 13h-16z`,fill:k?"#ffffff":"none",stroke:k?"#000000":"#ffffff","stroke-width":2},g);tip(g,d,"butte à vérifier")}
+    else{
+      const close=zoom>15&&d.rings;
+      if(!close){el("circle",k===2?{...A,r:6,fill:"#ff6600",stroke:"#000000","stroke-width":2}:{...A,r:k?6:4.5,fill:k?"#000000":"none",stroke:k?"#ff6600":"#ffffff","stroke-width":2},g);
+        if(k===1)el("path",{d:`M${p.x-6} ${p.y}a6 6 0 0 1 12 0z`,fill:"#ff6600"},g)}
+      tip(g,d,`commence à sortir sous ${fr(d.z)} m`)}
+    if(d===sel&&!(zoom>15&&d.rings))el("circle",{...A,r:12,fill:"none",stroke:"#fff","stroke-width":2},g);
+    g.onclick=()=>pick(d);boxes.push([p.x-7,p.y-7,p.x+7,p.y+7,d]);
+    if(k||d===sel||zoom>12.5)lab.push([d,p]);
+  }
+  lab.sort((a,b)=>(b[0]===sel)-(a[0]===sel));
+  for(const[d,p]of lab){const w=d.name.length*7.6,H=16;
+    for(const[x,y]of[[p.x+11,p.y-H/2],[p.x-11-w,p.y-H/2],[p.x-w/2,p.y-H-9],[p.x-w/2,p.y+9]]){
+      const b=[x,y,x+w,y+H];if(b[0]<4||b[2]>R.width-4||b[1]<4||b[3]>R.height-4||boxes.some(o=>o[4]!==d&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+      boxes.push([...b,null]);const g=el("g",{class:"pt"},s);g.onclick=()=>pick(d);el("text",{x,y:y+H*.78},g,d.name);break}}
+}
+
+/* ---------- card ---------- */
+const who=$("who");
+for(const[t,L]of[["Vont et viennent",cyc],["Buttes à vérifier",mounds],["Jamais vus sortis",deep]]){const g=document.createElement("optgroup");g.label=t;if(!L.length)continue;for(const d of L){const o=h("option",d.name);o.value=every.indexOf(d);g.append(o)}who.append(g)}
+function card(){
+  who.value=every.indexOf(sel);$("name").textContent=sel.name;$("why").textContent=sel.why||{excavation:"Niveaux calés sur les zones de fouille, qui sont plus petites que la ville. Leur tracé n’est pas publié. Le point affiché est celui de la liste de Titolo.",mound:"Pied de la butte tracé sur image fine.",published:"Contour publié par Titolo.",point:"Un seul point publié, pas de contour."}[sel.basis];$("why").hidden=!$("why").textContent;
+  const f=$("facts");f.textContent="";const row=(a,b)=>f.append(h("dt",a),h("dd",b));
+  row("Au niveau affiché",sel.status==="deep"?"Sous l’eau":WORD[st(sel)]);row("Calage",BASIS[sel.basis]);
+  const kv=(a,b)=>{row(a,b);f.lastChild.className="k"};if(sel.status!=="deep"){kv("Commence à sortir",(sel.ha?"":"≈ ")+fr(sel.z)+" m");if(sel.lo)row(sel.status==="mound"?"Pied de la butte":"Presque tout sorti",fr(sel.lo)+" m")}else row("Émersion","sous 290 m, ou jamais");
+  if(sel.ha)row("Surface tracée",fr(sel.ha)+" ha");if(sel.diam)row("Diamètre, hauteur",`${sel.diam} m, ${fr(sel.rise)} m`);
+  const s=$("shots");s.textContent="";
+  for(const o of sel.photos){const b=h("button");b.setAttribute("aria-pressed",o===shot);b.append(h("span",day(o.date)),h("span",o.level?`lac ${fr(o.level)} m`:""),h("span",`${Math.round(o.res*100)} cm par pixel`),h("span",o.level?WORD[sel.status==="deep"?0:stAt(sel,o.level)]:""));b.onclick=()=>show(o);s.append(b)}
+  const q=$("other"),keep=q.value;q.textContent="";sel.photos.forEach((o,i)=>{const x=h("option",day(o.date));x.value=i;q.append(x)});if(sel.photos[keep])q.value=keep;
+  $("cmpL").style.display=sel.photos.length>1?"":"none";
+}
+function show(o){
+  stop();if(shot===o){shot=null;if(ready)photo(map,null);$("ckW").checked=true}
+  else{shot=o;if(ready)photo(map,o);$("ckW").checked=false;$("ckL").checked=true;if(o.level)set(o.level,{t:Date.parse(o.date),d:o.date,v:o.level});if(map&&map.getZoom()<14)fly()}
+  compare();card();ask();
+}
+function fly(){if(map)map.flyTo({center:[sel.lon,sel.lat],zoom:(sel.ha>5?15.2:16.3)-(phone()?.7:0),offset:phone()?[0,tab?-$("app").clientHeight*.22:0]:[tab?-200:20,0],duration:matchMedia("(prefers-reduced-motion:reduce)").matches?0:1800})}
+function pick(d,go=true){
+  stop();sel=d;if(go)open("p-site");const dry=d.photos.filter(o=>o.level).sort((a,b)=>a.level-b.level||b.maxz-a.maxz)[0];$("other").value="0";
+  shot=null;if(go&&dry)show(dry);else{if(ready)photo(map,null);compare();card();ask()}
+  if(go)fly();
+}
+function compare(){
+  if(vil)return;
+  const on=$("cmp").checked&&shot&&sel.photos.length>1,o=sel.photos[$("other").value];
+  $("m2").style.visibility=on?"visible":"hidden";$("cut").style.display=on?"block":"none";
+  $("tagL").textContent=on?day(shot.date)+(shot.level?`, lac ${fr(shot.level)} m`:""):"";$("tagR").textContent=on?day(o.date)+(o.level?`, lac ${fr(o.level)} m`:""):"";
+  if(!on)return;
+  const put=()=>{map2.resize();map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()});photo(map2,o)};
+  second(put);
+  split();
+}
+let after=null;
+function second(put){after=put;if(!map2){map2=new maplibregl.Map({container:"m2",style:base(),center:map.getCenter(),zoom:map.getZoom(),interactive:false,attributionControl:false,maxZoom:19.5,minZoom:8.5});map2.on("load",()=>{map2.ok=true;after()})}else if(map2.ok)put()}
+function split(){$("m2").style.clipPath=`inset(0 0 0 ${cut*100}%)`;$("cut").style.left=cut*100+"%";$("cut").setAttribute("aria-valuenow",Math.round(cut*100))}
+$("cut").onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()};
+$("cut").onpointermove=e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))return;const r=$("map").getBoundingClientRect();cut=Math.max(.03,Math.min(.97,(e.clientX-r.left)/r.width));split()};
+$("cut").onkeydown=e=>{const s={ArrowLeft:-.03,ArrowRight:.03}[e.key];if(s){e.preventDefault();cut=Math.max(.03,Math.min(.97,cut+s));split()}};
+$("cmp").onchange=()=>{if($("cmp").checked&&!shot)show(sel.photos[sel.photos.length-1]);if($("cmp").checked&&sel.photos[$("other").value]===shot)$("other").value=sel.photos.findIndex(o=>o!==shot);compare()};
+$("other").onchange=compare;who.onchange=()=>pick(every[who.value]);$("go").onclick=()=>pick(sel);
+
+/* ---------- gauge, curve ---------- */
+const gy=v=>(HI-v)/(HI-LO);
+function gauge(){
+  const s=$("gsvg"),r=$("gauge").getBoundingClientRect(),w=r.width,H=r.height,P=12,y=v=>P+gy(v)*(H-2*P);s.textContent="";s.setAttribute("viewBox",`0 0 ${w} ${H}`);
+  for(let v=LO;v<HI;v++)if(v%2===0)el("rect",{x:0,y:y(v+1),width:w*.3,height:y(v)-y(v+1),fill:v%10===0?"#ff6600":"#000000"},s);
+  for(let v=LO;v<=HI;v+=5)el("text",{x:w-6,y:y(v)+5,"text-anchor":"end"},s,v);
+  el("rect",{x:0,y:y(level),width:w,height:H-y(level),fill:"#2b7480",opacity:.42},s);
+  for(const d of cyc)el("rect",{x:w*.3+3,y:y(d.z)-1,width:d===sel?12:7,height:d===sel?4:2.5,fill:level<d.z?"#ff6600":"#5d7a7a"},s);
+  el("rect",{x:0,y:y(level)-1.5,width:w,height:3,fill:"#000000"},s);
+}
+const T0=Date.parse("2002-01-01"),T1=Date.parse("2027-01-15");let hx,hy;
+function hydro(){
+  const s=$("hydro"),w=s.getBoundingClientRect().width,H=240,L=46,R=8,B=24,TT=8;s.textContent="";s.setAttribute("viewBox",`0 0 ${w} ${H}`);
+  hx=t=>L+(t-T0)/(T1-T0)*(w-L-R);hy=v=>TT+(330-v)/42*(H-TT-B);
+  for(let v=290;v<=330;v+=10){el("line",{x1:L,x2:w-R,y1:hy(v),y2:hy(v),stroke:"#333333"},s);el("text",{x:L-8,y:hy(v)+4,"text-anchor":"end"},s,v+" m")}
+  for(let y=2005;y<=2025;y+=10)el("text",{x:hx(Date.parse(y+"-01-01")),y:H-5,"text-anchor":"middle"},s,y);
+  const path=A=>{let p="",q=0;for(const o of A){if(o.t<T0)continue;p+=(o.t-q>150*864e5?"M":"L")+hx(o.t).toFixed(1)+" "+hy(o.v).toFixed(1);q=o.t}return p};
+  el("path",{d:path(lv),fill:"none",stroke:"#f2f2f2","stroke-width":1.8,"stroke-linejoin":"round"},s);el("path",{d:path([lv[lv.length-1],...est]),fill:"none",stroke:"#ff6600","stroke-width":2.2},s);
+  if(sel&&sel.status==="cyclic")el("line",{x1:L,x2:w-R,y1:hy(sel.z),y2:hy(sel.z),stroke:"#ff6600","stroke-dasharray":"5 4","stroke-width":1.5},s);
+  if(when)el("circle",{cx:hx(when.t),cy:hy(when.v),r:5,fill:"#fff",stroke:"#000000","stroke-width":2},s);else el("line",{x1:L,x2:w-R,y1:hy(level),y2:hy(level),stroke:"#fff"},s);
+}
+
+/* ---------- register ---------- */
+const Y=Object.keys(DATA.ymin),N=DATA.winters;
+const line=(d,right,host,extra)=>{const r=h("button",null,"row"),z=h("span",(d.ha?"":"≈ ")+fr(d.z)+" m","k"),u=h("span",null,"sub");r.append(h("span",null,"dot"),h("span",d.name),z,u);u.append(h("span",BASIS[d.basis]));if(extra)u.append(extra);u.append(h("span",right));r.onclick=()=>pick(d);d.row=r;host.append(r)};
+for(const d of cyc){
+  const full=new Set(d.years_full||d.years),k=d.p_winter,y=h("span",null,"yrs");y.setAttribute("role","img");y.setAttribute("aria-label",`${d.years.length} années sur ${Y.length}`);
+  for(const a of Y){const i=h("i");i.title=a;i.className=full.has(+a)?"on":d.years.includes(+a)?"half":"";y.append(i)}
+  line(d,now.v<(d.ha?d.lo:d.z)?"déjà sorti":now.v<d.z?"en partie":`${k} sur ${N}`,$("rows"),y);
+}
+$("tt").textContent=`Les ${cyc.length} sites qui vont et viennent`;
+for(const e of document.querySelectorAll("[data-mounds]"))e.hidden=!mounds.length;
+for(const d of mounds)line(d,`${d.diam} m de large`,$("mounds"));
+$("f1").textContent=cyc.length;
+{const f=$("lakeFacts"),lo=lv.reduce((a,b)=>b.v<a.v?b:a),hi=lv.reduce((a,b)=>b.v>a.v?b:a),row=(a,b)=>{f.append(h("dt",a),h("dd",b,"k"))};row("Plus haut, "+day(hi.d),fr(hi.v)+" m");row("Plus bas, "+day(lo.d),fr(lo.v)+" m");row("Relu sur image, "+day(now.d),fr(now.v)+" m")}
+$("deep").textContent=`${deep.length} sites jamais vus hors de l’eau sur les images, même à 290 m : ${deep.map(d=>d.name).join(", ")}. ${DATA.sites.length-deep.length-cyc.length} autres sites de la liste sont sur la rive, hors d’atteinte du lac entre 2017 et 2026.`;
+
+/* ---------- France: IGN layers and the lowest Sentinel-2 view ---------- */
+const ign=(l,style,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=${style}&FORMAT=image/${f}&TILEMATRIXSET=__M__&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
+const O="ORTHOIMAGERY.ORTHOPHOTOS",PC=(a,b)=>a?Math.round(100*b/a):0,MON=["janv.","févr.","mars","avril","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const views=v=>[
+  {k:"old",t:"Photo 1950-1965",u:ign(O+".1950-1965","BDORTHOHISTORIQUE","png").replace("__M__","PM_0_18"),z:18},
+  ...(v.low?[{k:"low",t:"Sentinel-2, "+day(v.low.date),img:v.low}]:[]),
+  ...(v.ortho?[{k:"dry",t:"Photo aérienne "+v.ortho,u:ign(O+v.ortho,"normal","jpeg").replace("__M__",+v.ortho>=2013&&+v.ortho<2019?"PM_0_18":+v.ortho>=2019?"PM_6_19":"PM_6_18"),z:18}]:[]),
+  {k:"lidar",t:"LiDAR, sol nu",u:ign("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW","normal","png").replace("__M__","PM_0_18"),z:18},
+  {k:"now",t:"Photo récente",u:ign(O,"normal","jpeg").replace("__M__","PM_0_19"),z:19}];
+function frLayer(m,v,o){
+  for(const i of["frl","fr"]){if(m.getLayer(i))m.removeLayer(i);if(m.getSource(i))m.removeSource(i)}
+  if(!v)return;
+  if(o.img){const[w,s,e,n]=o.img.box;m.addSource("fr",{type:"image",url:o.img.img,coordinates:[[w,n],[e,n],[e,s],[w,s]]})}
+  else m.addSource("fr",{type:"raster",tiles:[o.u],tileSize:256,minzoom:6,maxzoom:o.z,attribution:"IGN-F/Géoportail"});
+  m.addLayer({id:"fr",type:"raster",source:"fr",paint:{"raster-fade-duration":0}});
+  m.addSource("frl",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:v.ring}}});
+  m.addLayer({id:"frl",type:"line",source:"frl",paint:{"line-color":"#ff6600","line-width":2}});
+}
+function frDraw(){
+  const L=views(vil),a=L.find(o=>o.k===$("frA").value)||L[0],b=L.find(o=>o.k===$("frB").value)||L[1];
+  $("tagL").textContent=a.t;$("tagR").textContent=b.t;$("m2").style.visibility="visible";$("cut").style.display="block";split();
+  if(!ready)return;for(const i of["bk","low"])map.setLayoutProperty(i,"visibility","none");
+  frLayer(map,vil,a);const v=vil;second(()=>{if(vil!==v)return;map2.resize();map2.jumpTo({center:map.getCenter(),zoom:map.getZoom()});for(const i of["bk","low"])map2.setLayoutProperty(i,"visibility","none");frLayer(map2,v,b)});
+}
+function goFr(v){
+  const same=vil===v;stop();if(shot){shot=null;if(ready)photo(map,null)}
+  vil=lastFr=v;$("app").classList.add("fr");$("sub").textContent="Villages noyés de France";
+  for(const d of DATA.france)d.row.classList.toggle("sel",d===v);
+  $("frName").textContent=v.name;$("frNote").textContent=v.note;
+  if(!same){const L=views(v);for(const[id,d]of[["frA","old"],["frB",v.out?"low":v.low?"low":v.ortho?"dry":"now"]]){const q=$(id);q.textContent="";for(const o of L){const x=h("option",o.t);x.value=o.k;q.append(x)}q.value=d}}
+  const f=$("frFacts");f.textContent="";for(const[a,b]of[["Lac",v.place],["Mis en eau",v.flooded],["Passages sans nuage",v.n],["Dont village sorti",v.out||"aucun"],["Part maximale à sec",Math.round(v.max*100)+" %"]])f.append(h("dt",a),h("dd",b));f.querySelectorAll("dd")[3].className="k";
+  const bars=(id,A,say)=>{const e=$(id);e.textContent="";e.setAttribute("aria-label",A.map(([l,n,o])=>`${l} ${PC(n,o)} %`).join(", "));for(const[l,n,o]of A){const c=h("span"),i=h("i");i.style.setProperty("--p",PC(n,o)+"%");c.title=`${o} sur ${n}`;c.append(i,l.slice(0,say));e.append(c)}};
+  bars("frMon",MON.map((m,i)=>[m,...v.months[i]]),1);bars("frYr",Object.entries(v.years).map(([y,a])=>["’"+y.slice(2),a[0],a[1]]),3);
+  $("rLevel").textContent=PC(v.n,v.out)+" %";$("rWhen").textContent="des passages, village sorti";
+  const k=v.months.map(a=>PC(...a)),top=k.indexOf(Math.max(...k));$("rOut").textContent=v.out?MON[top]:"aucun";$("rOutL").textContent="mois le plus sorti";
+  if(map){const p=pad(),W=$("app").clientWidth;cut=phone()?.5:Math.max(.2,(W-440)/2/W);const e=.0046,q=e*.7;map.fitBounds([[v.lon-e,v.lat-q],[v.lon+e,v.lat+q]],{padding:phone()?{...p,top:110,left:20}:p,duration:0});frDraw()}
+}
+function leaveFr(){
+  vil=null;cut=.5;$("app").classList.remove("fr");$("sub").textContent="Sites noyés du lac de Mossoul";$("rOutL").textContent="sites visibles";
+  if(ready){frLayer(map,null);if(map2&&map2.ok)frLayer(map2,null);for(const m of[map,map2])if(m&&(m===map||m.ok))for(const i of["bk","low"])m.setLayoutProperty(i,"visibility","visible")}
+  if(map)map.fitBounds(LAKE,{padding:pad(),duration:0});compare();card();ask();
+}
+for(const v of DATA.france){const x=h("button",null,"row"),u=h("span",null,"sub");u.append(h("span",v.place));x.append(h("span",null,"dot"),h("span",v.name),h("span",PC(v.n,v.out)+" %","k"),u);x.classList.toggle("out",v.out>0);x.classList.toggle("part",!v.out&&v.max>.2);x.onclick=()=>goFr(v);v.row=x;$("frRows").append(x)}
+$("frA").onchange=$("frB").onchange=frDraw;
+
+/* ---------- state ---------- */
+function draw(){
+  raf=0;if(vil)return;const n=cyc.filter(d=>st(d)).length;
+  $("rLevel").textContent=fr(level)+" m";$("rWhen").textContent=when?day(when.d)+(when.est?", relu sur image":""):"niveau simulé";$("rOut").textContent=`${n} / ${cyc.length+deep.length}`;
+  const g=$("gauge");g.setAttribute("aria-valuenow",level.toFixed(1));g.setAttribute("aria-valuetext",`${fr(level)} mètres, ${n} sites visibles`);
+  for(const d of [...cyc,...mounds]){d.row.classList.toggle("out",st(d)===2);d.row.classList.toggle("part",st(d)===1);d.row.classList.toggle("sel",d===sel)}
+  const f=$("facts").querySelector("dd");if(f&&sel.status!=="deep")f.textContent=WORD[st(sel)];
+  points();gauge();if(tab==="p-lake")hydro();if(map&&ready)map.triggerRepaint();
+}
+const ask=()=>{raf||(raf=requestAnimationFrame(draw))};
+function set(v,w=null){level=Math.max(LO,Math.min(HI,v));when=w;ask()}
+let anim=0;const stop=()=>{cancelAnimationFrame(anim);anim=0;$("play").textContent="Vider le lac"};
+const free=()=>{if(shot){shot=null;if(ready)photo(map,null);compare();card()}$("ckW").checked=true};
+$("play").onclick=()=>{if(anim)return stop();free();if(matchMedia("(prefers-reduced-motion:reduce)").matches)return set(LO);
+  $("play").textContent="Arrêter";const s=performance.now(),f=t=>{const k=Math.min((t-s)/11000,1);level=HI-(HI-LO)*k;when=null;draw();k<1?anim=requestAnimationFrame(f):stop()};anim=requestAnimationFrame(f)};
+$("now").onclick=()=>{stop();free();set(now.v,now)};
+$("low").onclick=()=>{stop();free();const m=lv.reduce((a,b)=>b.v<a.v?b:a);set(m.v,m)};
+for(const i of["ckW","ckL","ckC","ckR"])$(i).onchange=ask;
+const G=$("gauge"),drag=e=>{const r=G.getBoundingClientRect();stop();$("ckW").checked=true;set(HI-(e.clientY-r.top-12)/(r.height-24)*(HI-LO))};
+G.onpointerdown=e=>{G.setPointerCapture(e.pointerId);drag(e)};G.onpointermove=e=>{if(G.hasPointerCapture(e.pointerId))drag(e)};
+G.onkeydown=e=>{const s={ArrowUp:.5,ArrowRight:.5,ArrowDown:-.5,ArrowLeft:-.5,PageUp:5,PageDown:-5}[e.key];if(s){e.preventDefault();stop();set(level+s)}else if(e.key==="Home"||e.key==="End"){e.preventDefault();stop();set(e.key==="Home"?LO:HI)}};
+$("hydro").onclick=e=>{stop();free();const x=e.clientX-$("hydro").getBoundingClientRect().left;const o=all.reduce((a,b)=>Math.abs(hx(b.t)-x)<Math.abs(hx(a.t)-x)?b:a);set(o.v,o)};
+for(const[n,b]of[["Tout le lac",LAKE],["Plaine amont",[[42.47,36.79],[42.60,36.90]]],["Kemune et le coude",[[42.60,36.74],[42.76,36.81]]],["Baie de l’est",[[42.84,36.60],[43.0,36.72]]]]){const k=h("button",n);k.onclick=()=>{free();if(map)map.fitBounds(b,{padding:pad(),duration:1400});ask()};$("zones").append(k)}
+addEventListener("resize",ask);document.fonts&&document.fonts.ready.then(ask);let first=true;try{first=!localStorage.getItem("etiage");localStorage.setItem("etiage","1")}catch(e){}
+card();open(phone()?null:first?"p-man":"p-site");if(map)map.fitBounds(LAKE,{padding:pad(),duration:0});draw();
+</script>
+</body>
+</html>

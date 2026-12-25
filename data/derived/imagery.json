@@ -1,0 +1,1779 @@
+{
+ "Ger Matbakh": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-03-28",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.0
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2019-04-13",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 322.1
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2020-03-04",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 314.7
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Kabr el-Badawi / Khirbet el-Moulali": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-09-30",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.6
+  },
+  {
+   "release": "16749",
+   "published": "2021-10-13",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Karhol es-Sufla": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "44873",
+   "published": "2023-03-15",
+   "date": "2019-08-27",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 319.9
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Khirbet Karhasan": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-03-28",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.0
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2019-04-13",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 322.1
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2020-03-04",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 314.7
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Khirbet Khatuniyeh": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "44873",
+   "published": "2023-03-15",
+   "date": "2019-08-27",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 319.9
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Khirbet Qasrij": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-01-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 318.5
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "45441",
+   "published": "2022-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "20337",
+   "published": "2024-09-19",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  }
+ ],
+ "Qaradere": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-01-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 318.5
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "45441",
+   "published": "2022-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "20337",
+   "published": "2024-09-19",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  },
+  {
+   "release": "52304",
+   "published": "2025-09-04",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 304.1
+  }
+ ],
+ "Qasrij Cliff": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-01-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 318.5
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "45441",
+   "published": "2022-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "20337",
+   "published": "2024-09-19",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  }
+ ],
+ "Tell Abu Dhahir": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-03-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.7
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2019-04-13",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 322.1
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2020-03-04",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 314.7
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Dhuwayj": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-03-28",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.0
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2018-08-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 307.9
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Jaluqah 1-2": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "20337",
+   "published": "2024-09-19",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Tell Jikan": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "52304",
+   "published": "2025-09-04",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 304.1
+  }
+ ],
+ "Tell Kharabeh Shattani": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-01-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 318.5
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Tell Mohammed 'Arab": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "44873",
+   "published": "2023-03-15",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Raffan": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Sha'bu": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 308.4
+  },
+  {
+   "release": "52304",
+   "published": "2025-09-04",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Wadi Khatkhun": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "44873",
+   "published": "2023-03-15",
+   "date": "2019-08-27",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 319.9
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Kemune": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 308.4
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-09-30",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.6
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Selal": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-05-30",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 319.2
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2018-08-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 307.9
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Museifneh": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-05-30",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 319.2
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2018-08-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 307.9
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Grai Qasim": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Tell Rijim": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Jamrash": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Karana": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "9812",
+   "published": "2021-02-24",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  }
+ ],
+ "Khirbet Saleh": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "9812",
+   "published": "2021-02-24",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "52304",
+   "published": "2025-09-04",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 304.1
+  }
+ ],
+ "Tell Fisna": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "16749",
+   "published": "2021-10-13",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Der Hall": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2020-07-13",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.7
+  },
+  {
+   "release": "16749",
+   "published": "2021-10-13",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Mishrifeh": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Kharabok": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Anzeh Cemetery": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 308.4
+  },
+  {
+   "release": "20337",
+   "published": "2024-09-19",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Khirbet Hatara": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 308.4
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Babneet": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "44873",
+   "published": "2023-03-15",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  },
+  {
+   "release": "49849",
+   "published": "2024-11-18",
+   "date": "2022-07-06",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 314.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Bir Hami": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-01-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 318.5
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Tell Ronak": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-07-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 323.8
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Khirbet Derak": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 308.4
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Tell Kutan": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2018-08-14",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 308.4
+  },
+  {
+   "release": "64776",
+   "published": "2023-08-31",
+   "date": "2020-11-01",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 321.4
+  }
+ ],
+ "Tell Sheikh Homsy": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-03-28",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.0
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2018-08-20",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 307.9
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ],
+ "Tell Masoud": [
+  {
+   "release": "10",
+   "published": "2014-02-20",
+   "date": "2010-10-09",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 309.9
+  },
+  {
+   "release": "14765",
+   "published": "2017-06-14",
+   "date": "2014-09-07",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 308.4
+  },
+  {
+   "release": "21485",
+   "published": "2020-01-30",
+   "date": "2019-05-16",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "DigitalGlobe",
+   "level": 323.9
+  },
+  {
+   "release": "20753",
+   "published": "2020-11-18",
+   "date": "2019-10-21",
+   "res": 0.5,
+   "sensor": "WV02",
+   "by": "Maxar",
+   "level": 316.5
+  },
+  {
+   "release": "37965",
+   "published": "2024-02-08",
+   "date": "2020-11-23",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Maxar",
+   "level": 320.5
+  },
+  {
+   "release": "22252",
+   "published": "2026-01-29",
+   "date": "2023-07-07",
+   "res": 0.31,
+   "sensor": "WV03",
+   "by": "Vantor",
+   "level": 304.1
+  }
+ ]
+}

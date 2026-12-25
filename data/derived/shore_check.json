@@ -1,0 +1,362 @@
+[
+ {
+  "site": "Ger Matbakh",
+  "date": "2010-03-28",
+  "level": 309.0,
+  "agree": 0.795,
+  "med": 240.8,
+  "p90": 501,
+  "fit": 290.0
+ },
+ {
+  "site": "Ger Matbakh",
+  "date": "2020-03-04",
+  "level": 314.7,
+  "agree": 0.895,
+  "med": 45.0,
+  "p90": 280,
+  "fit": 312.4
+ },
+ {
+  "site": "Ger Matbakh",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.743,
+  "med": 156.3,
+  "p90": 519,
+  "fit": 313.6
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2010-03-28",
+  "level": 309.0,
+  "agree": 0.618,
+  "med": 42.4,
+  "p90": 188,
+  "fit": 290.0
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.708,
+  "med": 107.7,
+  "p90": 361,
+  "fit": 307.0
+ },
+ {
+  "site": "Qaradere",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.985,
+  "med": 5.0,
+  "p90": 15,
+  "fit": 309.6
+ },
+ {
+  "site": "Qaradere",
+  "date": "2019-01-16",
+  "level": 318.5,
+  "agree": 0.756,
+  "med": 112.4,
+  "p90": 285,
+  "fit": 311.2
+ },
+ {
+  "site": "Qaradere",
+  "date": "2019-07-20",
+  "level": 323.8,
+  "agree": 0.962,
+  "med": 20.0,
+  "p90": 105,
+  "fit": 322.6
+ },
+ {
+  "site": "Qaradere",
+  "date": "2020-11-01",
+  "level": 321.4,
+  "agree": 0.969,
+  "med": 14.1,
+  "p90": 47,
+  "fit": 322.4
+ },
+ {
+  "site": "Qaradere",
+  "date": "2022-07-06",
+  "level": 314.5,
+  "agree": 0.972,
+  "med": 14.1,
+  "p90": 35,
+  "fit": 315.0
+ },
+ {
+  "site": "Qaradere",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.896,
+  "med": 105.0,
+  "p90": 302,
+  "fit": 306.0
+ },
+ {
+  "site": "Tell Abu Dhahir",
+  "date": "2020-03-04",
+  "level": 314.7,
+  "agree": 0.847,
+  "med": 63.2,
+  "p90": 120,
+  "fit": 314.4
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2010-03-28",
+  "level": 309.0,
+  "agree": 0.882,
+  "med": 15.0,
+  "p90": 90,
+  "fit": 309.4
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2014-09-07",
+  "level": 308.4,
+  "agree": 0.515,
+  "med": 45.0,
+  "p90": 165,
+  "fit": 294.0
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2018-08-20",
+  "level": 307.9,
+  "agree": 0.947,
+  "med": 18.0,
+  "p90": 159,
+  "fit": 309.4
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.949,
+  "med": 20.0,
+  "p90": 172,
+  "fit": 305.2
+ },
+ {
+  "site": "Tell Sha'bu",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.989,
+  "med": 5.0,
+  "p90": 26,
+  "fit": 310.0
+ },
+ {
+  "site": "Tell Sha'bu",
+  "date": "2018-08-14",
+  "level": 308.4,
+  "agree": 0.927,
+  "med": 213.4,
+  "p90": 544,
+  "fit": 309.2
+ },
+ {
+  "site": "Tell Sha'bu",
+  "date": "2020-11-01",
+  "level": 321.4,
+  "agree": 0.93,
+  "med": 18.0,
+  "p90": 43,
+  "fit": 322.4
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.982,
+  "med": 15.0,
+  "p90": 20,
+  "fit": 305.2
+ },
+ {
+  "site": "Kemune",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.973,
+  "med": 8.5,
+  "p90": 25,
+  "fit": 309.8
+ },
+ {
+  "site": "Kemune",
+  "date": "2018-08-14",
+  "level": 308.4,
+  "agree": 0.952,
+  "med": 15.0,
+  "p90": 22,
+  "fit": 309.2
+ },
+ {
+  "site": "Kemune",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.954,
+  "med": 20.0,
+  "p90": 186,
+  "fit": 305.2
+ },
+ {
+  "site": "Tell Selal",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.945,
+  "med": 25.0,
+  "p90": 50,
+  "fit": 305.0
+ },
+ {
+  "site": "Jamrash",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.954,
+  "med": 22.4,
+  "p90": 29,
+  "fit": 313.2
+ },
+ {
+  "site": "Jamrash",
+  "date": "2014-09-07",
+  "level": 308.4,
+  "agree": 0.944,
+  "med": 28.3,
+  "p90": 35,
+  "fit": 313.2
+ },
+ {
+  "site": "Jamrash",
+  "date": "2019-05-16",
+  "level": 323.9,
+  "agree": 0.724,
+  "med": 40.0,
+  "p90": 200,
+  "fit": 312.2
+ },
+ {
+  "site": "Jamrash",
+  "date": "2019-10-21",
+  "level": 316.5,
+  "agree": 0.82,
+  "med": 35.4,
+  "p90": 147,
+  "fit": 325.0
+ },
+ {
+  "site": "Jamrash",
+  "date": "2020-11-23",
+  "level": 320.5,
+  "agree": 0.979,
+  "med": 5.0,
+  "p90": 18,
+  "fit": 320.4
+ },
+ {
+  "site": "Jamrash",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.956,
+  "med": 22.4,
+  "p90": 28,
+  "fit": 311.8
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.928,
+  "med": 14.1,
+  "p90": 46,
+  "fit": 311.6
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2018-08-14",
+  "level": 308.4,
+  "agree": 0.896,
+  "med": 18.0,
+  "p90": 107,
+  "fit": 311.4
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2020-11-23",
+  "level": 320.5,
+  "agree": 0.937,
+  "med": 14.1,
+  "p90": 34,
+  "fit": 322.4
+ },
+ {
+  "site": "Khirbet Hatara",
+  "date": "2020-11-01",
+  "level": 321.4,
+  "agree": 0.829,
+  "med": 32.0,
+  "p90": 83,
+  "fit": 322.4
+ },
+ {
+  "site": "Bir Hami",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.966,
+  "med": 10.0,
+  "p90": 21,
+  "fit": 309.2
+ },
+ {
+  "site": "Tell Ronak",
+  "date": "2010-10-09",
+  "level": 309.9,
+  "agree": 0.965,
+  "med": 10.0,
+  "p90": 28,
+  "fit": 309.2
+ },
+ {
+  "site": "Tell Ronak",
+  "date": "2018-08-14",
+  "level": 308.4,
+  "agree": 0.715,
+  "med": 11.2,
+  "p90": 110,
+  "fit": 308.2
+ },
+ {
+  "site": "Khirbet Derak",
+  "date": "2020-11-01",
+  "level": 321.4,
+  "agree": 0.849,
+  "med": 28.3,
+  "p90": 85,
+  "fit": 322.4
+ },
+ {
+  "site": "Tell Kutan",
+  "date": "2020-11-01",
+  "level": 321.4,
+  "agree": 0.903,
+  "med": 15.0,
+  "p90": 47,
+  "fit": 322.4
+ },
+ {
+  "site": "Tell Sheikh Homsy",
+  "date": "2023-07-07",
+  "level": 304.1,
+  "agree": 0.901,
+  "med": 47.4,
+  "p90": 93,
+  "fit": 304.8
+ }
+]

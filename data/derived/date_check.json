@@ -1,0 +1,1703 @@
+[
+ {
+  "site": "Ger Matbakh",
+  "date": "2010-03-28",
+  "release": "10",
+  "level": 309.0,
+  "read": 291.0,
+  "fit": 0.844,
+  "at": 0.781
+ },
+ {
+  "site": "Ger Matbakh",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 291.0,
+  "fit": 0.918,
+  "at": 0.864
+ },
+ {
+  "site": "Ger Matbakh",
+  "date": "2019-04-13",
+  "release": "49849",
+  "level": 322.1,
+  "read": 291.0,
+  "fit": 0.842,
+  "at": 0.128
+ },
+ {
+  "site": "Ger Matbakh",
+  "date": "2020-03-04",
+  "release": "20753",
+  "level": 314.7,
+  "read": 313.5,
+  "fit": 0.946,
+  "at": 0.941
+ },
+ {
+  "site": "Ger Matbakh",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 317.0,
+  "fit": 0.705,
+  "at": 0.624
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.5,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 312.0,
+  "fit": 0.999,
+  "at": 0.992
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 326.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 321.5,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2020-09-30",
+  "release": "37965",
+  "level": 321.6,
+  "read": 326.0,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2020-11-23",
+  "release": "16749",
+  "level": 320.5,
+  "read": 326.0,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Kabr el-Badawi / Khirbet el-Moulali",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 305.0,
+  "fit": 0.996,
+  "at": 0.992
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2019-08-27",
+  "release": "44873",
+  "level": 319.9,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2022-07-06",
+  "release": "49849",
+  "level": 314.5,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Karhol es-Sufla",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2010-03-28",
+  "release": "10",
+  "level": 309.0,
+  "read": 291.0,
+  "fit": 0.768,
+  "at": 0.648
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 291.0,
+  "fit": 0.971,
+  "at": 0.712
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2019-04-13",
+  "release": "37965",
+  "level": 322.1,
+  "read": 324.5,
+  "fit": 0.961,
+  "at": 0.949
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2020-03-04",
+  "release": "20753",
+  "level": 314.7,
+  "read": 315.5,
+  "fit": 0.954,
+  "at": 0.953
+ },
+ {
+  "site": "Khirbet Karhasan",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 311.0,
+  "fit": 0.612,
+  "at": 0.513
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 311.0,
+  "fit": 0.996,
+  "at": 0.995
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 311.5,
+  "fit": 0.995,
+  "at": 0.987
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 319.0,
+  "fit": 0.997,
+  "at": 0.995
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 326.0,
+  "fit": 0.998,
+  "at": 0.997
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2019-08-27",
+  "release": "44873",
+  "level": 319.9,
+  "read": 322.0,
+  "fit": 0.998,
+  "at": 0.997
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2022-07-06",
+  "release": "49849",
+  "level": 314.5,
+  "read": 316.5,
+  "fit": 0.996,
+  "at": 0.994
+ },
+ {
+  "site": "Khirbet Khatuniyeh",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.0,
+  "fit": 0.992,
+  "at": 0.988
+ },
+ {
+  "site": "Khirbet Qasrij",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Khirbet Qasrij",
+  "date": "2019-01-16",
+  "release": "21485",
+  "level": 318.5,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Khirbet Qasrij",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Khirbet Qasrij",
+  "date": "2020-11-01",
+  "release": "45441",
+  "level": 321.4,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Khirbet Qasrij",
+  "date": "2022-07-06",
+  "release": "20337",
+  "level": 314.5,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Qaradere",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.992,
+  "at": 0.992
+ },
+ {
+  "site": "Qaradere",
+  "date": "2019-01-16",
+  "release": "21485",
+  "level": 318.5,
+  "read": 318.0,
+  "fit": 0.974,
+  "at": 0.974
+ },
+ {
+  "site": "Qaradere",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 326.0,
+  "fit": 0.967,
+  "at": 0.965
+ },
+ {
+  "site": "Qaradere",
+  "date": "2020-11-01",
+  "release": "45441",
+  "level": 321.4,
+  "read": 324.0,
+  "fit": 0.959,
+  "at": 0.947
+ },
+ {
+  "site": "Qaradere",
+  "date": "2022-07-06",
+  "release": "20337",
+  "level": 314.5,
+  "read": 315.0,
+  "fit": 0.977,
+  "at": 0.97
+ },
+ {
+  "site": "Qaradere",
+  "date": "2023-07-07",
+  "release": "52304",
+  "level": 304.1,
+  "read": 313.5,
+  "fit": 0.947,
+  "at": 0.893
+ },
+ {
+  "site": "Qasrij Cliff",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Qasrij Cliff",
+  "date": "2019-01-16",
+  "release": "21485",
+  "level": 318.5,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Qasrij Cliff",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Qasrij Cliff",
+  "date": "2020-11-01",
+  "release": "45441",
+  "level": 321.4,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Qasrij Cliff",
+  "date": "2022-07-06",
+  "release": "20337",
+  "level": 314.5,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Abu Dhahir",
+  "date": "2010-03-20",
+  "release": "10",
+  "level": 308.7,
+  "read": 291.0,
+  "fit": 0.965,
+  "at": 0.95
+ },
+ {
+  "site": "Tell Abu Dhahir",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 291.0,
+  "fit": 0.894,
+  "at": 0.882
+ },
+ {
+  "site": "Tell Abu Dhahir",
+  "date": "2019-04-13",
+  "release": "49849",
+  "level": 322.1,
+  "read": 314.5,
+  "fit": 0.813,
+  "at": 0.352
+ },
+ {
+  "site": "Tell Abu Dhahir",
+  "date": "2020-03-04",
+  "release": "20753",
+  "level": 314.7,
+  "read": 314.0,
+  "fit": 0.949,
+  "at": 0.868
+ },
+ {
+  "site": "Tell Abu Dhahir",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 310.0,
+  "fit": 0.77,
+  "at": 0.758
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2010-03-28",
+  "release": "10",
+  "level": 309.0,
+  "read": 309.5,
+  "fit": 0.964,
+  "at": 0.956
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 319.0,
+  "fit": 0.963,
+  "at": 0.926
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2018-08-20",
+  "release": "37965",
+  "level": 307.9,
+  "read": 312.0,
+  "fit": 0.933,
+  "at": 0.914
+ },
+ {
+  "site": "Tell Dhuwayj",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 308.0,
+  "fit": 0.948,
+  "at": 0.924
+ },
+ {
+  "site": "Tell Jaluqah 1-2",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jaluqah 1-2",
+  "date": "2018-08-14",
+  "release": "21485",
+  "level": 308.4,
+  "read": 308.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jaluqah 1-2",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 308.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jaluqah 1-2",
+  "date": "2020-11-01",
+  "release": "20337",
+  "level": 321.4,
+  "read": 309.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jikan",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jikan",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jikan",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jikan",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Jikan",
+  "date": "2023-07-07",
+  "release": "52304",
+  "level": 304.1,
+  "read": 291.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Kharabeh Shattani",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.991,
+  "at": 0.991
+ },
+ {
+  "site": "Tell Kharabeh Shattani",
+  "date": "2019-01-16",
+  "release": "21485",
+  "level": 318.5,
+  "read": 318.0,
+  "fit": 0.991,
+  "at": 0.99
+ },
+ {
+  "site": "Tell Kharabeh Shattani",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 324.5,
+  "fit": 0.994,
+  "at": 0.993
+ },
+ {
+  "site": "Tell Kharabeh Shattani",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 315.0,
+  "fit": 0.986,
+  "at": 0.969
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2020-11-01",
+  "release": "44873",
+  "level": 321.4,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2022-07-06",
+  "release": "49849",
+  "level": 314.5,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mohammed 'Arab",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.5,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Raffan",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 0.997,
+  "at": 0.996
+ },
+ {
+  "site": "Tell Raffan",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 309.5,
+  "fit": 0.997,
+  "at": 0.99
+ },
+ {
+  "site": "Tell Raffan",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 323.0,
+  "fit": 0.983,
+  "at": 0.983
+ },
+ {
+  "site": "Tell Raffan",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 323.0,
+  "fit": 0.999,
+  "at": 0.979
+ },
+ {
+  "site": "Tell Raffan",
+  "date": "2020-11-23",
+  "release": "37965",
+  "level": 320.5,
+  "read": 320.5,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Raffan",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 305.5,
+  "fit": 0.991,
+  "at": 0.989
+ },
+ {
+  "site": "Tell Sha'bu",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.993,
+  "at": 0.993
+ },
+ {
+  "site": "Tell Sha'bu",
+  "date": "2018-08-14",
+  "release": "20753",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.828,
+  "at": 0.823
+ },
+ {
+  "site": "Tell Sha'bu",
+  "date": "2020-11-01",
+  "release": "52304",
+  "level": 321.4,
+  "read": 322.5,
+  "fit": 0.882,
+  "at": 0.851
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 311.0,
+  "fit": 0.996,
+  "at": 0.995
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 311.5,
+  "fit": 0.995,
+  "at": 0.987
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 319.0,
+  "fit": 0.997,
+  "at": 0.995
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 326.0,
+  "fit": 0.998,
+  "at": 0.997
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2019-08-27",
+  "release": "44873",
+  "level": 319.9,
+  "read": 322.0,
+  "fit": 0.998,
+  "at": 0.997
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2022-07-06",
+  "release": "49849",
+  "level": 314.5,
+  "read": 316.5,
+  "fit": 0.996,
+  "at": 0.994
+ },
+ {
+  "site": "Wadi Khatkhun",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.0,
+  "fit": 0.992,
+  "at": 0.988
+ },
+ {
+  "site": "Kemune",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.5,
+  "fit": 0.969,
+  "at": 0.966
+ },
+ {
+  "site": "Kemune",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 320.0,
+  "fit": 0.968,
+  "at": 0.625
+ },
+ {
+  "site": "Kemune",
+  "date": "2018-08-14",
+  "release": "20753",
+  "level": 308.4,
+  "read": 311.0,
+  "fit": 0.822,
+  "at": 0.787
+ },
+ {
+  "site": "Kemune",
+  "date": "2020-09-30",
+  "release": "37965",
+  "level": 321.6,
+  "read": 323.0,
+  "fit": 0.981,
+  "at": 0.976
+ },
+ {
+  "site": "Kemune",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 307.5,
+  "fit": 0.811,
+  "at": 0.785
+ },
+ {
+  "site": "Tell Selal",
+  "date": "2010-05-30",
+  "release": "10",
+  "level": 319.2,
+  "read": 320.0,
+  "fit": 0.916,
+  "at": 0.909
+ },
+ {
+  "site": "Tell Selal",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 319.5,
+  "fit": 0.983,
+  "at": 0.802
+ },
+ {
+  "site": "Tell Selal",
+  "date": "2018-08-20",
+  "release": "37965",
+  "level": 307.9,
+  "read": 309.5,
+  "fit": 0.929,
+  "at": 0.905
+ },
+ {
+  "site": "Tell Selal",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.5,
+  "fit": 0.905,
+  "at": 0.873
+ },
+ {
+  "site": "Tell Museifneh",
+  "date": "2010-05-30",
+  "release": "10",
+  "level": 319.2,
+  "read": 323.0,
+  "fit": 1.0,
+  "at": 0.998
+ },
+ {
+  "site": "Tell Museifneh",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 320.5,
+  "fit": 0.999,
+  "at": 0.957
+ },
+ {
+  "site": "Tell Museifneh",
+  "date": "2018-08-20",
+  "release": "37965",
+  "level": 307.9,
+  "read": 309.5,
+  "fit": 0.995,
+  "at": 0.988
+ },
+ {
+  "site": "Tell Museifneh",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.0,
+  "fit": 0.992,
+  "at": 0.979
+ },
+ {
+  "site": "Tell Grai Qasim",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 0.988,
+  "at": 0.988
+ },
+ {
+  "site": "Tell Grai Qasim",
+  "date": "2018-08-14",
+  "release": "21485",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.969,
+  "at": 0.966
+ },
+ {
+  "site": "Tell Grai Qasim",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 317.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Grai Qasim",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 317.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Rijim",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 313.0,
+  "fit": 0.998,
+  "at": 0.995
+ },
+ {
+  "site": "Tell Rijim",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 314.0,
+  "fit": 0.998,
+  "at": 0.991
+ },
+ {
+  "site": "Tell Rijim",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 326.0,
+  "fit": 0.997,
+  "at": 0.997
+ },
+ {
+  "site": "Tell Rijim",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 326.0,
+  "fit": 0.995,
+  "at": 0.989
+ },
+ {
+  "site": "Tell Rijim",
+  "date": "2020-11-23",
+  "release": "37965",
+  "level": 320.5,
+  "read": 326.0,
+  "fit": 0.997,
+  "at": 0.994
+ },
+ {
+  "site": "Tell Rijim",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 308.5,
+  "fit": 0.996,
+  "at": 0.992
+ },
+ {
+  "site": "Jamrash",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 312.5,
+  "fit": 0.983,
+  "at": 0.978
+ },
+ {
+  "site": "Jamrash",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 312.5,
+  "fit": 0.98,
+  "at": 0.97
+ },
+ {
+  "site": "Jamrash",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 323.5,
+  "fit": 0.712,
+  "at": 0.71
+ },
+ {
+  "site": "Jamrash",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 326.0,
+  "fit": 0.88,
+  "at": 0.756
+ },
+ {
+  "site": "Jamrash",
+  "date": "2020-11-23",
+  "release": "37965",
+  "level": 320.5,
+  "read": 321.0,
+  "fit": 0.973,
+  "at": 0.97
+ },
+ {
+  "site": "Jamrash",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 312.5,
+  "fit": 0.9,
+  "at": 0.893
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 311.5,
+  "fit": 0.965,
+  "at": 0.958
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2018-08-14",
+  "release": "21485",
+  "level": 308.4,
+  "read": 311.5,
+  "fit": 0.869,
+  "at": 0.852
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2019-07-20",
+  "release": "9812",
+  "level": 323.8,
+  "read": 326.0,
+  "fit": 0.914,
+  "at": 0.907
+ },
+ {
+  "site": "Tell Karana",
+  "date": "2020-11-23",
+  "release": "64776",
+  "level": 320.5,
+  "read": 325.0,
+  "fit": 0.887,
+  "at": 0.833
+ },
+ {
+  "site": "Khirbet Saleh",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.997,
+  "at": 0.996
+ },
+ {
+  "site": "Khirbet Saleh",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Khirbet Saleh",
+  "date": "2019-07-20",
+  "release": "9812",
+  "level": 323.8,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Khirbet Saleh",
+  "date": "2020-11-23",
+  "release": "64776",
+  "level": 320.5,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Khirbet Saleh",
+  "date": "2023-07-07",
+  "release": "52304",
+  "level": 304.1,
+  "read": 307.5,
+  "fit": 0.989,
+  "at": 0.975
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.997,
+  "at": 0.996
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 310.0,
+  "fit": 0.996,
+  "at": 0.994
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.997
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2020-11-01",
+  "release": "37965",
+  "level": 321.4,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2020-11-23",
+  "release": "16749",
+  "level": 320.5,
+  "read": 325.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Fisna",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 307.5,
+  "fit": 0.988,
+  "at": 0.975
+ },
+ {
+  "site": "Der Hall",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 313.0,
+  "fit": 0.996,
+  "at": 0.994
+ },
+ {
+  "site": "Der Hall",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 313.0,
+  "fit": 0.996,
+  "at": 0.991
+ },
+ {
+  "site": "Der Hall",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 326.0,
+  "fit": 0.998,
+  "at": 0.998
+ },
+ {
+  "site": "Der Hall",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 326.0,
+  "fit": 0.998,
+  "at": 0.986
+ },
+ {
+  "site": "Der Hall",
+  "date": "2020-07-13",
+  "release": "49849",
+  "level": 321.7,
+  "read": 324.0,
+  "fit": 0.996,
+  "at": 0.995
+ },
+ {
+  "site": "Der Hall",
+  "date": "2020-11-01",
+  "release": "16749",
+  "level": 321.4,
+  "read": 323.5,
+  "fit": 0.996,
+  "at": 0.996
+ },
+ {
+  "site": "Der Hall",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 308.0,
+  "fit": 0.993,
+  "at": 0.988
+ },
+ {
+  "site": "Tell Mishrifeh",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.99,
+  "at": 0.99
+ },
+ {
+  "site": "Tell Mishrifeh",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 309.0,
+  "fit": 0.967,
+  "at": 0.936
+ },
+ {
+  "site": "Tell Mishrifeh",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 317.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Mishrifeh",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 317.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Kharabok",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 0.988,
+  "at": 0.988
+ },
+ {
+  "site": "Kharabok",
+  "date": "2018-08-14",
+  "release": "21485",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.969,
+  "at": 0.966
+ },
+ {
+  "site": "Kharabok",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 317.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Kharabok",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 317.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Anzeh Cemetery",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Anzeh Cemetery",
+  "date": "2018-08-14",
+  "release": "20753",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.999,
+  "at": 0.998
+ },
+ {
+  "site": "Anzeh Cemetery",
+  "date": "2020-11-01",
+  "release": "20337",
+  "level": 321.4,
+  "read": 310.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Khirbet Hatara",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.0,
+  "fit": 0.996,
+  "at": 0.993
+ },
+ {
+  "site": "Khirbet Hatara",
+  "date": "2018-08-14",
+  "release": "20753",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.746,
+  "at": 0.744
+ },
+ {
+  "site": "Khirbet Hatara",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 324.0,
+  "fit": 0.879,
+  "at": 0.819
+ },
+ {
+  "site": "Babneet",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 311.0,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Babneet",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 311.5,
+  "fit": 0.999,
+  "at": 0.996
+ },
+ {
+  "site": "Babneet",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 319.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Babneet",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 320.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Babneet",
+  "date": "2020-11-01",
+  "release": "44873",
+  "level": 321.4,
+  "read": 320.5,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Babneet",
+  "date": "2022-07-06",
+  "release": "49849",
+  "level": 314.5,
+  "read": 316.5,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Babneet",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.0,
+  "fit": 0.999,
+  "at": 0.996
+ },
+ {
+  "site": "Bir Hami",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 0.986,
+  "at": 0.986
+ },
+ {
+  "site": "Bir Hami",
+  "date": "2019-01-16",
+  "release": "21485",
+  "level": 318.5,
+  "read": 318.0,
+  "fit": 0.936,
+  "at": 0.935
+ },
+ {
+  "site": "Bir Hami",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 326.0,
+  "fit": 0.962,
+  "at": 0.95
+ },
+ {
+  "site": "Bir Hami",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 323.0,
+  "fit": 0.929,
+  "at": 0.907
+ },
+ {
+  "site": "Tell Ronak",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 309.5,
+  "fit": 0.99,
+  "at": 0.989
+ },
+ {
+  "site": "Tell Ronak",
+  "date": "2018-08-14",
+  "release": "21485",
+  "level": 308.4,
+  "read": 318.0,
+  "fit": 0.939,
+  "at": 0.839
+ },
+ {
+  "site": "Tell Ronak",
+  "date": "2019-07-20",
+  "release": "20753",
+  "level": 323.8,
+  "read": 324.0,
+  "fit": 0.985,
+  "at": 0.985
+ },
+ {
+  "site": "Tell Ronak",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 324.5,
+  "fit": 0.999,
+  "at": 0.996
+ },
+ {
+  "site": "Khirbet Derak",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.993,
+  "at": 0.993
+ },
+ {
+  "site": "Khirbet Derak",
+  "date": "2018-08-14",
+  "release": "20753",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.898,
+  "at": 0.896
+ },
+ {
+  "site": "Khirbet Derak",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 323.5,
+  "fit": 0.861,
+  "at": 0.816
+ },
+ {
+  "site": "Tell Kutan",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.0,
+  "fit": 0.992,
+  "at": 0.992
+ },
+ {
+  "site": "Tell Kutan",
+  "date": "2018-08-14",
+  "release": "20753",
+  "level": 308.4,
+  "read": 309.0,
+  "fit": 0.88,
+  "at": 0.877
+ },
+ {
+  "site": "Tell Kutan",
+  "date": "2020-11-01",
+  "release": "64776",
+  "level": 321.4,
+  "read": 324.0,
+  "fit": 0.88,
+  "at": 0.819
+ },
+ {
+  "site": "Tell Sheikh Homsy",
+  "date": "2010-03-28",
+  "release": "10",
+  "level": 309.0,
+  "read": 309.5,
+  "fit": 0.983,
+  "at": 0.979
+ },
+ {
+  "site": "Tell Sheikh Homsy",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 291.0,
+  "fit": 0.981,
+  "at": 0.317
+ },
+ {
+  "site": "Tell Sheikh Homsy",
+  "date": "2018-08-20",
+  "release": "37965",
+  "level": 307.9,
+  "read": 309.5,
+  "fit": 0.948,
+  "at": 0.932
+ },
+ {
+  "site": "Tell Sheikh Homsy",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 306.0,
+  "fit": 0.885,
+  "at": 0.806
+ },
+ {
+  "site": "Tell Masoud",
+  "date": "2010-10-09",
+  "release": "10",
+  "level": 309.9,
+  "read": 310.5,
+  "fit": 0.999,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Masoud",
+  "date": "2014-09-07",
+  "release": "14765",
+  "level": 308.4,
+  "read": 312.0,
+  "fit": 0.999,
+  "at": 0.992
+ },
+ {
+  "site": "Tell Masoud",
+  "date": "2019-05-16",
+  "release": "21485",
+  "level": 323.9,
+  "read": 326.0,
+  "fit": 1.0,
+  "at": 1.0
+ },
+ {
+  "site": "Tell Masoud",
+  "date": "2019-10-21",
+  "release": "20753",
+  "level": 316.5,
+  "read": 321.5,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Masoud",
+  "date": "2020-11-23",
+  "release": "37965",
+  "level": 320.5,
+  "read": 326.0,
+  "fit": 1.0,
+  "at": 0.999
+ },
+ {
+  "site": "Tell Masoud",
+  "date": "2023-07-07",
+  "release": "22252",
+  "level": 304.1,
+  "read": 305.0,
+  "fit": 0.996,
+  "at": 0.992
+ }
+]

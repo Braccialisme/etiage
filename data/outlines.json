@@ -1,0 +1,101 @@
+{
+ "note": "Outlines traced for calibration, UTM 38N (EPSG:32638) metres. Interpretation from Esri World Imagery Wayback; no imagery stored. \"levels\" gives results for outlines that are kept private.",
+ "traced": {
+  "Tell Dhuwayj": {
+   "basis": "mound",
+   "comment": "Foot of the round mound, WorldView-3 image of 7 July 2023, matches the closed contours of the lake-bed model.",
+   "rings": [
+    [
+     [
+      287820,
+      4073262
+     ],
+     [
+      287850,
+      4073250
+     ],
+     [
+      287874,
+      4073222
+     ],
+     [
+      287880,
+      4073190
+     ],
+     [
+      287868,
+      4073155
+     ],
+     [
+      287845,
+      4073136
+     ],
+     [
+      287818,
+      4073133
+     ],
+     [
+      287795,
+      4073148
+     ],
+     [
+      287780,
+      4073175
+     ],
+     [
+      287776,
+      4073210
+     ],
+     [
+      287790,
+      4073245
+     ]
+    ]
+   ]
+  }
+ },
+ "published": {
+  "Tell Abu Dhahir": "Tell Abu Dahir",
+  "Khirbet Karhasan": "Khirbet Kharasan",
+  "Ger Matbakh": "Ger Matbakh"
+ },
+ "unresolved": {
+  "Khirbet Hatara": "Point falls on the slope of a wadi; no mound visible.",
+  "Tell Sha'bu": "Point falls on the flank of a spur whose top was never flooded and shows recent earthworks.",
+  "Tell Kutan": "Point falls at the toe of a spur between gullies; no mound visible."
+ },
+ "kemune_episodes": [
+  {
+   "when": "2010",
+   "label": "Premiers vestiges signalés, 2010",
+   "from": "2010-09-01",
+   "to": "2010-12-31"
+  },
+  {
+   "when": "2013",
+   "label": "Découverte en basses eaux, 2013",
+   "from": "2013-01-01",
+   "to": "2013-12-31"
+  },
+  {
+   "when": "2018",
+   "label": "Fouille, automne 2018",
+   "from": "2018-09-21",
+   "to": "2018-12-21"
+  },
+  {
+   "when": "2022",
+   "label": "Fouille d’urgence, janvier et février 2022",
+   "from": "2022-01-01",
+   "to": "2022-02-28"
+  }
+ ],
+ "levels": {
+  "Kemune": {
+   "basis": "excavation",
+   "lo": 312.4,
+   "z": 314.5,
+   "ha": 0.3
+  }
+ }
+}

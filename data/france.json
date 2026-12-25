@@ -1,0 +1,269 @@
+{
+ "villages": [
+  {
+   "name": "Nuisement",
+   "lake": "Der",
+   "lon": 4.74193,
+   "lat": 48.59415,
+   "ring": [
+    [
+     4.739911,
+     48.594239
+    ],
+    [
+     4.740983,
+     48.594949
+    ],
+    [
+     4.742164,
+     48.594523
+    ],
+    [
+     4.743558,
+     48.594807
+    ],
+    [
+     4.743666,
+     48.593245
+    ],
+    [
+     4.742485,
+     48.593245
+    ],
+    [
+     4.740769,
+     48.594026
+    ],
+    [
+     4.739911,
+     48.594239
+    ]
+   ],
+   "place": "Lac du Der, Marne",
+   "flooded": 1974,
+   "ortho": "2016",
+   "note": "Le mieux placé : la langue de terre du village sort presque chaque automne. Le LiDAR a été volé lac bas, on y voit le relief du terrain noyé."
+  },
+  {
+   "name": "Ubaye",
+   "lake": "Serre-Ponçon",
+   "lon": 6.36001,
+   "lat": 44.46334,
+   "ring": [
+    [
+     6.358169,
+     44.463277
+    ],
+    [
+     6.359456,
+     44.464272
+    ],
+    [
+     6.360636,
+     44.464272
+    ],
+    [
+     6.362138,
+     44.463659
+    ],
+    [
+     6.362138,
+     44.462511
+    ],
+    [
+     6.359349,
+     44.462511
+    ],
+    [
+     6.358169,
+     44.462894
+    ],
+    [
+     6.358169,
+     44.463277
+    ]
+   ],
+   "place": "Serre-Ponçon, Alpes-de-Haute-Provence",
+   "flooded": 1961,
+   "ortho": "2012",
+   "note": "Sort au printemps, quand le lac est vidé avant la fonte des neiges."
+  },
+  {
+   "name": "Savines",
+   "lake": "Serre-Ponçon",
+   "lon": 6.4005,
+   "lat": 44.52836,
+   "ring": [
+    [
+     6.398296,
+     44.528018
+    ],
+    [
+     6.400549,
+     44.529241
+    ],
+    [
+     6.403017,
+     44.529777
+    ],
+    [
+     6.403231,
+     44.529394
+    ],
+    [
+     6.4013,
+     44.528782
+    ],
+    [
+     6.399691,
+     44.527941
+    ],
+    [
+     6.399369,
+     44.526717
+    ],
+    [
+     6.398511,
+     44.527023
+    ],
+    [
+     6.398296,
+     44.528018
+    ]
+   ],
+   "place": "Serre-Ponçon, Hautes-Alpes",
+   "flooded": 1961,
+   "ortho": "2022",
+   "note": "L’ancien bourg est au pied de la ville actuelle. La berge a pu être remaniée depuis : sol nu ne veut pas dire vestiges."
+  },
+  {
+   "name": "Champaubert",
+   "lake": "Der",
+   "lon": 4.78582,
+   "lat": 48.56134,
+   "ring": [
+    [
+     4.782659,
+     48.55978
+    ],
+    [
+     4.785127,
+     48.561058
+    ],
+    [
+     4.785342,
+     48.563188
+    ],
+    [
+     4.786736,
+     48.56333
+    ],
+    [
+     4.786951,
+     48.562052
+    ],
+    [
+     4.789311,
+     48.561484
+    ],
+    [
+     4.787917,
+     48.560774
+    ],
+    [
+     4.785342,
+     48.560774
+    ],
+    [
+     4.782981,
+     48.559638
+    ],
+    [
+     4.782659,
+     48.55978
+    ]
+   ],
+   "place": "Lac du Der, Marne",
+   "flooded": 1974,
+   "ortho": "2011",
+   "note": "Seules les bordures du village sortent, dans les années basses. Son église est restée au sec sur la presqu’île."
+  },
+  {
+   "name": "Les Salles",
+   "lake": "Sainte-Croix",
+   "lon": 6.19956,
+   "lat": 43.7716,
+   "ring": [
+    [
+     6.197479,
+     43.771543
+    ],
+    [
+     6.19816,
+     43.77197
+    ],
+    [
+     6.199641,
+     43.771864
+    ],
+    [
+     6.201862,
+     43.77197
+    ],
+    [
+     6.201862,
+     43.771543
+    ],
+    [
+     6.200381,
+     43.771115
+    ],
+    [
+     6.197568,
+     43.771222
+    ],
+    [
+     6.197479,
+     43.771543
+    ]
+   ],
+   "place": "Sainte-Croix, Var",
+   "flooded": 1973,
+   "ortho": "2012",
+   "note": "Aucune sortie vue par Sentinel-2. Il ne reste que la photo d’avant."
+  },
+  {
+   "name": "Chartreuse de Vaucluse",
+   "lake": "Vouglans",
+   "lon": 5.67897,
+   "lat": 46.42927,
+   "ring": [
+    [
+     5.677764,
+     46.428677
+    ],
+    [
+     5.679158,
+     46.430008
+    ],
+    [
+     5.680231,
+     46.429786
+    ],
+    [
+     5.678729,
+     46.428603
+    ],
+    [
+     5.677764,
+     46.428677
+    ]
+   ],
+   "place": "Vouglans, Jura",
+   "flooded": 1968,
+   "ortho": null,
+   "note": "Monastère fondé en 1139. Aucune sortie vue par Sentinel-2. Le portail a été démonté et remonté plus haut avant la mise en eau.",
+   "submerged": true
+  }
+ ]
+}
