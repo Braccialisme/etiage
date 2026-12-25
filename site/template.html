@@ -108,7 +108,7 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 .maplibregl-ctrl-attrib{font:11px var(--font);background:#000!important;color:#ddd}
 .maplibregl-ctrl-attrib-inner{color:#ddd}
 .maplibregl-ctrl-attrib-button{filter:invert(1)}
-.maplibregl-ctrl-scale{font-family:var(--font);background:#000;color:#fff;border-color:#fff}
+.maplibregl-ctrl-scale{font:13px/1.2 var(--font);padding:2px 6px;background:#000;color:#fff;border-color:#fff}
 .maplibregl-ctrl-bottom-left{left:6px;bottom:10px}
 .maplibregl-ctrl-group{background:#000}.maplibregl-ctrl-group button span{filter:invert(1)}
 .maplibregl-ctrl-group button+button{border-top-color:#333}
@@ -124,7 +124,9 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
   .tag{font-size:12px;padding:4px 7px}.app.shift .tag{bottom:calc(52% + 46px)}#tagL{right:22px}#tagR{left:22px}
   .pane{padding:16px 16px 32px}
   .app.shift .maplibregl-ctrl-bottom-right{right:0}
-  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{display:none}
+  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left .maplibregl-ctrl-group{display:none}
+  .maplibregl-ctrl-bottom-left{left:auto;right:10px;bottom:142px}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}
+  .app.shift .maplibregl-ctrl-bottom-left{bottom:calc(52% + 80px)}
 }
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}}
 </style>
@@ -320,7 +322,7 @@ function photo(m,o){
 try{
   const o={style:base(),bounds:LAKE,maxBounds:AREA,fitBoundsOptions:{padding:pad()},attributionControl:false,maxZoom:19.5,minZoom:7.5,dragRotate:false,pitchWithRotate:false,touchPitch:false};
   map=new maplibregl.Map({...o,container:"m1",cooperativeGestures:window.self!==window.top,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Ctrl + molette pour zoomer","CooperativeGesturesHandler.MacHelpText":"⌘ + molette pour zoomer","CooperativeGesturesHandler.MobileHelpText":"Deux doigts pour déplacer la carte"}});
-  map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");map.addControl(new maplibregl.ScaleControl(),"bottom-left");map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+  map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");map.addControl(new maplibregl.ScaleControl({maxWidth:phone()?96:90}),"bottom-left");map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
   map.on("load",()=>{
     map.addLayer(water);
     ready=true;if(vil)goFr(vil);else if(shot)photo(map,shot);ask();dates();
@@ -344,6 +346,7 @@ function points(){
   if(vil){ring(vil.ring);const q=vil.ring.map(c=>map.project(c)),t=q.reduce((a,b)=>b.y<a.y?b:a);el("text",{x:(Math.min(...q.map(a=>a.x))+Math.max(...q.map(a=>a.x)))/2,y:t.y-10,"text-anchor":"middle"},el("g",{class:"pt"},s),vil.name);return}
   if(map.getZoom()>12.5)for(const d of cyc)if(d.rings)d.rings.forEach(ring);
   const boxes=[],R=s.getBoundingClientRect(),zoom=map.getZoom(),P=d=>map.project([d.lon,d.lat]),inn=p=>p.x>-20&&p.y>-20&&p.x<R.width+20&&p.y<R.height+20;
+  const bar=document.querySelector(".maplibregl-ctrl-scale");if(bar){const b=bar.getBoundingClientRect();boxes.push([b.left-R.left-4,b.top-R.top-4,b.right-R.left+4,b.bottom-R.top+4,null])} /* names keep clear of the scale */
   const tip=(g,d,t)=>el("title",{},g,`${d.name}, ${t}`),lab=[];
   for(const d of [...deep,...mounds,...cyc].sort((a,b)=>(a===sel)-(b===sel))){
     const p=P(d);if(!inn(p))continue;const g=el("g",{class:"pt"},s),k=st(d),A={cx:p.x,cy:p.y};
